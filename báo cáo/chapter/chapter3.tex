@@ -1,2 +1,336 @@
 \chapter{Ma trận Jacoby và chương trình MATLAB}
-% Nội dung Mục 3
+
+\section{Tính toán ma trận Jacoby thông qua ma trận $\mathbf{J}_H$}
+
+Ma trận Jacoby $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{6\times 6}$ thiết lập mối quan hệ giữa vectơ vận tốc khớp $\dot{\mathbf{q}} = \begin{bmatrix} \dot{q}_1 & \dot{q}_2 & \dot{q}_3 & \dot{q}_4 & \dot{q}_5 & \dot{q}_6 \end{bmatrix}^T$ và vectơ vận tốc dài -- vận tốc góc của khâu tác động cuối trong hệ tọa độ gốc $\{0\}$:
+\begin{equation}
+   \dot{\mathbf{X}} = \begin{bmatrix} \mathbf{v}_E \\ \boldsymbol{\omega}_E \end{bmatrix}
+   = \begin{bmatrix} v_x & v_y & v_z & \omega_x & \omega_y & \omega_z \end{bmatrix}^T
+   = \mathbf{J}(\mathbf{q})\,\dot{\mathbf{q}}
+\end{equation}
+
+Để xác định $\mathbf{J}(\mathbf{q})$ bằng phương pháp thông qua ma trận $\mathbf{J}_H$ (ma trận Jacoby biểu diễn trong hệ tọa độ đầu công tác $\{6\}$), ta thực hiện theo 3 bước:
+\begin{enumerate}
+   \item Xác định các ma trận biến đổi thuần nhất ${}^i\mathbf{T}_6$ ($i = 5, 4, 3, 2, 1, 0$).
+   \item Xác định từng cột của ma trận $\mathbf{J}_H$ từ các ma trận ${}^i\mathbf{T}_6$. Do cả 6 khớp của robot MPXL2600 đều là khớp quay ($\dot{\theta}_k = \dot{q}_k$), cột thứ $k = i + 1$ của $\mathbf{J}_H$ được xác định từ ma trận ${}^i\mathbf{T}_6$ có dạng tổng quát $\begin{bmatrix} \mathbf{n} & \mathbf{o} & \mathbf{a} & \mathbf{p} \\ 0 & 0 & 0 & 1 \end{bmatrix}$ như sau:
+   \begin{equation}
+      \mathbf{J}_{H, i+1} = \begin{bmatrix}
+         n_y p_x - n_x p_y \\
+         o_y p_x - o_x p_y \\
+         a_y p_x - a_x p_y \\
+         n_z \\
+         o_z \\
+         a_z
+      \end{bmatrix}, \qquad i = 0, 1, 2, 3, 4, 5
+   \end{equation}
+   \item Biến đổi ma trận $\mathbf{J}_H$ về hệ tọa độ gốc $\{0\}$ thông qua ma trận quay ${}^0\mathbf{R}_6$:
+   \begin{equation}
+      \mathbf{J} = \begin{bmatrix}
+         {}^0\mathbf{R}_6 & \mathbf{0}_{3\times 3} \\
+         \mathbf{0}_{3\times 3} & {}^0\mathbf{R}_6
+      \end{bmatrix} \mathbf{J}_H
+   \end{equation}
+\end{enumerate}
+
+\subsection{Xác định các ma trận ${}^i\mathbf{T}_6$ và từng cột của $\mathbf{J}_H$}
+
+Tính lần lượt từ khâu cuối về gốc:
+
+\paragraph{1. Khớp 6 (với $i = 5$, sử dụng ${}^5\mathbf{T}_6$):}
+\begin{equation}
+   {}^5\mathbf{T}_6 = \begin{bmatrix}
+      \text{c}_6 & -\text{s}_6 & 0 & 0 \\
+      \text{s}_6 & \text{c}_6 & 0 & 0 \\
+      0 & 0 & 1 & d_6 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+   \quad \Longrightarrow \quad
+   \mathbf{J}_{H,6} = \begin{bmatrix}
+      0 \\ 0 \\ 0 \\ 0 \\ 0 \\ 1
+   \end{bmatrix}
+\end{equation}
+
+\paragraph{2. Khớp 5 (với $i = 4$, sử dụng ${}^4\mathbf{T}_6 = {}^4\mathbf{T}_5 \cdot {}^5\mathbf{T}_6$):}
+\begin{equation}
+   {}^4\mathbf{T}_6 = \begin{bmatrix}
+      \text{c}_5\text{c}_6 & -\text{c}_5\text{s}_6 & -\text{s}_5 & -d_6\text{s}_5 \\
+      \text{s}_5\text{c}_6 & -\text{s}_5\text{s}_6 & \text{c}_5 & d_6\text{c}_5 \\
+      -\text{s}_6 & -\text{c}_6 & 0 & 0 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+   \quad \Longrightarrow \quad
+   \mathbf{J}_{H,5} = \begin{bmatrix}
+      -d_6\text{c}_6 \\
+      d_6\text{s}_6 \\
+      0 \\
+      -\text{s}_6 \\
+      -\text{c}_6 \\
+      0
+   \end{bmatrix}
+\end{equation}
+
+\paragraph{3. Khớp 4 (với $i = 3$, sử dụng ${}^3\mathbf{T}_6 = {}^3\mathbf{T}_4 \cdot {}^4\mathbf{T}_6$):}
+Từ kết quả ${}^3\mathbf{T}_6$ đã xác định ở chương trước:
+\begin{equation}
+   {}^3\mathbf{T}_6 = \begin{bmatrix}
+      \text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6 & -\text{c}_4\text{c}_5\text{s}_6 - \text{s}_4\text{c}_6 & -\text{c}_4\text{s}_5 & -d_6\text{c}_4\text{s}_5 \\
+      \text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6 & -\text{s}_4\text{c}_5\text{s}_6 + \text{c}_4\text{c}_6 & -\text{s}_4\text{s}_5 & -d_6\text{s}_4\text{s}_5 \\
+      \text{s}_5\text{c}_6 & -\text{s}_5\text{s}_6 & \text{c}_5 & d_4 + d_6\text{c}_5 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+   \quad \Longrightarrow \quad
+   \mathbf{J}_{H,4} = \begin{bmatrix}
+      -d_6\text{s}_5\text{s}_6 \\
+      -d_6\text{s}_5\text{c}_6 \\
+      0 \\
+      \text{s}_5\text{c}_6 \\
+      -\text{s}_5\text{s}_6 \\
+      \text{c}_5
+   \end{bmatrix}
+\end{equation}
+
+\paragraph{4. Khớp 3 (với $i = 2$, sử dụng ${}^2\mathbf{T}_6 = {}^2\mathbf{T}_3 \cdot {}^3\mathbf{T}_6$):}
+Ma trận ${}^2\mathbf{T}_6 = \begin{bmatrix} {}^2 n_x & {}^2 o_x & {}^2 a_x & {}^2 p_x \\ {}^2 n_y & {}^2 o_y & {}^2 a_y & {}^2 p_y \\ {}^2 n_z & {}^2 o_z & {}^2 a_z & {}^2 p_z \\ 0 & 0 & 0 & 1 \end{bmatrix}$ có các phần tử:
+\begin{align*}
+   {}^2 n_x &= \text{c}_3(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{s}_3\text{s}_5\text{c}_6, &
+   {}^2 o_x &= -\text{c}_3(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{s}_3\text{s}_5\text{s}_6 \\
+   {}^2 n_y &= \text{s}_3(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + \text{c}_3\text{s}_5\text{c}_6, &
+   {}^2 o_y &= -\text{s}_3(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) - \text{c}_3\text{s}_5\text{s}_6 \\
+   {}^2 n_z &= -\text{s}_4\text{c}_5\text{c}_6 - \text{c}_4\text{s}_6, &
+   {}^2 o_z &= \text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6 \\
+   {}^2 a_x &= -\text{c}_3\text{c}_4\text{s}_5 - \text{s}_3\text{c}_5, &
+   {}^2 p_x &= \text{c}_3(a_3 - d_6\text{c}_4\text{s}_5) - \text{s}_3(d_4 + d_6\text{c}_5) \\
+   {}^2 a_y &= -\text{s}_3\text{c}_4\text{s}_5 + \text{c}_3\text{c}_5, &
+   {}^2 p_y &= \text{s}_3(a_3 - d_6\text{c}_4\text{s}_5) + \text{c}_3(d_4 + d_6\text{c}_5) \\
+   {}^2 a_z &= \text{s}_4\text{s}_5, &
+   {}^2 p_z &= d_6\text{s}_4\text{s}_5
+\end{align*}
+Rút gọn các tích ${}^2 v_y\,{}^2 p_x - {}^2 v_x\,{}^2 p_y$, ta thu được cột 3 của $\mathbf{J}_H$:
+\begin{equation}
+   \mathbf{J}_{H,3} = \begin{bmatrix}
+      a_3\text{s}_5\text{c}_6 - d_4(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + d_6(\text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6) \\
+      -a_3\text{s}_5\text{s}_6 + d_4(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + d_6(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6) \\
+      a_3\text{c}_5 + d_4\text{c}_4\text{s}_5 \\
+      -\text{s}_4\text{c}_5\text{c}_6 - \text{c}_4\text{s}_6 \\
+      \text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6 \\
+      \text{s}_4\text{s}_5
+   \end{bmatrix}
+\end{equation}
+
+\paragraph{5. Khớp 2 (với $i = 1$, sử dụng ${}^1\mathbf{T}_6 = {}^1\mathbf{T}_2 \cdot {}^2\mathbf{T}_6$):}
+Ma trận ${}^1\mathbf{T}_6 = \begin{bmatrix} {}^1 n_x & {}^1 o_x & {}^1 a_x & {}^1 p_x \\ {}^1 n_y & {}^1 o_y & {}^1 a_y & {}^1 p_y \\ {}^1 n_z & {}^1 o_z & {}^1 a_z & {}^1 p_z \\ 0 & 0 & 0 & 1 \end{bmatrix}$ có các phần tử:
+\begin{align*}
+   {}^1 n_x &= \text{c}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{s}_{23}\text{s}_5\text{c}_6, &
+   {}^1 o_x &= -\text{c}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{s}_{23}\text{s}_5\text{s}_6 \\
+   {}^1 n_y &= \text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + \text{c}_{23}\text{s}_5\text{c}_6, &
+   {}^1 o_y &= -\text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) - \text{c}_{23}\text{s}_5\text{s}_6 \\
+   {}^1 n_z &= -\text{s}_4\text{c}_5\text{c}_6 - \text{c}_4\text{s}_6, &
+   {}^1 o_z &= \text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6 \\
+   {}^1 a_x &= -\text{c}_{23}\text{c}_4\text{s}_5 - \text{s}_{23}\text{c}_5, &
+   {}^1 p_x &= L_1\text{c}_2 + \text{c}_{23}(a_3 - d_6\text{c}_4\text{s}_5) - \text{s}_{23}(d_4 + d_6\text{c}_5) \\
+   {}^1 a_y &= -\text{s}_{23}\text{c}_4\text{s}_5 + \text{c}_{23}\text{c}_5, &
+   {}^1 p_y &= L_1\text{s}_2 + \text{s}_{23}(a_3 - d_6\text{c}_4\text{s}_5) + \text{c}_{23}(d_4 + d_6\text{c}_5) \\
+   {}^1 a_z &= \text{s}_4\text{s}_5, &
+   {}^1 p_z &= d_6\text{s}_4\text{s}_5
+\end{align*}
+Từ đó suy ra cột 2 của $\mathbf{J}_H$:
+\begin{equation}
+   \mathbf{J}_{H,2} = \begin{bmatrix}
+      (L_1\text{c}_3 + a_3)\text{s}_5\text{c}_6 + (L_1\text{s}_3 - d_4)(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + d_6(\text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6) \\
+      -(L_1\text{c}_3 + a_3)\text{s}_5\text{s}_6 - (L_1\text{s}_3 - d_4)(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + d_6(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6) \\
+      (L_1\text{c}_3 + a_3)\text{c}_5 - (L_1\text{s}_3 - d_4)\text{c}_4\text{s}_5 \\
+      -\text{s}_4\text{c}_5\text{c}_6 - \text{c}_4\text{s}_6 \\
+      \text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6 \\
+      \text{s}_4\text{s}_5
+   \end{bmatrix}
+\end{equation}
+
+\paragraph{6. Khớp 1 (với $i = 0$, sử dụng ${}^0\mathbf{T}_6$):}
+Sử dụng các phần tử của ma trận ${}^0\mathbf{T}_6$ đã tính ở chương trước, ta rút gọn được cột 1 của $\mathbf{J}_H$:
+\begin{equation}
+   \mathbf{J}_{H,1} = \begin{bmatrix}
+      -(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6)(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6\big] \\
+      (\text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6)(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + \text{c}_{23}\text{s}_5\text{c}_6\big] \\
+      \text{s}_4\text{s}_5\,(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) \\
+      -\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{c}_{23}\text{s}_5\text{c}_6 \\
+      \text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6 \\
+      \text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5
+   \end{bmatrix}
+\end{equation}
+
+\subsection{Tổng hợp ma trận $\mathbf{J}_H$ và ma trận Jacoby $\mathbf{J}$}
+
+Ghép 6 cột vừa xác định, ta được ma trận $\mathbf{J}_H \in \mathbb{R}^{6\times 6}$:
+\begin{equation}
+   \mathbf{J}_H = \begin{bmatrix}
+      \mathbf{J}_{H,1} & \mathbf{J}_{H,2} & \mathbf{J}_{H,3} & \mathbf{J}_{H,4} & \mathbf{J}_{H,5} & \mathbf{J}_{H,6}
+   \end{bmatrix}
+   = \begin{bmatrix}
+      JH_{11} & JH_{12} & JH_{13} & -d_6\text{s}_5\text{s}_6 & -d_6\text{c}_6 & 0 \\
+      JH_{21} & JH_{22} & JH_{23} & -d_6\text{s}_5\text{c}_6 & d_6\text{s}_6  & 0 \\
+      JH_{31} & JH_{32} & JH_{33} & 0                       & 0              & 0 \\
+      JH_{41} & JH_{42} & JH_{43} & \text{s}_5\text{c}_6    & -\text{s}_6    & 0 \\
+      JH_{51} & JH_{52} & JH_{53} & -\text{s}_5\text{s}_6   & -\text{c}_6    & 0 \\
+      JH_{61} & JH_{62} & JH_{63} & \text{c}_5              & 0              & 1
+   \end{bmatrix}
+\end{equation}
+với các phần tử $JH_{mk}$ ($m=1,\dots,6$; $k=1,2,3$) được cho tường minh trong các vectơ cột $\mathbf{J}_{H,1}, \mathbf{J}_{H,2}, \mathbf{J}_{H,3}$ ở trên.
+
+Cuối cùng, ma trận Jacoby $\mathbf{J}$ trong hệ tọa độ gốc $\{0\}$ được xác định bởi:
+\begin{equation}
+   \mathbf{J} = \begin{bmatrix}
+      r_{11} & r_{12} & r_{13} & 0 & 0 & 0 \\
+      r_{21} & r_{22} & r_{23} & 0 & 0 & 0 \\
+      r_{31} & r_{32} & r_{33} & 0 & 0 & 0 \\
+      0 & 0 & 0 & r_{11} & r_{12} & r_{13} \\
+      0 & 0 & 0 & r_{21} & r_{22} & r_{23} \\
+      0 & 0 & 0 & r_{31} & r_{32} & r_{33}
+   \end{bmatrix} \mathbf{J}_H
+\end{equation}
+Thực hiện phép nhân ma trận, toàn bộ các phần tử của $\theta_6$ tự triệt tiêu khi quy chiếu về hệ tọa độ gốc $\{0\}$. Ma trận Jacoby $\mathbf{J} \in \mathbb{R}^{6\times 6}$ cuối cùng có dạng:
+\begin{equation}
+   \mathbf{J} = \begin{bmatrix}
+      J_{11} & J_{12} & J_{13} & J_{14} & J_{15} & 0 \\
+      J_{21} & J_{22} & J_{23} & J_{24} & J_{25} & 0 \\
+      0      & J_{32} & J_{33} & J_{34} & J_{35} & 0 \\
+      0      & -\text{s}_1 & -\text{s}_1 & -\text{c}_1\text{s}_{23} & J_{45} & J_{46} \\
+      0      & \text{c}_1  & \text{c}_1  & -\text{s}_1\text{s}_{23} & J_{55} & J_{56} \\
+      1      & 0           & 0           & -\text{c}_{23}           & -\text{s}_{23}\text{s}_4 & J_{66}
+   \end{bmatrix}
+\end{equation}
+trong đó các phần tử khác $0$ và $\pm 1$ của từng cột được xác định như sau:
+
+\paragraph{Cột 1 (khớp 1):}
+\begin{align}
+   J_{11} &= -\text{s}_1\big[L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} - d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)\big] - d_6\text{c}_1\text{s}_4\text{s}_5 \\
+   J_{21} &= \text{c}_1\big[L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} - d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)\big] - d_6\text{s}_1\text{s}_4\text{s}_5
+\end{align}
+
+\paragraph{Cột 2 (khớp 2):}
+\begin{align}
+   J_{12} &= \text{c}_1\big[-L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)\big] \\
+   J_{22} &= \text{s}_1\big[-L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)\big] \\
+   J_{32} &= -L_1\text{c}_2 - a_3\text{c}_{23} + d_4\text{s}_{23} + d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)
+\end{align}
+
+\paragraph{Cột 3 (khớp 3):}
+\begin{align}
+   J_{13} &= \text{c}_1\big[-a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)\big] \\
+   J_{23} &= \text{s}_1\big[-a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)\big] \\
+   J_{33} &= -a_3\text{c}_{23} + d_4\text{s}_{23} + d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)
+\end{align}
+
+\paragraph{Cột 4 (khớp 4):}
+\begin{align}
+   J_{14} &= d_6\text{s}_5(\text{c}_1\text{c}_{23}\text{s}_4 - \text{s}_1\text{c}_4) \\
+   J_{24} &= d_6\text{s}_5(\text{s}_1\text{c}_{23}\text{s}_4 + \text{c}_1\text{c}_4) \\
+   J_{34} &= -d_6\text{s}_{23}\text{s}_4\text{s}_5
+\end{align}
+
+\paragraph{Cột 5 (khớp 5):}
+\begin{align}
+   J_{15} &= d_6\big[\text{c}_1(\text{s}_{23}\text{s}_5 - \text{c}_{23}\text{c}_4\text{c}_5) - \text{s}_1\text{s}_4\text{c}_5\big] \\
+   J_{25} &= d_6\big[\text{s}_1(\text{s}_{23}\text{s}_5 - \text{c}_{23}\text{c}_4\text{c}_5) + \text{c}_1\text{s}_4\text{c}_5\big] \\
+   J_{35} &= d_6(\text{s}_{23}\text{c}_4\text{c}_5 + \text{c}_{23}\text{s}_5) \\
+   J_{45} &= \text{c}_1\text{c}_{23}\text{s}_4 - \text{s}_1\text{c}_4 \\
+   J_{55} &= \text{s}_1\text{c}_{23}\text{s}_4 + \text{c}_1\text{c}_4
+\end{align}
+
+\paragraph{Cột 6 (khớp 6):}
+\begin{align}
+   J_{46} &= -\text{c}_1(\text{c}_{23}\text{c}_4\text{s}_5 + \text{s}_{23}\text{c}_5) - \text{s}_1\text{s}_4\text{s}_5 \\
+   J_{56} &= -\text{s}_1(\text{c}_{23}\text{c}_4\text{s}_5 + \text{s}_{23}\text{c}_5) + \text{c}_1\text{s}_4\text{s}_5 \\
+   J_{66} &= \text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5
+\end{align}
+
+\section{Chương trình MATLAB tính toán ma trận Jacoby}
+
+Chương trình MATLAB dưới đây thực hiện tính toán ma trận Jacoby của robot MPXL2600 theo đúng thuật toán thông qua $\mathbf{J}_H$: thiết lập bảng thông số D--H, tính ngược các ma trận biến đổi ${}^5\mathbf{T}_6, {}^4\mathbf{T}_6, \dots, {}^0\mathbf{T}_6$, xây dựng từng cột của ma trận $\mathbf{J}_H$, và biến đổi về ma trận Jacoby $\mathbf{J}$ trong hệ tọa độ gốc $\{0\}$ cùng giá trị định thức $\det(\mathbf{J})$ để kiểm tra điểm kỳ dị.
+
+\begin{lstlisting}[caption={Chương trình MATLAB tính ma trận Jacoby của robot MPXL2600}, label={lst:jacoby_mpxl2600}]
+%% TINH MA TRAN JACOBY THONG QUA J_H - ROBOT YASKAWA MPXL2600
+clear; clc;
+
+fprintf('=== TINH MA TRAN JACOBY ROBOT MPXL2600 ===\n');
+
+L0 = input('Nhap L0 (mm) [mac dinh 757.6]: ');
+if isempty(L0), L0 = 757.6; end
+
+L1 = input('Nhap L1 (mm) [mac dinh 1144]: ');
+if isempty(L1), L1 = 1144; end
+
+a3 = input('Nhap a3 (mm) [mac dinh 1100]: ');
+if isempty(a3), a3 = 1100; end
+
+d4 = input('Nhap d4 (mm) [mac dinh 0]: ');
+if isempty(d4), d4 = 0; end
+
+d6 = input('Nhap d6 (mm) [mac dinh 469]: ');
+if isempty(d6), d6 = 469; end
+
+q_deg = input('Nhap [q1..q6] (do) [mac dinh 30 45 -30 0 30 0]: ');
+if isempty(q_deg)
+   q_deg = [30, 45, -30, 0, 30, 0];
+end
+q = deg2rad(q_deg);
+
+dh = [
+   q(1),          L0, 0,  -pi/2;
+   q(2) - pi/2,   0,  L1,  0;
+   q(3),          0,  a3, -pi/2;
+   q(4),          d4, 0,   pi/2;
+   q(5),          0,  0,  -pi/2;
+   q(6),          d6, 0,   0
+];
+
+A = cell(1, 6);
+for i = 1:6
+   th = dh(i, 1);
+   d  = dh(i, 2);
+   a  = dh(i, 3);
+   al = dh(i, 4);
+
+   A{i} = [
+      cos(th), -sin(th)*cos(al),  sin(th)*sin(al), a*cos(th);
+      sin(th),  cos(th)*cos(al), -cos(th)*sin(al), a*sin(th);
+      0,        sin(al),          cos(al),         d;
+      0,        0,                0,               1
+   ];
+end
+
+T_to_6 = cell(1, 6);
+T_to_6{6} = A{6};
+for i = 5:-1:1
+    T_to_6{i} = A{i} * T_to_6{i + 1};
+end
+
+JH = zeros(6, 6);
+for i = 1:6
+   T = T_to_6{i};
+   nx = T(1, 1); ny = T(2, 1); nz = T(3, 1);
+   ox = T(1, 2); oy = T(2, 2); oz = T(3, 2);
+   ax = T(1, 3); ay = T(2, 3); az = T(3, 3);
+   px = T(1, 4); py = T(2, 4);
+
+   JH(:, i) = [
+      ny*px - nx*py;
+      oy*px - ox*py;
+      ay*px - ax*py;
+      nz;
+      oz;
+      az
+   ];
+end
+
+R0_6 = T_to_6{1}(1:3, 1:3);
+R_blk = [R0_6, zeros(3); zeros(3), R0_6];
+J = R_blk * JH;
+
+fprintf('\n--- MA TRAN J_H (HE DAU CONG TAC {6}) ---\n');
+disp(JH);
+
+fprintf('--- MA TRAN JACOBY J (HE TOA DO GOC {0}) ---\n');
+disp(J);
+
+fprintf('Dinh thuc det(J) = %.6e\n', det(J));
+\end{lstlisting}

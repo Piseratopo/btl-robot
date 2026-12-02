@@ -1,63 +1,148 @@
 \chapter{Động học thuận vị trí và chương trình MATLAB}
 
-\section{Xây dựng hệ tọa độ và bảng thông số Denavit--Hartenberg}
+\section{Phương trình động học thuận vị trí}
 
-Robot Yaskawa Motoman MPXL2600 là robot công nghiệp 6 bậc tự do dạng khớp nối thẳng đứng với cổ tay kiểu Lemma, các trục chuyển động ký hiệu lần lượt là S (xoay đế), L (cánh tay dưới), U (cánh tay trên), R (xoay cổ tay), B (gập/nghiêng cổ tay) và T (xoay mặt bích đầu công tác). Theo catalog kỹ thuật của hãng, tầm với ngang tối đa của robot là $2100\text{ mm}$, tầm với đứng tối đa là $3844\text{ mm}$, và các số đo hình học trên bản vẽ mang tính tham khảo phục vụ mô phỏng/khảo sát sơ bộ.
+Để biểu diễn ngắn gọn các ma trận biến đổi thuần nhất, ta đặt ký hiệu:
+\[
+   \text{c}_k = \cos\theta_k, \quad \text{s}_k = \sin\theta_k \quad (k = 1, 2, \dots, 6), \qquad
+   \text{c}_{23} = \cos(\theta_2 + \theta_3), \quad \text{s}_{23} = \sin(\theta_2 + \theta_3)
+\]
+trong đó $\theta_1 = q_1$, $\theta_2 = q_2 - 90^\circ$, $\theta_3 = q_3$, $\theta_4 = q_4$, $\theta_5 = q_5$, $\theta_6 = q_6$ theo Bảng \ref{tab:dh_mpxl2600}.
 
-Để phục vụ bài tập lớn mô phỏng động học của robot, ta gắn các hệ tọa độ liên kết $\{0\}, \{1\}, \dots, \{6\}$ theo quy ước Denavit--Hartenberg (D--H) chuẩn. Ma trận biến đổi thuần nhất từ hệ tọa độ khớp $i-1$ sang hệ tọa độ khớp $i$ được xác định bởi:
+\subsection{Các ma trận biến đổi thuần nhất thành phần}
+
+Thay từng hàng thông số trong Bảng \ref{tab:dh_mpxl2600} vào công thức tổng quát (1), ta thu được 6 ma trận biến đổi thuần nhất giữa các hệ tọa độ liên tiếp:
+
 \begin{equation}
-   {}^{i-1}\mathbf{T}_i = \begin{bmatrix}
-      \cos\theta_i & -\sin\theta_i\cos\alpha_i & \sin\theta_i\sin\alpha_i & a_i\cos\theta_i \\
-      \sin\theta_i & \cos\theta_i\cos\alpha_i & -\cos\theta_i\sin\alpha_i & a_i\sin\theta_i \\
-      0 & \sin\alpha_i & \cos\alpha_i & d_i \\
+   {}^0\mathbf{T}_1 = \begin{bmatrix}
+      \text{c}_1 & 0 & -\text{s}_1 & 0 \\
+      \text{s}_1 & 0 & \text{c}_1 & 0 \\
+      0 & -1 & 0 & L_0 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}, \qquad
+   {}^1\mathbf{T}_2 = \begin{bmatrix}
+      \text{c}_2 & -\text{s}_2 & 0 & L_1\text{c}_2 \\
+      \text{s}_2 & \text{c}_2 & 0 & L_1\text{s}_2 \\
+      0 & 0 & 1 & 0 \\
       0 & 0 & 0 & 1
    \end{bmatrix}
 \end{equation}
-trong đó $\theta_i$ là góc quay quanh trục $z_{i-1}$, $d_i$ là dịch chuyển dọc trục $z_{i-1}$, $a_i$ là chiều dài đoạn vuông góc chung dọc trục $x_i$, và $\alpha_i$ là góc xoắn quanh trục $x_i$.
 
-Trên bản vẽ tham khảo của Yaskawa MPXL2600 xuất hiện các kích thước như cao độ đoạn đế/vai $757{,}6\text{ mm}$, chiều dài đoạn tay dưới $1144\text{ mm}$, kích thước tay trên/cụm vươn $1100\text{ mm}$ và đoạn đầu/mỏ $469\text{ mm}$. Trong bài toán mô phỏng, ta ký hiệu các tham số hình học đặc trưng là $L_0$, $L_1$, $a_3$, $d_4$, $d_6$ để dễ thay đổi khi chạy mô phỏng hoặc đối chiếu bản vẽ chi tiết. Bảng D--H cho chuỗi 6 khớp quay của robot được lập như Bảng \ref{tab:dh_mpxl2600}.
-
-\begin{table}[H]
-   \centering
-   \caption{Bảng thông số Denavit--Hartenberg mô phỏng của robot MPXL2600}
-   \label{tab:dh_mpxl2600}
-   \begin{tblr}{
-      width = 0.88\textwidth,
-      colspec = {Q[c,m,2.2cm] Q[c,m,2.5cm] Q[c,m,2.2cm] Q[c,m,2.2cm] Q[c,m,2.2cm]},
-      hlines, vlines,
-      row{1} = {font=\bfseries, bg=gray!15, c},
-      rows = {ht=0.7cm}
-   }
-      Khớp $i$ & $\theta_i$ & $d_i$ & $a_i$ & $\alpha_i$ \\
-      1 (S) & $q_1$ & $L_0$ & $0$ & $-90^\circ$ \\
-      2 (L) & $q_2 - 90^\circ$ & $0$ & $L_1$ & $0^\circ$ \\
-      3 (U) & $q_3$ & $0$ & $a_3$ & $-90^\circ$ \\
-      4 (R) & $q_4$ & $d_4$ & $0$ & $90^\circ$ \\
-      5 (B) & $q_5$ & $0$ & $0$ & $-90^\circ$ \\
-      6 (T) & $q_6$ & $d_6$ & $0$ & $0^\circ$ \\
-   \end{tblr}
-\end{table}
-
-\section{Phương trình động học thuận vị trí}
-
-Ma trận biến đổi thuần nhất tổng hợp từ hệ tọa độ gốc $\{0\}$ tới hệ tọa độ đầu công tác $\{6\}$ là tích của 6 ma trận thành phần:
 \begin{equation}
-   {}^0\mathbf{T}_6 = {}^{0}\mathbf{T}_1 \cdot {}^{1}\mathbf{T}_2 \cdot {}^{2}\mathbf{T}_3 \cdot {}^{3}\mathbf{T}_4 \cdot {}^{4}\mathbf{T}_5 \cdot {}^{5}\mathbf{T}_6 = \begin{bmatrix}
-      \mathbf{R}_{3\times 3} & \mathbf{p}_{3\times 1} \\
-      \mathbf{0}_{1\times 3} & 1
+   {}^2\mathbf{T}_3 = \begin{bmatrix}
+      \text{c}_3 & 0 & -\text{s}_3 & a_3\text{c}_3 \\
+      \text{s}_3 & 0 & \text{c}_3 & a_3\text{s}_3 \\
+      0 & -1 & 0 & 0 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}, \qquad
+   {}^3\mathbf{T}_4 = \begin{bmatrix}
+      \text{c}_4 & 0 & \text{s}_4 & 0 \\
+      \text{s}_4 & 0 & -\text{c}_4 & 0 \\
+      0 & 1 & 0 & d_4 \\
+      0 & 0 & 0 & 1
    \end{bmatrix}
 \end{equation}
 
-Tọa độ vị trí điểm đầu công tác $\mathbf{p} = \begin{bmatrix} x_E & y_E & z_E \end{bmatrix}^T$ được trích xuất từ ba phần tử đầu của cột thứ tư trong ma trận ${}^0\mathbf{T}_6$. Đặt gọn $\text{c}_k = \cos\theta_k$, $\text{s}_k = \sin\theta_k$, $\text{c}_{23} = \cos(\theta_2 + \theta_3)$, $\text{s}_{23} = \sin(\theta_2 + \theta_3)$ và gọi $r$ là khoảng cách hướng tâm trong mặt phẳng ngang sau khi xoay góc $q_1$, ta có biểu thức vị trí đầu công tác:
 \begin{equation}
-   r = L_1 \text{c}_2 + a_3 \text{c}_{23} + d_4 \text{s}_{23} + d_6 \big(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5\big)
+   {}^4\mathbf{T}_5 = \begin{bmatrix}
+      \text{c}_5 & 0 & -\text{s}_5 & 0 \\
+      \text{s}_5 & 0 & \text{c}_5 & 0 \\
+      0 & -1 & 0 & 0 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}, \qquad
+   {}^5\mathbf{T}_6 = \begin{bmatrix}
+      \text{c}_6 & -\text{s}_6 & 0 & 0 \\
+      \text{s}_6 & \text{c}_6 & 0 & 0 \\
+      0 & 0 & 1 & d_6 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
 \end{equation}
+
+\subsection{Ma trận biến đổi tổng hợp ${}^0\mathbf{T}_6$}
+
+Thực hiện nhân các ma trận thành phần theo nhóm cụm thân tay (${}^0\mathbf{T}_3 = {}^0\mathbf{T}_1 \cdot {}^1\mathbf{T}_2 \cdot {}^2\mathbf{T}_3$) và cụm cổ tay (${}^3\mathbf{T}_6 = {}^3\mathbf{T}_4 \cdot {}^4\mathbf{T}_5 \cdot {}^5\mathbf{T}_6$):
+
 \begin{equation}
-   x_E = r \cos q_1, \qquad y_E = r \sin q_1
+   {}^0\mathbf{T}_2 = {}^0\mathbf{T}_1 \cdot {}^1\mathbf{T}_2 = \begin{bmatrix}
+      \text{c}_1\text{c}_2 & -\text{c}_1\text{s}_2 & -\text{s}_1 & L_1\text{c}_1\text{c}_2 \\
+      \text{s}_1\text{c}_2 & -\text{s}_1\text{s}_2 & \text{c}_1 & L_1\text{s}_1\text{c}_2 \\
+      -\text{s}_2 & -\text{c}_2 & 0 & L_0 - L_1\text{s}_2 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
 \end{equation}
+
 \begin{equation}
-   z_E = L_0 + L_1 \text{s}_2 + a_3 \text{s}_{23} - d_4 \text{c}_{23} + d_6 \big(-\text{c}_{23}\text{c}_5 + \text{s}_{23}\text{c}_4\text{s}_5\big)
+   {}^0\mathbf{T}_3 = {}^0\mathbf{T}_2 \cdot {}^2\mathbf{T}_3 = \begin{bmatrix}
+      \text{c}_1\text{c}_{23} & \text{s}_1 & -\text{c}_1\text{s}_{23} & \text{c}_1(L_1\text{c}_2 + a_3\text{c}_{23}) \\
+      \text{s}_1\text{c}_{23} & -\text{c}_1 & -\text{s}_1\text{s}_{23} & \text{s}_1(L_1\text{c}_2 + a_3\text{c}_{23}) \\
+      -\text{s}_{23} & 0 & -\text{c}_{23} & L_0 - L_1\text{s}_2 - a_3\text{s}_{23} \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
 \end{equation}
+
+\begin{equation}
+   {}^3\mathbf{T}_5 = {}^3\mathbf{T}_4 \cdot {}^4\mathbf{T}_5 = \begin{bmatrix}
+      \text{c}_4\text{c}_5 & -\text{s}_4 & -\text{c}_4\text{s}_5 & 0 \\
+      \text{s}_4\text{c}_5 & \text{c}_4 & -\text{s}_4\text{s}_5 & 0 \\
+      \text{s}_5 & 0 & \text{c}_5 & d_4 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+\end{equation}
+
+\begin{equation}
+   {}^3\mathbf{T}_6 = {}^3\mathbf{T}_5 \cdot {}^5\mathbf{T}_6 = \begin{bmatrix}
+      \text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6 & -\text{c}_4\text{c}_5\text{s}_6 - \text{s}_4\text{c}_6 & -\text{c}_4\text{s}_5 & -d_6\text{c}_4\text{s}_5 \\
+      \text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6 & -\text{s}_4\text{c}_5\text{s}_6 + \text{c}_4\text{c}_6 & -\text{s}_4\text{s}_5 & -d_6\text{s}_4\text{s}_5 \\
+      \text{s}_5\text{c}_6 & -\text{s}_5\text{s}_6 & \text{c}_5 & d_4 + d_6\text{c}_5 \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+\end{equation}
+
+Ma trận biến đổi thuần nhất tổng hợp từ hệ tọa độ gốc $\{0\}$ tới hệ tọa độ đầu công tác $\{6\}$ là:
+\begin{equation}
+   {}^0\mathbf{T}_6 = {}^0\mathbf{T}_3 \cdot {}^3\mathbf{T}_6 = \begin{bmatrix}
+      r_{11} & r_{12} & r_{13} & p_x \\
+      r_{21} & r_{22} & r_{23} & p_y \\
+      r_{31} & r_{32} & r_{33} & p_z \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}
+\end{equation}
+trong đó các phần tử của ma trận định hướng $\mathbf{R}_{3\times 3}$ và vectơ vị trí $\mathbf{p}_{3\times 1}$ được xác định lần lượt như sau:
+\begin{align}
+   r_{11} &= \text{c}_1\big[\text{c}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{s}_{23}\text{s}_5\text{c}_6\big] + \text{s}_1(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6) \\
+   r_{21} &= \text{s}_1\big[\text{c}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{s}_{23}\text{s}_5\text{c}_6\big] - \text{c}_1(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6) \\
+   r_{31} &= -\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{c}_{23}\text{s}_5\text{c}_6 \\[4pt]
+   r_{12} &= -\text{c}_1\big[\text{c}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) - \text{s}_{23}\text{s}_5\text{s}_6\big] + \text{s}_1(-\text{s}_4\text{c}_5\text{s}_6 + \text{c}_4\text{c}_6) \\
+   r_{22} &= -\text{s}_1\big[\text{c}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) - \text{s}_{23}\text{s}_5\text{s}_6\big] - \text{c}_1(-\text{s}_4\text{c}_5\text{s}_6 + \text{c}_4\text{c}_6) \\
+   r_{32} &= \text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6 \\[4pt]
+   r_{13} &= -\text{c}_1(\text{c}_{23}\text{c}_4\text{s}_5 + \text{s}_{23}\text{c}_5) - \text{s}_1\text{s}_4\text{s}_5 \\
+   r_{23} &= -\text{s}_1(\text{c}_{23}\text{c}_4\text{s}_5 + \text{s}_{23}\text{c}_5) + \text{c}_1\text{s}_4\text{s}_5 \\
+   r_{33} &= \text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5 \\[4pt]
+   p_x &= \text{c}_1\big[L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} - d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)\big] - d_6\text{s}_1\text{s}_4\text{s}_5 \\
+   p_y &= \text{s}_1\big[L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} - d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)\big] + d_6\text{c}_1\text{s}_4\text{s}_5 \\
+   p_z &= L_0 - L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)
+\end{align}
+
+\subsection{Tọa độ vị trí điểm đầu công tác}
+
+Trích xuất ba phần tử đầu của cột thứ tư trong ma trận ${}^0\mathbf{T}_6$, đặt
+\[
+   r = L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} - d_6(\text{s}_{23}\text{c}_5 + \text{c}_{23}\text{c}_4\text{s}_5)
+\]
+ta thu được tọa độ vị trí điểm đầu công tác $\mathbf{p} = \begin{bmatrix} x_E & y_E & z_E \end{bmatrix}^T$ theo các góc D--H:
+\begin{align}
+   x_E &= r\text{c}_1 - d_6\text{s}_1\text{s}_4\text{s}_5 \\
+   y_E &= r\text{s}_1 + d_6\text{c}_1\text{s}_4\text{s}_5 \\
+   z_E &= L_0 - L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23} + d_6(\text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5)
+\end{align}
+
+Khi biểu diễn trực tiếp theo các biến khớp $(q_1, q_2, q_3, q_4, q_5)$ thông qua phép đổi $\text{c}_2 = \sin q_2$, $\text{s}_2 = -\cos q_2$, $\text{c}_{23} = \sin(q_2 + q_3)$ và $\text{s}_{23} = -\cos(q_2 + q_3)$, tọa độ đầu công tác được viết tường minh là:
+\begin{align}
+   r &= L_1\sin q_2 + a_3\sin(q_2+q_3) + d_4\cos(q_2+q_3) + d_6\big[\cos(q_2+q_3)\cos q_5 - \sin(q_2+q_3)\cos q_4\sin q_5\big] \\
+   x_E &= r\cos q_1 - d_6\sin q_1\sin q_4\sin q_5 \\
+   y_E &= r\sin q_1 + d_6\cos q_1\sin q_4\sin q_5 \\
+   z_E &= L_0 + L_1\cos q_2 + a_3\cos(q_2+q_3) - d_4\sin(q_2+q_3) - d_6\big[\cos(q_2+q_3)\cos q_4\sin q_5 + \sin(q_2+q_3)\cos q_5\big]
+\end{align}
 
 \section{Chương trình MATLAB tính toán động học thuận vị trí}
 

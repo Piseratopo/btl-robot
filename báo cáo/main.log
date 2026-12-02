@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.8.7)  2 DEC 2026 22:57
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.8.7)  2 DEC 2026 23:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -989,7 +989,9 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
 \Hy@SectionHShift=\skip78
-) (main.aux)
+) (main.aux (chapter/chapter1.aux) (chapter/chapter2.aux)
+(chapter/chapter3.aux) (chapter/chapter4.aux) (chapter/chapter5.aux)
+(chapter/chapter6.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 65.
@@ -1086,9 +1088,6 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
 * h-part:(L,W,R)=(71.13188pt, 469.47049pt, 56.9055pt)
-* v-part:(T,H,B)=(71.13188pt, 702.78308ptlayoutoffset:(h,v)=(0.0pt,0.0pt)
-* modes: 
-* h-part:(L,W,R)=(71.13188pt, 469.47049pt, 56.9055pt)
 * v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
@@ -1170,30 +1169,42 @@ Chương 1.
  (chapter/chapter2.tex
 Chương 2.
 
-Overfull \hbox (22.75752pt too wide) in paragraph at lines 7--8
-[]\TU/TimesNewRoman(0)/m/n/12 Để phục vụ bài tập lớn mô phỏng động học của robo
-t, ta gắn các hệ tọa độ liên kết $\OMS/cmsy/m/n/12 f\OT1/cmr/m/n/12 0\OMS/cmsy/
-m/n/12 g\OML/cmm/m/it/12 ; \OMS/cmsy/m/n/12 f\OT1/cmr/m/n/12 1\OMS/cmsy/m/n/12 
-g\OML/cmm/m/it/12 ; [] ; \OMS/cmsy/m/n/12 f\OT1/cmr/m/n/12 6\OMS/cmsy/m/n/12 g$
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 61.
 
- []
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 61.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 61.
 
 [2
 
 
 
 
-]
+] [3]
+Overfull \hbox (59.00917pt too wide) detected at line 145
+[]
+ []
+
+[4]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 66.
+nput line 151.
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 68.
- [3] [4]) [5]
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 153.
+ [5] [6]) [7]
 \openout2 = `chapter/chapter3.aux'.
 
  (chapter/chapter3.tex
 Chương 3.
-) [6
+) [8
 
 
 
@@ -1203,7 +1214,7 @@ Chương 3.
 
  (chapter/chapter4.tex
 Chương 4.
-) [7
+) [9
 
 
 
@@ -1213,7 +1224,7 @@ Chương 4.
 
  (chapter/chapter5.tex
 Chương 5.
-) [8
+) [10
 
 
 
@@ -1223,7 +1234,7 @@ Chương 5.
 
  (chapter/chapter6.tex
 Chương 6.
-) [9
+) [11
 
 
 
@@ -1235,25 +1246,26 @@ Chương 6.
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 6612A90D46FE90A811023D2F500E9FC4;2695.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: 6612A90D46FE90A811023D2F500E9FC4;2695
+(rerunfilecheck)             After:  1A98262E914E23581D5B9F7308FBB57E;3147.
  ) 
 Here is how much of TeX's memory you used:
- 30604 strings out of 402629
- 619506 string characters out of 5439128
- 1417544 words of memory out of 5000000
- 59215 multiletter control sequences out of 15000+600000
- 635773 words of font info for 106 fonts, out of 8000000 for 9000
+ 30096 strings out of 402629
+ 608692 string characters out of 5439128
+ 1378544 words of memory out of 5000000
+ 58705 multiletter control sequences out of 15000+600000
+ 635789 words of font info for 108 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,13n,106p,588b,2451s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,104p,456b,2438s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (13 pages).
-out of 402629
- 619139 string characters out of 5439128
- 1417544 words of memory out of 5000000
- 59207 multiletter control sequences out of 15000+600000
- 635773 words of font info for 106 fonts, out of 8000000 for 9000
- 1348 hyphenation exceptions out of 8191
- 84i,13n,106p,597b,2451s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-Output written on main.pdf (13 pages).
+Output written on main.pdf (15 pages).

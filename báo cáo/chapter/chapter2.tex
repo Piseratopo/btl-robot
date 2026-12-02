@@ -2,6 +2,29 @@
 
 \section{Phương trình động học thuận vị trí}
 
+\subsection{Bảng thông số Denavit--Hartenberg}
+
+\begin{table}[H]
+   \centering
+   \caption{Bảng thông số Denavit--Hartenberg mô phỏng của robot MPXL2600}
+   \label{tab:dh_mpxl2600}
+   \begin{tblr}{
+      width = 0.88\textwidth,
+      colspec = {Q[c,m,2.2cm] Q[c,m,2.5cm] Q[c,m,2.2cm] Q[c,m,2.2cm] Q[c,m,2.2cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.7cm}
+   }
+      Khớp $i$ & $\theta_i$ & $d_i$ & $a_i$ & $\alpha_i$ \\
+      1 (S) & $q_1$ & $L_0$ & $0$ & $-90^\circ$ \\
+      2 (L) & $q_2 - 90^\circ$ & $0$ & $L_1$ & $0^\circ$ \\
+      3 (U) & $q_3$ & $0$ & $a_3$ & $-90^\circ$ \\
+      4 (R) & $q_4$ & $d_4$ & $0$ & $90^\circ$ \\
+      5 (B) & $q_5$ & $0$ & $0$ & $-90^\circ$ \\
+      6 (T) & $q_6$ & $d_6$ & $0$ & $0^\circ$ \\
+   \end{tblr}
+\end{table}
+
 Để biểu diễn ngắn gọn các ma trận biến đổi thuần nhất, ta đặt ký hiệu:
 \[
    \text{c}_k = \cos\theta_k, \quad \text{s}_k = \sin\theta_k \quad (k = 1, 2, \dots, 6), \qquad

@@ -2,7 +2,10 @@
 
 \section{Tính toán ma trận Jacoby thông qua ma trận $\mathbf{J}_H$}
 
-Ma trận Jacoby $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{6\times 6}$ thiết lập mối quan hệ giữa vectơ vận tốc khớp $\dot{\mathbf{q}} = \begin{bmatrix} \dot{q}_1 & \dot{q}_2 & \dot{q}_3 & \dot{q}_4 & \dot{q}_5 & \dot{q}_6 \end{bmatrix}^T$ và vectơ vận tốc dài -- vận tốc góc của khâu tác động cuối trong hệ tọa độ gốc $\{0\}$:
+Ma trận Jacoby $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{6\times 6}$ thiết lập mối quan hệ giữa vectơ vận tốc khớp $\dot{\mathbf{q}}$ và vectơ vận tốc dài -- vận tốc góc của khâu tác động cuối trong hệ tọa độ gốc $\{0\}$. Vectơ vận tốc khớp được viết là:
+\[
+   \dot{\mathbf{q}} = \begin{bmatrix} \dot{q}_1 & \dot{q}_2 & \dot{q}_3 & \dot{q}_4 & \dot{q}_5 & \dot{q}_6 \end{bmatrix}^T
+\]
 \begin{equation}
    \dot{\mathbf{X}} = \begin{bmatrix} \mathbf{v}_E \\ \boldsymbol{\omega}_E \end{bmatrix}
    = \begin{bmatrix} v_x & v_y & v_z & \omega_x & \omega_y & \omega_z \end{bmatrix}^T
@@ -147,11 +150,12 @@ Từ đó suy ra cột 2 của $\mathbf{J}_H$:
 
 \paragraph{6. Khớp 1 (với $i = 0$, sử dụng ${}^0\mathbf{T}_6$):}
 Sử dụng các phần tử của ma trận ${}^0\mathbf{T}_6$ đã tính ở chương trước, ta rút gọn được cột 1 của $\mathbf{J}_H$:
+Đặt $r_0 = L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}$, ta có:
 \begin{equation}
    \mathbf{J}_{H,1} = \begin{bmatrix}
-      -(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6)(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6\big] \\
-      (\text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6)(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + \text{c}_{23}\text{s}_5\text{c}_6\big] \\
-      \text{s}_4\text{s}_5\,(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}) \\
+      -(\text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6)r_0 + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6\big] \\
+      (\text{s}_4\text{c}_5\text{s}_6 - \text{c}_4\text{c}_6)r_0 + d_6\big[\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) + \text{c}_{23}\text{s}_5\text{c}_6\big] \\
+      \text{s}_4\text{s}_5\,r_0 \\
       -\text{s}_{23}(\text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6) - \text{c}_{23}\text{s}_5\text{c}_6 \\
       \text{s}_{23}(\text{c}_4\text{c}_5\text{s}_6 + \text{s}_4\text{c}_6) + \text{c}_{23}\text{s}_5\text{s}_6 \\
       \text{s}_{23}\text{c}_4\text{s}_5 - \text{c}_{23}\text{c}_5

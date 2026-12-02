@@ -1,2 +1,227 @@
-\chapter{Động học đảo vị trí Robot}
-% Nội dung Mục 4
+\chapter{Động học đảo vị trí}
+
+\section{Tách bài toán vị trí và định hướng}
+
+Cho trước ma trận biến đổi thuần nhất mong muốn của khâu tác động cuối $\{6\}$ đối với hệ tọa độ gốc $\{0\}$:
+\begin{equation}
+   {}^0\mathbf{T}_6 = \begin{bmatrix}
+      n_x & o_x & a_x & x_E \\
+      n_y & o_y & a_y & y_E \\
+      n_z & o_z & a_z & z_E \\
+      0   & 0   & 0   & 1
+   \end{bmatrix}
+   = \begin{bmatrix}
+      {}^0\mathbf{R}_6 & \mathbf{p}_E \\
+      \mathbf{0}_{1\times 3} & 1
+   \end{bmatrix}
+\end{equation}
+Mục tiêu của bài toán động học đảo là tìm tất cả các bộ góc khớp $\mathbf{q} = \begin{bmatrix} q_1 & q_2 & q_3 & q_4 & q_5 & q_6 \end{bmatrix}^T$ thỏa mãn phương trình động học thuận ở trên.
+
+Theo bảng thông số D--H (Bảng \ref{tab:dh_mpxl2600}), ba khớp cổ tay $(4, 5, 6)$ có $a_4 = a_5 = d_5 = 0$, nên ba trục khớp $z_3, z_4, z_5$ đồng quy tại tâm cổ tay $\mathbf{O}_W \equiv \mathbf{O}_4 \equiv \mathbf{O}_5$. Vì khâu đầu công tác chỉ dịch chuyển dọc theo trục $\mathbf{z}_5 \equiv \mathbf{a}$ một đoạn $d_6$, tọa độ tâm cổ tay $\mathbf{p}_W = \begin{bmatrix} x_W & y_W & z_W \end{bmatrix}^T$ được xác định duy nhất từ $\mathbf{p}_E$ và vectơ tiếp cận $\mathbf{a} = \begin{bmatrix} a_x & a_y & a_z \end{bmatrix}^T$:
+\begin{equation}
+   \mathbf{p}_W = \mathbf{p}_E - d_6\mathbf{a}
+   \quad \Longrightarrow \quad
+   \begin{cases}
+      x_W = x_E - d_6 a_x \\
+      y_W = y_E - d_6 a_y \\
+      z_W = z_E - d_6 a_z
+   \end{cases}
+\end{equation}
+
+Mặt khác, từ ma trận ${}^0\mathbf{T}_4 = {}^0\mathbf{T}_3 \cdot {}^3\mathbf{T}_4$, tọa độ tâm cổ tay chỉ phụ thuộc vào ba khớp đầu $(q_1, q_2, q_3)$:
+\begin{equation}
+   \label{eq:ik_pw}
+   \begin{cases}
+      x_W = \text{c}_1\big(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}\big) \\
+      y_W = \text{s}_1\big(L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}\big) \\
+      z_W = L_0 - L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23}
+   \end{cases}
+\end{equation}
+
+\section{Giải các góc khớp định vị $(q_1, q_2, q_3)$}
+
+\subsection{Xác định góc khớp $q_1$}
+
+Đặt $R_W = L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23}$ là tọa độ hướng tâm của $\mathbf{O}_W$ trong mặt phẳng cánh tay sau khi xoay góc $q_1$. Từ hai phương trình đầu của \eqref{eq:ik_pw}:
+\begin{equation}
+   x_W = R_W \cos q_1, \qquad y_W = R_W \sin q_1
+\end{equation}
+Khi $x_W^2 + y_W^2 > 0$, khớp 1 tồn tại hai nghiệm tương ứng với cấu hình vai thuận ($R_W > 0$) và cấu hình vai ngược ($R_W < 0$, đế quay thêm $180^\circ$ và cánh tay gập ngược về phía sau):
+\begin{equation}
+   q_1 = \begin{cases}
+      \operatorname{atan2}(y_W,\; x_W) & \text{với } R_W = +\sqrt{x_W^2 + y_W^2} \\[4pt]
+      \operatorname{atan2}(-y_W,\; -x_W) & \text{với } R_W = -\sqrt{x_W^2 + y_W^2}
+   \end{cases}
+\end{equation}
+hay viết thống nhất sau khi đã chọn nhánh $q_1$:
+\begin{equation}
+   R_W = x_W \cos q_1 + y_W \sin q_1
+\end{equation}
+*(Trường hợp $x_W = y_W = 0$, tâm cổ tay nằm trên trục $z_0$ là điểm kỳ dị vai, góc $q_1$ có thể chọn tùy ý, thường giữ nguyên giá trị hiện tại của $q_1$.)*
+
+\subsection{Xác định góc khớp $q_3$}
+
+Đặt $Z_W = z_W - L_0$. Với mỗi giá trị $q_1$ đã tìm được, hệ \eqref{eq:ik_pw} đưa về bài toán phẳng hai biến $(\theta_2, \theta_3)$:
+\begin{equation}
+   \label{eq:ik_planar}
+   \begin{cases}
+      L_1\text{c}_2 + a_3\text{c}_{23} - d_4\text{s}_{23} = R_W \\
+      -L_1\text{s}_2 - a_3\text{s}_{23} - d_4\text{c}_{23} = Z_W
+   \end{cases}
+\end{equation}
+Khai triển $\text{c}_{23} = \text{c}_2\text{c}_3 - \text{s}_2\text{s}_3$ và $\text{s}_{23} = \text{s}_2\text{c}_3 + \text{c}_2\text{s}_3$, rồi nhóm theo $\text{c}_2$ và $\text{s}_2$:
+\begin{equation}
+   \label{eq:ik_AB}
+   \begin{cases}
+      A\,\text{c}_2 - B\,\text{s}_2 = R_W \\
+      B\,\text{c}_2 + A\,\text{s}_2 = -Z_W
+   \end{cases}
+\end{equation}
+trong đó:
+\begin{equation}
+   A = L_1 + a_3\text{c}_3 - d_4\text{s}_3, \qquad B = a_3\text{s}_3 + d_4\text{c}_3
+\end{equation}
+Bình phương hai vế của \eqref{eq:ik_AB} rồi cộng lại, ta triệt tiêu được $\theta_2$:
+\begin{equation}
+   R_W^2 + Z_W^2 = A^2 + B^2 = L_1^2 + a_3^2 + d_4^2 + 2L_1(a_3\text{c}_3 - d_4\text{s}_3)
+\end{equation}
+Từ đó rút ra phương trình cho $\theta_3 = q_3$:
+\begin{equation}
+   a_3\cos q_3 - d_4\sin q_3 = \frac{R_W^2 + Z_W^2 - L_1^2 - a_3^2 - d_4^2}{2L_1}
+\end{equation}
+Đặt $D_{\text{arm}} = \sqrt{a_3^2 + d_4^2}$ và góc pha $\phi = \operatorname{atan2}(d_4, a_3)$, phương trình trở thành:
+\begin{equation}
+   \cos(q_3 + \phi) = C_3, \qquad \text{với } C_3 = \frac{R_W^2 + Z_W^2 - L_1^2 - a_3^2 - d_4^2}{2L_1\sqrt{a_3^2 + d_4^2}}
+\end{equation}
+Điều kiện để điểm nằm trong vùng làm việc của robot là $|C_3| \le 1$. Khi đó $\sin(q_3 + \phi) = \pm\sqrt{1 - C_3^2}$, cho hai nghiệm (khuỷu trên và khuỷu dưới):
+\begin{equation}
+   q_3 = \operatorname{atan2}\!\left(\pm\sqrt{1 - C_3^2},\; C_3\right) - \operatorname{atan2}(d_4,\; a_3)
+\end{equation}
+Nếu $d_4 = 0$ thì $\phi = 0$ và:
+\begin{equation}
+   C_3 = \frac{R_W^2 + Z_W^2 - L_1^2 - a_3^2}{2L_1 a_3}
+\end{equation}
+Khi đó:
+\begin{equation}
+   q_3 = \operatorname{atan2}\!\left(\pm\sqrt{1 - C_3^2},\; C_3\right)
+\end{equation}
+
+\subsection{Xác định góc khớp $q_2$}
+
+Với mỗi cặp $(q_1, q_3)$ vừa tìm được, giá trị $A$ và $B$ hoàn toàn xác định (với $A^2 + B^2 = R_W^2 + Z_W^2 > 0$). Giải hệ tuyến tính \eqref{eq:ik_AB} theo $(\text{c}_2, \text{s}_2)$:
+\begin{equation}
+   \begin{bmatrix} \text{c}_2 \\ \text{s}_2 \end{bmatrix}
+   = \frac{1}{A^2 + B^2}
+   \begin{bmatrix} A & B \\ -B & A \end{bmatrix}
+   \begin{bmatrix} R_W \\ -Z_W \end{bmatrix}
+   = \frac{1}{A^2 + B^2}
+   \begin{bmatrix} A R_W - B Z_W \\ -B R_W - A Z_W \end{bmatrix}
+\end{equation}
+Suy ra góc $\theta_2$ và biến khớp $q_2 = \theta_2 + 90^\circ$:
+\begin{equation}
+   \theta_2 = \operatorname{atan2}\big(-B R_W - A Z_W,\;\; A R_W - B Z_W\big)
+\end{equation}
+\begin{equation}
+   q_2 = \theta_2 + 90^\circ = \operatorname{atan2}\big(A R_W - B Z_W,\;\; B R_W + A Z_W\big)
+\end{equation}
+
+\section{Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}
+
+Sau khi có bộ nghiệm $(q_1, q_2, q_3)$, ma trận định hướng ${}^0\mathbf{R}_3$ được xác định từ ${}^0\mathbf{T}_3$:
+\begin{equation}
+   {}^0\mathbf{R}_3 = \begin{bmatrix}
+      \text{c}_1\text{c}_{23} & \text{s}_1 & -\text{c}_1\text{s}_{23} \\
+      \text{s}_1\text{c}_{23} & -\text{c}_1 & -\text{s}_1\text{s}_{23} \\
+      -\text{s}_{23} & 0 & -\text{c}_{23}
+   \end{bmatrix}
+\end{equation}
+Từ hệ thức ${}^0\mathbf{R}_6 = {}^0\mathbf{R}_3 \cdot {}^3\mathbf{R}_6$, ta tính ma trận định hướng cổ tay:
+\begin{equation}
+   {}^3\mathbf{R}_6 = \big({}^0\mathbf{R}_3\big)^T {}^0\mathbf{R}_6
+   = \begin{bmatrix}
+      u_{11} & u_{12} & u_{13} \\
+      u_{21} & u_{22} & u_{23} \\
+      u_{31} & u_{32} & u_{33}
+   \end{bmatrix}
+\end{equation}
+trong đó các phần tử $u_{ij}$ được tính tường minh theo $(q_1, \theta_{23})$ và các phần tử của ${}^0\mathbf{R}_6$:
+\begin{align}
+   u_{11} &= (\text{c}_1 n_x + \text{s}_1 n_y)\text{c}_{23} - n_z\text{s}_{23}, &
+   u_{12} &= (\text{c}_1 o_x + \text{s}_1 o_y)\text{c}_{23} - o_z\text{s}_{23}, &
+   u_{13} &= (\text{c}_1 a_x + \text{s}_1 a_y)\text{c}_{23} - a_z\text{s}_{23} \\
+   u_{21} &= \text{s}_1 n_x - \text{c}_1 n_y, &
+   u_{22} &= \text{s}_1 o_x - \text{c}_1 o_y, &
+   u_{23} &= \text{s}_1 a_x - \text{c}_1 a_y \\
+   u_{31} &= -(\text{c}_1 n_x + \text{s}_1 n_y)\text{s}_{23} - n_z\text{c}_{23}, &
+   u_{32} &= -(\text{c}_1 o_x + \text{s}_1 o_y)\text{s}_{23} - o_z\text{c}_{23}, &
+   u_{33} &= -(\text{c}_1 a_x + \text{s}_1 a_y)\text{s}_{23} - a_z\text{c}_{23}
+\end{align}
+
+Đối chiếu với biểu thức giải tích của ${}^3\mathbf{R}_6$ theo $(q_4, q_5, q_6)$ đã tính ở Chương 2:
+\begin{equation}
+   {}^3\mathbf{R}_6 = \begin{bmatrix}
+      \text{c}_4\text{c}_5\text{c}_6 - \text{s}_4\text{s}_6 & -\text{c}_4\text{c}_5\text{s}_6 - \text{s}_4\text{c}_6 & -\text{c}_4\text{s}_5 \\
+      \text{s}_4\text{c}_5\text{c}_6 + \text{c}_4\text{s}_6 & -\text{s}_4\text{c}_5\text{s}_6 + \text{c}_4\text{c}_6 & -\text{s}_4\text{s}_5 \\
+      \text{s}_5\text{c}_6 & -\text{s}_5\text{s}_6 & \text{c}_5
+   \end{bmatrix}
+   = \begin{bmatrix}
+      u_{11} & u_{12} & u_{13} \\
+      u_{21} & u_{22} & u_{23} \\
+      u_{31} & u_{32} & u_{33}
+   \end{bmatrix}
+\end{equation}
+
+\subsection{Xác định góc khớp \texorpdfstring{$q_5$}{q5}}
+
+Từ phần tử $(3, 3)$ và tổng bình phương hai phần tử $(1, 3), (2, 3)$:
+\begin{equation}
+   \cos q_5 = u_{33}, \qquad \sin q_5 = \pm\sqrt{u_{13}^2 + u_{23}^2} = \pm\sqrt{1 - u_{33}^2}
+\end{equation}
+Suy ra hai nghiệm cho khớp cổ tay $q_5$:
+\begin{equation}
+   q_5 = \operatorname{atan2}\!\left(\pm\sqrt{u_{13}^2 + u_{23}^2},\;\; u_{33}\right)
+\end{equation}
+
+\subsection{Xác định góc khớp \texorpdfstring{$q_4$ và $q_6$}{q4 và q6}}
+
+\begin{itemize}
+   \item \textbf{Trường hợp tổng quát ($\sin q_5 \neq 0$, tức $|u_{33}| < 1$):}
+   Từ cột 3 và hàng 3 của ${}^3\mathbf{R}_6$, ta rút ra duy nhất $q_4$ và $q_6$ tương ứng với từng dấu của $\sin q_5$:
+   \begin{equation}
+      q_4 = \operatorname{atan2}\!\left(\frac{-u_{23}}{\sin q_5},\;\; \frac{-u_{13}}{\sin q_5}\right), \qquad
+      q_6 = \operatorname{atan2}\!\left(\frac{-u_{32}}{\sin q_5},\;\; \frac{u_{31}}{\sin q_5}\right)
+   \end{equation}
+   Cụ thể, nếu chọn nhánh $\sin q_5 > 0$ thì $q_4 = \operatorname{atan2}(-u_{23}, -u_{13})$ và $q_6 = \operatorname{atan2}(-u_{32}, u_{31})$; nếu chọn nhánh $\sin q_5 < 0$ thì $q_4 = \operatorname{atan2}(u_{23}, u_{13})$ và $q_6 = \operatorname{atan2}(u_{32}, -u_{31})$ (tương đương đổi dấu cả $q_5$ và lật $q_4, q_6$ đi $180^\circ$).
+
+   \item \textbf{Trường hợp kỳ dị cổ tay ($\sin q_5 = 0$):}
+   Khi $\sin q_5 = 0$, trục khớp 4 và khớp 6 thẳng hàng nên chỉ xác định được tổ hợp tuyến tính của $q_4$ và $q_6$:
+   \begin{itemize}
+      \item Nếu $q_5 = 0^\circ$ ($u_{33} = 1$): ${}^3\mathbf{R}_6$ chỉ phụ thuộc vào $q_4 + q_6$, với
+      \[
+         q_4 + q_6 = \operatorname{atan2}(u_{21},\; u_{11})
+      \]
+      Ta có thể chọn $q_4 = 0$ (hoặc giữ nguyên $q_4$ ở bước trước), từ đó suy ra:
+      \[
+         q_6 = \operatorname{atan2}(u_{21}, u_{11}) - q_4
+      \]
+
+      \item Nếu $q_5 = \pm 180^\circ$ ($u_{33} = -1$): ${}^3\mathbf{R}_6$ chỉ phụ thuộc vào $q_4 - q_6$, với
+      \[
+         q_4 - q_6 = \operatorname{atan2}(-u_{21},\; u_{22})
+      \]
+      Tương tự, chọn giá trị tham chiếu cho $q_4$ (ví dụ $q_4 = 0$) và suy ra:
+      \[
+         q_6 = q_4 - \operatorname{atan2}(-u_{21}, u_{22})
+      \]
+   \end{itemize}
+\end{itemize}
+
+\section{Tổng hợp số lượng nghiệm và lựa chọn cấu hình}
+
+Với một điểm đích ${}^0\mathbf{T}_6$ nằm hoàn toàn trong vùng làm việc (và không rơi vào các điểm kỳ dị), bài toán động học đảo của robot MPXL2600 có tối đa $2 \times 2 \times 2 = 8$ bộ nghiệm phân biệt theo 3 cặp lựa chọn nhị phân:
+\begin{enumerate}
+   \item Nhánh khớp 1 ($2$ nghiệm): vai thuận ($R_W > 0$) / vai ngược ($R_W < 0$).
+   \item Nhánh khớp 3 ($2$ nghiệm): khuỷu trên / khuỷu dưới ($\pm\sqrt{1 - C_3^2}$).
+   \item Nhánh khớp 5 ($2$ nghiệm): cổ tay gập thuận ($\sin q_5 > 0$) / cổ tay gập ngược ($\sin q_5 < 0$).
+\end{enumerate}
+Khi triển khai điều khiển hoặc mô phỏng, trong 8 bộ nghiệm giải tích trên, ta loại bỏ các nghiệm vi phạm giới hạn góc khớp cơ khí và chọn bộ nghiệm có tổng độ dịch chuyển khớp $\sum_{i=1}^6 w_i |q_i - q_{i,\text{hiện tại}}|$ nhỏ nhất để quỹ đạo chuyển động trơn tru và liên tục.

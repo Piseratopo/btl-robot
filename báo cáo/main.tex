@@ -1,0 +1,136 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- CẤU HÌNH TIẾNG VIỆT & PHÔNG CHỮ CHO XELATEX ---
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{
+   \setmainfont{Times New Roman}
+}{
+   \setmainfont{TeX Gyre Termes}
+}
+
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+% --- CĂN LỀ & DÃN DÒNG CHUẨN BÁO CÁO ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+
+% --- TOÁN HỌC, BẢNG BIỂU, HÌNH ẢNH, MÃ NGUỒN ---
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figures/}}
+\usepackage{array, booktabs, longtable, multirow}
+\usepackage[labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tabularray}
+
+\lstset{
+   language=Matlab,
+   basicstyle=\ttfamily\small,
+   keywordstyle=\color{blue}\bfseries,
+   commentstyle=\color{gray}\itshape,
+   stringstyle=\color{teal},
+   numbers=left,
+   numberstyle=\tiny\color{gray},
+   breaklines=true,
+   frame=single,
+   tabsize=4
+}
+
+% --- ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG & HEADER/FOOTER ---
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+   {\normalfont\huge\bfseries\centering}{\chaptertitlename\ \thechapter}{10pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-15pt}{20pt}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Báo cáo môn học: Robot công nghiệp}}
+\fancyhead[R]{\small\textit{Yaskawa MPXL2600}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% TRANG BÌA
+% ---------------------------------------------------------
+\begin{titlepage}
+   \begin{tikzpicture}[remember picture, overlay]
+      \draw[line width=1.5pt]
+            ($(current page.north west) + (2.5cm,-2.0cm)$)
+            rectangle
+            ($(current page.south east) + (-1.5cm,2.0cm)$);
+      \draw[line width=0.5pt]
+            ($(current page.north west) + (2.65cm,-2.15cm)$)
+            rectangle
+            ($(current page.south east) + (-1.65cm,2.15cm)$);
+   \end{tikzpicture}
+
+   \begin{center}
+      \textbf{\large ĐẠI HỌC BÁCH KHOA HÀ NỘI} \\
+      \textbf{\large TRƯỜNG ĐIỆN -- ĐIỆN TỬ} \\
+      \vspace{0.2cm}
+      \rule{6cm}{0.5pt}
+
+      \vspace{2.2cm}
+      {\huge\textbf{BÁO CÁO MÔN HỌC}} \\
+      \vspace{0.4cm}
+      {\LARGE\textbf{ROBOT CÔNG NGHIỆP}}
+
+      \vspace{1.8cm}
+      {\large\textbf{ĐỐI TƯỢNG NGHIÊN CỨU:}} \\
+      \vspace{0.3cm}
+      {\Large\textbf{ROBOT YASKAWA MPXL2600}}
+   \end{center}
+
+   \vfill
+
+   \begin{flushright}
+      \begin{minipage}{0.7\textwidth}
+            \large
+            \begin{tabular}{ll}
+            \textbf{Giảng viên hướng dẫn:} & ........................................ \\
+            \textbf{Sinh viên thực hiện:}  & Bùi Nhật Minh \\
+            \textbf{Mã số sinh viên:}      & 20232585
+            \end{tabular}
+      \end{minipage}
+   \end{flushright}
+
+   \vspace{2.0cm}
+   \begin{center}
+      \textbf{Hà Nội, năm 2026}
+   \end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------
+% NỘI DUNG BÁO CÁO
+% ---------------------------------------------------------
+\include{chapter/chapter1}
+\include{chapter/chapter2}
+\include{chapter/chapter3}
+\include{chapter/chapter4}
+\include{chapter/chapter5}
+\include{chapter/chapter6}
+
+\end{document}

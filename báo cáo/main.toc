@@ -1,0 +1,10 @@
+\xpg@aux {}{vietnamese}
+\contentsline {chapter}{\numberline {1}Giới thiệu về Robot Yaskawa MPXL2600}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Động học thuận vị trí và chương trình MATLAB}{2}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Xây dựng hệ tọa độ và bảng thông số Denavit--Hartenberg}{2}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Phương trình động học thuận vị trí}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Chương trình MATLAB tính toán động học thuận vị trí}{3}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Ma trận Jacoby và chương trình MATLAB}{6}{chapter.3}%
+\contentsline {chapter}{\numberline {4}Động học đảo vị trí Robot}{7}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{8}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{9}{chapter.6}%

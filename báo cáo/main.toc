@@ -1,38 +1,53 @@
 \xpg@aux {}{vietnamese}
 \contentsline {chapter}{\numberline {1}Giới thiệu về Robot Yaskawa MPXL2600}{1}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Động học thuận vị trí và chương trình MATLAB}{2}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Phương trình động học thuận vị trí}{2}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Bảng thông số Denavit--Hartenberg}{2}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Các ma trận biến đổi thuần nhất thành phần}{2}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Ma trận biến đổi tổng hợp ${}^0\mathbf {T}_6$}{3}{subsection.2.1.3}%
-\contentsline {subsection}{\numberline {2.1.4}Tọa độ vị trí điểm đầu công tác}{4}{subsection.2.1.4}%
-\contentsline {section}{\numberline {2.2}Chương trình MATLAB tính toán động học thuận vị trí}{5}{section.2.2}%
-\contentsline {chapter}{\numberline {3}Ma trận Jacoby và chương trình MATLAB}{7}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Tính toán ma trận Jacoby thông qua ma trận $\mathbf {J}_H$}{7}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Xác định các ma trận ${}^i\mathbf {T}_6$ và từng cột của $\mathbf {J}_H$}{8}{subsection.3.1.1}%
-\contentsline {paragraph}{1. Khớp 6 (với $i = 5$, sử dụng ${}^5\mathbf {T}_6$):}{8}{paragraph*.5}%
-\contentsline {paragraph}{2. Khớp 5 (với $i = 4$, sử dụng ${}^4\mathbf {T}_6 = {}^4\mathbf {T}_5 \cdot {}^5\mathbf {T}_6$):}{8}{paragraph*.6}%
-\contentsline {paragraph}{3. Khớp 4 (với $i = 3$, sử dụng ${}^3\mathbf {T}_6 = {}^3\mathbf {T}_4 \cdot {}^4\mathbf {T}_6$):}{8}{paragraph*.7}%
-\contentsline {paragraph}{4. Khớp 3 (với $i = 2$, sử dụng ${}^2\mathbf {T}_6 = {}^2\mathbf {T}_3 \cdot {}^3\mathbf {T}_6$):}{9}{paragraph*.8}%
-\contentsline {paragraph}{5. Khớp 2 (với $i = 1$, sử dụng ${}^1\mathbf {T}_6 = {}^1\mathbf {T}_2 \cdot {}^2\mathbf {T}_6$):}{9}{paragraph*.9}%
-\contentsline {paragraph}{6. Khớp 1 (với $i = 0$, sử dụng ${}^0\mathbf {T}_6$):}{10}{paragraph*.10}%
-\contentsline {subsection}{\numberline {3.1.2}Tổng hợp ma trận $\mathbf {J}_H$ và ma trận Jacoby $\mathbf {J}$}{10}{subsection.3.1.2}%
-\contentsline {paragraph}{Cột 1 (khớp 1):}{11}{paragraph*.11}%
-\contentsline {paragraph}{Cột 2 (khớp 2):}{11}{paragraph*.12}%
-\contentsline {paragraph}{Cột 3 (khớp 3):}{11}{paragraph*.13}%
-\contentsline {paragraph}{Cột 4 (khớp 4):}{11}{paragraph*.14}%
-\contentsline {paragraph}{Cột 5 (khớp 5):}{12}{paragraph*.15}%
-\contentsline {paragraph}{Cột 6 (khớp 6):}{12}{paragraph*.16}%
-\contentsline {section}{\numberline {3.2}Chương trình MATLAB tính toán ma trận Jacoby}{12}{section.3.2}%
-\contentsline {chapter}{\numberline {4}Động học đảo vị trí}{15}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Tách bài toán vị trí và định hướng}{15}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Giải các góc khớp định vị $(q_1, q_2, q_3)$}{16}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Xác định góc khớp $q_1$}{16}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Xác định góc khớp $q_3$}{16}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Xác định góc khớp $q_2$}{17}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}{18}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Xác định góc khớp $q_5$}{18}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Xác định góc khớp $q_4$ và $q_6$}{19}{subsection.4.3.2}%
-\contentsline {section}{\numberline {4.4}Tổng hợp số lượng nghiệm và lựa chọn cấu hình}{19}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{21}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{22}{chapter.6}%
+\contentsline {section}{\numberline {1.1}Giới thiệu chung}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Ứng dụng trong công nghiệp}{1}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Các lĩnh vực ứng dụng}{1}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Lý do sử dụng robot trong buồng sơn}{2}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Kết cấu cơ khí}{2}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Cấu hình tổng thể}{2}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Kích thước hình học}{3}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Cổ tay Lemma}{4}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Lắp đặt và vùng làm việc}{5}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Các thông số kỹ thuật cơ bản}{6}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Thông số của tay máy}{6}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Phạm vi chuyển động, momen và quán tính cho phép}{6}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Tủ điều khiển DX200-FM}{7}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Hình ảnh và clip hoạt động}{7}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Nhận xét}{8}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Động học thuận vị trí và chương trình MATLAB}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Phương trình động học thuận vị trí}{9}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Bảng thông số Denavit--Hartenberg}{9}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Các ma trận biến đổi thuần nhất thành phần}{9}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Ma trận biến đổi tổng hợp ${}^0\mathbf {T}_6$}{10}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Tọa độ vị trí điểm đầu công tác}{11}{subsection.2.1.4}%
+\contentsline {section}{\numberline {2.2}Chương trình MATLAB tính toán động học thuận vị trí}{12}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Ma trận Jacoby và chương trình MATLAB}{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tính toán ma trận Jacoby thông qua ma trận $\mathbf {J}_H$}{14}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Xác định các ma trận ${}^i\mathbf {T}_6$ và từng cột của $\mathbf {J}_H$}{15}{subsection.3.1.1}%
+\contentsline {paragraph}{1. Khớp 6 (với $i = 5$, sử dụng ${}^5\mathbf {T}_6$):}{15}{paragraph*.13}%
+\contentsline {paragraph}{2. Khớp 5 (với $i = 4$, sử dụng ${}^4\mathbf {T}_6 = {}^4\mathbf {T}_5 \cdot {}^5\mathbf {T}_6$):}{15}{paragraph*.14}%
+\contentsline {paragraph}{3. Khớp 4 (với $i = 3$, sử dụng ${}^3\mathbf {T}_6 = {}^3\mathbf {T}_4 \cdot {}^4\mathbf {T}_6$):}{15}{paragraph*.15}%
+\contentsline {paragraph}{4. Khớp 3 (với $i = 2$, sử dụng ${}^2\mathbf {T}_6 = {}^2\mathbf {T}_3 \cdot {}^3\mathbf {T}_6$):}{16}{paragraph*.16}%
+\contentsline {paragraph}{5. Khớp 2 (với $i = 1$, sử dụng ${}^1\mathbf {T}_6 = {}^1\mathbf {T}_2 \cdot {}^2\mathbf {T}_6$):}{16}{paragraph*.17}%
+\contentsline {paragraph}{6. Khớp 1 (với $i = 0$, sử dụng ${}^0\mathbf {T}_6$):}{17}{paragraph*.18}%
+\contentsline {subsection}{\numberline {3.1.2}Tổng hợp ma trận $\mathbf {J}_H$ và ma trận Jacoby $\mathbf {J}$}{17}{subsection.3.1.2}%
+\contentsline {paragraph}{Cột 1 (khớp 1):}{18}{paragraph*.19}%
+\contentsline {paragraph}{Cột 2 (khớp 2):}{18}{paragraph*.20}%
+\contentsline {paragraph}{Cột 3 (khớp 3):}{18}{paragraph*.21}%
+\contentsline {paragraph}{Cột 4 (khớp 4):}{18}{paragraph*.22}%
+\contentsline {paragraph}{Cột 5 (khớp 5):}{19}{paragraph*.23}%
+\contentsline {paragraph}{Cột 6 (khớp 6):}{19}{paragraph*.24}%
+\contentsline {section}{\numberline {3.2}Chương trình MATLAB tính toán ma trận Jacoby}{19}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Động học đảo vị trí}{22}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Tách bài toán vị trí và định hướng}{22}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Giải các góc khớp định vị $(q_1, q_2, q_3)$}{23}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Xác định góc khớp $q_1$}{23}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Xác định góc khớp $q_3$}{23}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Xác định góc khớp $q_2$}{24}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}{25}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Xác định góc khớp $q_5$}{25}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Xác định góc khớp $q_4$ và $q_6$}{26}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Tổng hợp số lượng nghiệm và lựa chọn cấu hình}{26}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{28}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{29}{chapter.6}%

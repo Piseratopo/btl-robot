@@ -4,9 +4,18 @@
 
 \subsection{Bảng thông số Denavit--Hartenberg}
 
+Bảng thông số D--H được xây dựng theo quy ước D--H chuẩn, ma trận biến đổi giữa hai hệ tọa độ liên tiếp là $\mathbf{A}_i = \mathrm{Rot}(z,\theta_i)\,\mathrm{Trans}(z,d_i)\,\mathrm{Trans}(x,a_i)\,\mathrm{Rot}(x,\alpha_i)$. Các góc khớp $q_i$ được chọn sao cho $q = 0$ ứng với \textbf{tư thế tham chiếu} trên bản vẽ của nhà sản xuất (Hình~\ref{fig:vung_lam_viec}, Chương~1): cánh tay dưới thẳng đứng, cánh tay trên nằm ngang hướng ra phía trước và trục dụng cụ hướng ra phía trước. Hình~\ref{fig:dh_khung} đặt các hệ tọa độ $O_0x_0y_0z_0, \ldots, O_6x_6y_6z_6$ lên robot ở tư thế này; theo quy ước D--H, trục $z_{i-1}$ là trục quay của khớp $i$.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.95\textwidth]{robot_dh_khung_toa_do.png}
+   \caption{Các hệ tọa độ D--H gắn lên robot MPXL2600 ở tư thế $q = 0$, nhìn từ bên cạnh (trục $x_0$ hướng sang phải, trục $y_0$ hướng vào trang). Ký hiệu $\otimes$: trục hướng vào trang, $\odot$: trục hướng ra khỏi trang. Hình nền là hình chiếu cạnh trong datasheet \cite{yaskawa_ds965} đã làm sạch.}
+   \label{fig:dh_khung}
+\end{figure}
+
 \begin{table}[H]
    \centering
-   \caption{Bảng thông số Denavit--Hartenberg mô phỏng của robot MPXL2600}
+   \caption{Bảng thông số Denavit--Hartenberg của robot MPXL2600 (mô hình cổ tay đơn giản hoá)}
    \label{tab:dh_mpxl2600}
    \begin{tblr}{
       width = 0.88\textwidth,
@@ -18,19 +27,49 @@
       Khớp $i$ & $\theta_i$ & $d_i$ & $a_i$ & $\alpha_i$ \\
       1 (S) & $q_1$ & $L_0$ & $0$ & $-90^\circ$ \\
       2 (L) & $q_2 - 90^\circ$ & $0$ & $L_1$ & $0^\circ$ \\
-      3 (U) & $q_3$ & $0$ & $a_3$ & $-90^\circ$ \\
+      3 (U) & $-q_3$ & $0$ & $a_3$ & $-90^\circ$ \\
       4 (R) & $q_4$ & $d_4$ & $0$ & $90^\circ$ \\
       5 (B) & $q_5$ & $0$ & $0$ & $-90^\circ$ \\
       6 (T) & $q_6$ & $d_6$ & $0$ & $0^\circ$ \\
    \end{tblr}
 \end{table}
 
+Giá trị các thông số hình học lấy từ bản vẽ của nhà sản xuất \cite{yaskawa_manual} (Bảng~\ref{tab:dh_giatri}):
+
+\begin{table}[H]
+   \centering
+   \caption{Giá trị các thông số hình học trong bảng D--H}
+   \label{tab:dh_giatri}
+   \begin{tblr}{
+      width = 0.9\textwidth,
+      colspec = {Q[c,m,1.6cm] Q[c,m,2.2cm] Q[l,m,9cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.65cm}
+   }
+      Thông số & Giá trị (mm) & Ý nghĩa \\
+      $L_0$ & $600$ & Từ mặt đế (gốc $O_0$) đến trục khớp L \\
+      $L_1$ & $1000$ & Từ trục khớp L đến trục khớp U (cánh tay dưới) \\
+      $a_3$ & $0$ & Độ lệch giữa trục U và đường tâm trục R (theo bản vẽ, hai trục cắt nhau) \\
+      $d_4$ & $1100$ & Từ trục U đến tâm cổ tay $O_4 \equiv O_5$ dọc cánh tay trên \\
+      $d_6$ & $107$ & Từ tâm cổ tay đến mặt bích dụng cụ $O_6$ \\
+   \end{tblr}
+\end{table}
+
+\textbf{Quy ước chiều dương.} $q_1$ dương quay ngược chiều kim đồng hồ khi nhìn từ trên xuống; $q_2$ dương làm cánh tay dưới ngả ra phía trước; $q_3$ dương nâng cánh tay trên lên (trục $z_2$ hướng vào trang nên $\theta_3 = -q_3$). Nhờ vậy giới hạn khớp ở Bảng~\ref{tab:pham_vi} áp dụng trực tiếp cho $q_i$. Chiều dương của $q_4, q_5, q_6$ được lấy theo quy tắc bàn tay phải quanh $z_3, z_4, z_5$.
+
+\textbf{Mô hình cổ tay.} Mô hình dùng cổ tay đơn giản hoá: ba trục R, B, T đồng quy tại tâm cổ tay $O_4 \equiv O_5$ (cách trục U một đoạn $d_4 = 1100\ \text{mm}$), và mặt bích $O_6$ cách tâm cổ tay $d_6 = 107\ \text{mm}$ dọc trục T. Cách này bỏ qua các độ lệch $141{,}5\ \text{mm}$ và $165\ \text{mm}$ của cổ tay thật (Hình~\ref{fig:co_tay}), nên vị trí $O_6$ của mô hình có thể lệch so với tâm mặt bích thật (tới cỡ $\sqrt{141{,}5^2 + 165^2} \approx 217\ \text{mm}$ nếu cả hai độ lệch cùng áp dụng). Đổi lại bài toán động học đảo ở Chương~4 giải được dạng đóng nhờ tách tâm cổ tay.
+
+\textbf{Kiểm tra với bản vẽ.} Với bảng D--H trên, ở $q = 0$ ta có tâm cổ tay tại $(1100,\ 0,\ 1600)\ \text{mm}$ và mặt bích tại $(1207,\ 0,\ 1600)\ \text{mm}$, đúng tư thế tham chiếu. Quét $q_2 \in [-65^\circ, 130^\circ]$, $q_3 \in [-65^\circ, 180^\circ]$ cho tâm cổ tay tầm với ngang $2100\ \text{mm}$ (bản vẽ: $R2100$), độ sâu $1743\ \text{mm}$ dưới mặt phẳng trục L (bản vẽ: $1743$) và tầm lùi $2006\ \text{mm}$ (bản vẽ: $2007$); độ cao cực đại $2100\ \text{mm}$ trên trục L cộng độ sâu cho $3843\ \text{mm}$, khớp với tầm với dọc $3844\ \text{mm}$ trong datasheet. Riêng độ cao $2000\ \text{mm}$ ghi trên Hình~\ref{fig:vung_lam_viec} không khớp với kết quả $2100\ \text{mm}$ của mô hình hình học thuần túy, có thể do một ràng buộc khác của nhà sản xuất mà mô hình không xét.
+
+\canbosung{các phần bên dưới (các ma trận thành phần, công thức $\mathbf{p}$, chương trình MATLAB ở mục 2.2, Chương 3, Chương 4 và hai file \texttt{.m}) vẫn đang viết theo bảng D--H cũ ($\theta_3 = q_3$, $a_3 = 1100$, $d_4 = 0$ và các giá trị mặc định $L_0 = 757{,}6$, $L_1 = 1144$, $d_6 = 469$). Cần cập nhật đồng bộ theo bảng này, đặc biệt dấu $\theta_3 = -q_3$ ở các phép biến đổi và ở lời giải $q_3$ của Chương 4}
+
 Để biểu diễn ngắn gọn các ma trận biến đổi thuần nhất, ta đặt ký hiệu:
 \[
    \text{c}_k = \cos\theta_k, \quad \text{s}_k = \sin\theta_k \quad (k = 1, 2, \dots, 6), \qquad
    \text{c}_{23} = \cos(\theta_2 + \theta_3), \quad \text{s}_{23} = \sin(\theta_2 + \theta_3)
 \]
-trong đó $\theta_1 = q_1$, $\theta_2 = q_2 - 90^\circ$, $\theta_3 = q_3$, $\theta_4 = q_4$, $\theta_5 = q_5$, $\theta_6 = q_6$ theo Bảng \ref{tab:dh_mpxl2600}.
+trong đó $\theta_1 = q_1$, $\theta_2 = q_2 - 90^\circ$, $\theta_3 = -q_3$, $\theta_4 = q_4$, $\theta_5 = q_5$, $\theta_6 = q_6$ theo Bảng \ref{tab:dh_mpxl2600}.
 
 \subsection{Các ma trận biến đổi thuần nhất thành phần}
 

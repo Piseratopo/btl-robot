@@ -3,40 +3,55 @@
 % Đánh dấu nội dung nhóm cần tự bổ sung (hiển thị màu đỏ, xoá macro này khi hoàn thiện)
 \newcommand{\canbosung}[1]{\textcolor{red}{\textbf{[CẦN BỔ SUNG: #1]}}}
 
+% Tài liệu nguồn của chương:
+%   [1] yaskawa_ds965   : datasheet tóm tắt MPXL2600 (DS-965, 10/2021)
+%   [2] yaskawa_manual  : sách hướng dẫn MOTOMAN-MPXL2600, mã 193497-1CD
+
 \section{Giới thiệu chung}
 
-Robot Yaskawa MPXL2600 (thuộc dòng Motoman) là robot công nghiệp sáu bậc tự do, cấu trúc tay máy khớp quay thẳng đứng (\textit{vertical jointed-arm}), do Yaskawa phát triển cho các ứng dụng \textbf{sơn phủ} (coating) và \textbf{phun/bơm định lượng} (dispensing). Theo tài liệu của nhà sản xuất, đây là robot sơn cỡ trung, tốc độ cao, được trang bị cổ tay kiểu Lemma, tải trọng cổ tay $10\ \text{kg}$, tầm với ngang $2100\ \text{mm}$ và độ lặp lại $\pm 0{,}5\ \text{mm}$ \cite{yaskawa_ds965}.
+Robot Yaskawa MPXL2600 (dòng Motoman, mã máy \texttt{YR-MPXL2600-*00}, cấu hình tiêu chuẩn) là robot công nghiệp sáu bậc tự do, cấu trúc tay máy khớp quay thẳng đứng (\textit{vertical jointed-arm}), do Yaskawa phát triển cho các ứng dụng \textbf{sơn phủ} (coating) và \textbf{phun/bơm định lượng} (dispensing). Theo datasheet của nhà sản xuất, đây là robot sơn cỡ trung, tốc độ cao, có cổ tay kiểu Lemma, tải trọng cổ tay $10\ \text{kg}$, tầm với ngang $2100\ \text{mm}$ và độ lặp lại $\pm 0{,}5\ \text{mm}$ \cite{yaskawa_ds965}. Độ lặp lại được xác định theo tiêu chuẩn ISO~9283 \cite{yaskawa_manual}.
 
 Một số đặc điểm nổi bật của robot:
 \begin{itemize}
-   \item Tải trọng cổ tay $10\ \text{kg}$, phù hợp để gắn các loại súng phun và đầu phun chuông (\textit{bell}) cỡ lớn.
-   \item Cánh tay trên có dạng thuôn gọn, có sẵn các điểm gá để đi ống dẫn sơn/khí thuận tiện.
-   \item Cấu trúc cho phép tận dụng hiệu quả vùng làm việc, đặt robot gần chi tiết hơn và tiết kiệm diện tích sàn.
-   \item Đạt chứng nhận Factory Mutual (FM) cho môi trường nguy hiểm cháy nổ \textit{Class I, Division 1}, tức là có thể làm việc trong buồng sơn có hơi dung môi.
-   \item Có thể lắp trên sàn, trên tường hoặc trên trần để linh hoạt trong bố trí dây chuyền.
-   \item Cổ tay Lemma tối ưu cho chuyển động qua lại (\textit{reciprocating}), thích hợp để sơn các mặt phẳng ngang và dọc của chi tiết trên băng chuyền chuyển động.
+   \item Tải trọng cổ tay $10\ \text{kg}$, phù hợp để gắn các loại súng phun và đầu phun chuông (\textit{bell}) cỡ lớn \cite{yaskawa_ds965}.
+   \item Cánh tay trên dạng thuôn gọn, có sẵn các điểm gá để đi ống dẫn sơn/khí; trên tay máy có các lỗ ren để gắn thiết bị ngoại vi với tổng tải (kể cả tải cổ tay) không quá $30\ \text{kg}$ \cite{yaskawa_ds965,yaskawa_manual}.
+   \item Cấu trúc cho phép tận dụng hiệu quả vùng làm việc, đặt robot gần chi tiết hơn và tiết kiệm diện tích sàn \cite{yaskawa_ds965}.
+   \item Kết cấu chống nổ, được chứng nhận Factory Mutual (FM) cho môi trường nguy hiểm \textit{Class I, Division 1} (xem mục~\ref{sec:ungdung}) \cite{yaskawa_manual}.
+   \item Lắp được trên sàn, tường hoặc trần để linh hoạt trong bố trí dây chuyền \cite{yaskawa_ds965}.
+   \item Cổ tay Lemma tối ưu cho chuyển động qua lại (\textit{reciprocating}), thích hợp để sơn các mặt phẳng ngang và dọc của chi tiết trên băng chuyền chuyển động \cite{yaskawa_ds965}.
 \end{itemize}
 
 Robot được điều khiển bằng tủ điều khiển \textbf{DX200-FM} có phần mềm chuyên dụng cho sơn (điều khiển thời điểm bóp cò, hiệu chuẩn khí, chương trình thời gian van, lệnh bắt đầu/kết thúc phun, tệp điều kiện sơn) và hỗ trợ các mạng công nghiệp thông dụng như EtherNet/IP, CC-Link, DeviceNet, PROFINET, EtherCAT \cite{yaskawa_ds965}.
 
 \section{Ứng dụng trong công nghiệp}
+\label{sec:ungdung}
 
 \subsection{Các lĩnh vực ứng dụng}
 
-Theo nhà sản xuất, MPXL2600 được dùng cho hai nhóm ứng dụng chính là \textbf{sơn phủ} và \textbf{phun/bơm định lượng}. Trong thực tế công nghiệp, các ứng dụng này gồm:
+Theo nhà sản xuất, MPXL2600 được dùng cho hai nhóm ứng dụng là \textbf{sơn phủ} và \textbf{phun/bơm định lượng}, trong đó ứng dụng điển hình là sơn các chi tiết ô tô và các ứng dụng phủ công nghiệp khác \cite{yaskawa_ds965}. Cụ thể:
 \begin{itemize}
-   \item \textbf{Sơn chi tiết ô tô}: cản xe, ốp nhựa, khung và các cụm chi tiết trong dây chuyền sơn tự động, nơi chất lượng lớp sơn phải đồng đều và ổn định giữa các sản phẩm.
-   \item \textbf{Sơn phủ các sản phẩm công nghiệp khác}: thiết bị gia dụng, linh kiện kim loại hoặc nhựa, vật liệu cần phủ bảo vệ hay phủ trang trí.
-   \item \textbf{Phun/bơm định lượng}: phun hoặc bôi keo, chất bịt kín, chất phủ lên bề mặt theo quỹ đạo định sẵn.
+   \item \textbf{Sơn chi tiết ô tô}: sơn các cụm chi tiết trong dây chuyền sơn tự động, nơi lớp sơn phải đồng đều và ổn định giữa các sản phẩm.
+   \item \textbf{Sơn phủ công nghiệp khác}: các sản phẩm cần lớp phủ bảo vệ hoặc trang trí, được cấp chi tiết trên băng chuyền chuyển động.
+   \item \textbf{Phun/bơm định lượng}: phun hoặc bôi vật liệu (ví dụ keo, chất bịt kín, chất phủ) lên bề mặt theo quỹ đạo định sẵn.
 \end{itemize}
 
 \subsection{Lý do sử dụng robot trong buồng sơn}
 
 \begin{itemize}
-   \item \textbf{An toàn cho người lao động}: buồng sơn chứa hơi dung môi dễ cháy nổ và độc hại; robot đạt chuẩn FM Class I, Div.~1 thay con người làm việc trong môi trường này. Tủ điều khiển có thể kèm Functional Safety Unit (Category 3, PLd) cho phép điều khiển tốc độ an toàn và giới hạn không gian làm việc, giúp robot hoạt động trong buồng sơn nhỏ có thao tác thủ công liền kề \cite{yaskawa_ds965}.
+   \item \textbf{An toàn cho người lao động}: buồng sơn chứa hơi dung môi dễ cháy nổ và độc hại; robot có kết cấu chống nổ thay con người làm việc trong môi trường này. Tủ điều khiển có thể kèm Functional Safety Unit (Category 3, PLd) cho phép điều khiển tốc độ an toàn và giới hạn không gian làm việc, giúp robot hoạt động trong buồng sơn nhỏ có thao tác thủ công liền kề \cite{yaskawa_ds965}.
    \item \textbf{Chất lượng đồng đều}: độ lặp lại $\pm 0{,}5\ \text{mm}$ và quỹ đạo chuyển động trơn giúp lớp sơn có độ dày ổn định.
    \item \textbf{Tiết kiệm vật liệu và diện tích}: bám sát quỹ đạo, bật/tắt súng phun đúng thời điểm giảm hao hụt sơn; kích thước cơ khí gọn cho phép đặt robot gần chi tiết.
 \end{itemize}
+
+\subsection{Cấu trúc chống nổ và chứng nhận}
+
+Robot MPXL2600 dùng cấu trúc chống nổ kiểu \textbf{nén áp} (\textit{Type X pressurization}): khí sạch được giữ ở áp suất dương bên trong thân robot nên hơi dung môi bên ngoài không xâm nhập được, và áp suất này được giám sát bằng khối công tắc áp suất (\textit{pressure switch unit}) đi kèm. Ký hiệu chống nổ ghi trong sách hướng dẫn \cite{yaskawa_manual} gồm:
+\begin{itemize}
+   \item FM (Mỹ): \textit{Class I, Division 1, Groups C, D, T4} và \textit{Class I, Zone 1, AEx ia px IIB T4}; FM (Canada) tương tự.
+   \item ATEX: \textit{II 2G Ex ib pxb IIB T4 Gb}.
+   \item Ngoài ra còn có ký hiệu theo tiêu chuẩn TIIS (Nhật Bản), Hàn Quốc và Đài Loan.
+\end{itemize}
+Phạm vi nhiệt độ môi trường áp dụng cho các chứng nhận ghi trên nhãn là $0$ đến $40^\circ\text{C}$.
 
 \canbosung{ảnh minh hoạ robot MPXL2600 trong dây chuyền sơn thực tế (nếu có), ghi rõ nguồn ảnh}
 
@@ -44,11 +59,11 @@ Theo nhà sản xuất, MPXL2600 được dùng cho hai nhóm ứng dụng chín
 
 \subsection{Cấu hình tổng thể}
 
-MPXL2600 có $6$ trục điều khiển, kiểu khớp quay thẳng đứng. Ba trục đầu (S, L, U) định vị vị trí của cổ tay; ba trục sau (R, B, T) thuộc cổ tay Lemma định hướng cho dụng cụ. Tên gọi và chức năng các trục theo datasheet được cho ở Bảng~\ref{tab:truc_mpxl2600}.
+MPXL2600 có $6$ trục điều khiển, kiểu khớp quay thẳng đứng. Ba trục đầu (S, L, U) định vị vị trí của cổ tay; ba trục sau (R, B, T) thuộc cổ tay Lemma định hướng cho dụng cụ. Tên gọi và chức năng các trục theo tài liệu của nhà sản xuất được cho ở Bảng~\ref{tab:truc_mpxl2600}, chiều dương/âm của từng trục thể hiện ở Hình~\ref{fig:ten_truc}.
 
 \begin{table}[H]
    \centering
-   \caption{Các trục điều khiển của robot MPXL2600}
+   \caption{Các trục điều khiển của robot MPXL2600 \cite{yaskawa_ds965,yaskawa_manual}}
    \label{tab:truc_mpxl2600}
    \begin{tblr}{
       width = 0.95\textwidth,
@@ -57,34 +72,41 @@ MPXL2600 có $6$ trục điều khiển, kiểu khớp quay thẳng đứng. Ba 
       row{1} = {font=\bfseries, bg=gray!15, c},
       rows = {ht=0.7cm}
    }
-      Khớp & Trục & Tên gọi (datasheet) & Chức năng \\
+      Khớp & Trục & Tên gọi & Chức năng \\
       1 & S & Turning/Sweep & Quay toàn bộ thân robot quanh trục thẳng đứng \\
       2 & L & Lower Arm & Nâng/hạ cánh tay dưới \\
       3 & U & Upper Arm & Nâng/hạ cánh tay trên (góc tương đối so với cánh tay dưới) \\
       4 & R & Wrist Roll & Quay cổ tay quanh trục dọc cánh tay trên \\
-      5 & B & Bend/Pitch/Yaw & Gập cổ tay \\
+      5 & B & Wrist Pitch/Yaw (Bend) & Gập cổ tay \\
       6 & T & Wrist Twist & Xoay mặt bích gắn dụng cụ \\
    \end{tblr}
 \end{table}
 
-\subsection{Kích thước hình học}
+\begin{figure}[H]
+   \centering
+   \includegraphics[height=8.5cm]{hinh_5_1_ten_truc.png}
+   \caption{Tên các bộ phận, các trục và chiều chuyển động dương/âm (nguồn: \cite{yaskawa_manual}, Hình 5-1)}
+   \label{fig:ten_truc}
+\end{figure}
 
-Bản vẽ kích thước trong datasheet được trích ở Hình~\ref{fig:ban_ve_canh}. Các kích thước chính (đơn vị mm, chỉ mang tính tham khảo theo ghi chú của nhà sản xuất) được tổng hợp trong Bảng~\ref{tab:kich_thuoc}.
+\subsection{Kích thước hình học và vùng làm việc}
+
+Hình~\ref{fig:vung_lam_viec} là bản vẽ kích thước và vùng bao của điểm P (P-point, tâm mặt bích dụng cụ) theo sách hướng dẫn; các kích thước chính được tổng hợp trong Bảng~\ref{tab:kich_thuoc}. Theo ghi chú của nhà sản xuất, các kích thước chỉ mang tính tham khảo \cite{yaskawa_ds965}.
 
 \begin{figure}[H]
    \centering
-   \includegraphics[width=0.75\textwidth]{ban_ve_hinh_chieu_canh.png}
-   \caption{Hình chiếu cạnh và vùng làm việc của robot MPXL2600 (nguồn: \cite{yaskawa_ds965})}
-   \label{fig:ban_ve_canh}
+   \includegraphics[width=0.9\textwidth]{hinh_5_3_vung_lam_viec.png}
+   \caption{Kích thước và vùng làm việc của điểm P (nguồn: \cite{yaskawa_manual}, Hình 5-3)}
+   \label{fig:vung_lam_viec}
 \end{figure}
 
 \begin{table}[H]
    \centering
-   \caption{Các kích thước chính ghi trên bản vẽ hình chiếu cạnh (mm)}
+   \caption{Các kích thước chính trên bản vẽ (mm) \cite{yaskawa_manual}}
    \label{tab:kich_thuoc}
    \begin{tblr}{
       width = 0.95\textwidth,
-      colspec = {Q[c,m,3.6cm] Q[l,m,9.6cm]},
+      colspec = {Q[c,m,3.2cm] Q[l,m,9.8cm]},
       hlines, vlines,
       row{1} = {font=\bfseries, bg=gray!15, c},
       rows = {ht=0.7cm}
@@ -92,35 +114,46 @@ Bản vẽ kích thước trong datasheet được trích ở Hình~\ref{fig:ban
       Kích thước & Ý nghĩa trên bản vẽ \\
       $600$ & Từ mặt đế lắp robot đến trục khớp L \\
       $1000$ & Từ trục khớp L đến trục khớp U (cánh tay dưới) \\
-      $1100$ & Từ trục khớp U đến cụm cổ tay (cánh tay trên) \\
-      $328$ & Khoảng nhô ra phía sau của cụm khớp U tính đến đường tâm trục thẳng đứng \\
-      $107;\ 80;\ 141{,}5$ & Các kích thước của cụm cổ tay Lemma và mặt bích dụng cụ \\
-      $1144$ & Từ mặt đế xuống điểm thấp nhất mà robot với tới \\
-      $R2100$ & Bán kính tầm với ngang tối đa \\
-      $R522$ & Bán kính vùng không với tới được gần trục S nhất \\
+      $328$ & Từ mặt sau của cụm khớp U đến đường tâm thẳng đứng của robot \\
+      $1100$ & Từ đường tâm thẳng đứng đến vùng cổ tay (cánh tay trên, khi cánh tay trên nằm ngang) \\
+      $107$ & Từ cổ tay đến điểm P theo phương cánh tay trên \\
+      $165;\ 141{,}5$ & Độ lệch của cổ tay/điểm P so với đường tâm trục R, đo trên hình chiếu bằng ($165$) và hình chiếu cạnh ($141{,}5$) (Hình~\ref{fig:co_tay}) \\
+      $R2100$ & Bán kính tầm với ngang tối đa của điểm P \\
+      $R522$ & Bán kính vùng gần trục S mà điểm P không với tới \\
+      $2000;\ 1743$ & Độ cao tối đa trên và độ sâu tối đa dưới mặt phẳng ngang đi qua trục L của điểm P \\
+      $(755{,}6);\ (550)$ & Kích thước tham khảo trên hình chiếu bên (đặt trong ngoặc) \\
    \end{tblr}
 \end{table}
 
-\noindent Tổng các kích thước theo phương thẳng đứng $1144 + 600 + 1000 + 1100 = 3844\ \text{mm}$ trùng với tầm với dọc ghi trong thông số kỹ thuật. Các giá trị $L_0$, $L_1$, $a_3$ dùng trong bảng Denavit--Hartenberg ở Chương~2 được xác định từ các kích thước này.
+\noindent Các giá trị $600$, $1000$, $1100$ và $107$ là cơ sở để xác định $L_0$, $L_1$, $d_4$ và $d_6$ trong bảng Denavit--Hartenberg ở Chương~2. Từ Hình~\ref{fig:vung_lam_viec}, độ sâu $1743\ \text{mm}$ dưới trục L ứng với khoảng $1143\ \text{mm}$ dưới mặt đế. Nếu coi cánh tay dưới $1000\ \text{mm}$ và cánh tay trên $1100\ \text{mm}$ là hai khâu phẳng thì tầm với dọc tính được bằng $2100 + 1743 = 3843\ \text{mm}$, khớp với giá trị $3844\ \text{mm}$ trong datasheet tóm tắt \cite{yaskawa_ds965}; Chương~2 trình bày phép kiểm tra này. Riêng độ cao $2000\ \text{mm}$ ghi trên Hình~\ref{fig:vung_lam_viec} thấp hơn $2100\ \text{mm}$ của mô hình hình học và chưa được giải thích.
 
-\canbosung{nhóm đối chiếu lại việc gán các kích thước $600$, $1000$, $1100$, $107$, $80$, $141{,}5$ với các thông số $L_0, L_1, a_3, d_4, d_6$ của Chương 2 và thống nhất một bảng giá trị duy nhất cho toàn báo cáo}
+\canbosung{nhóm kiểm tra nguyên nhân độ cao $2000\ \text{mm}$ trên Hình 5-3 thấp hơn $2100\ \text{mm}$ (có thể do ràng buộc khác của nhà sản xuất) trước khi dùng con số này trong báo cáo}
 
-Mặt bích gắn dụng cụ (View A trong datasheet) có các kích thước $\varnothing 70$, $\varnothing 64$, $\varnothing 58$, $\varnothing 32$, kèm $8$ lỗ ren M4$\times$0,7 và $4$ lỗ ren M6$\times$1,0. Đế robot (View B) được bắt cố định bằng $4$ lỗ $\varnothing 22$ và $2$ lỗ $\varnothing 12$.
-
-\subsection{Cổ tay Lemma}
-
-Khác với cổ tay cầu quen thuộc (ba trục cắt nhau tại một điểm), cổ tay Lemma của MPXL2600 có các khớp R, B, T bố trí kiểu cổ tay sơn: trục R nằm dọc theo cánh tay trên, khớp B gập cổ tay và mặt bích dụng cụ lệch so với trục R (xem các kích thước $80$ và $141{,}5$ ở Hình~\ref{fig:ban_ve_canh}). Cách bố trí này giúp robot quét mặt phẳng ngang và dọc liên tục khi chi tiết di chuyển trên băng chuyền. Đặc điểm hình học này cần được xét tới khi xây dựng mô hình động học ở các chương sau, nhất là bài toán động học đảo.
-
-\subsection{Lắp đặt và vùng làm việc}
-
-Robot có thể lắp trên sàn, tường hoặc trần. Phạm vi quay của trục S là $\pm 150^\circ$ khi lắp sàn và $\pm 90^\circ$ khi lắp tường. Vùng làm việc theo hình chiếu cạnh và hình chiếu bằng được thể hiện bằng vùng màu xanh nhạt trong Hình~\ref{fig:ban_ve_day_du}.
+Mặt bích gắn dụng cụ và đế robot được thể hiện ở Hình~\ref{fig:mat_bich_de}. Mặt bích có các kích thước $\varnothing 70$, $\varnothing 64$, $\varnothing 58$, $\varnothing 32$ kèm $8$ lỗ ren M4$\times$0,7 và $4$ lỗ ren M6$\times$1,0. Đế được bắt cố định bằng $4$ lỗ $\varnothing 22$ và $2$ lỗ $\varnothing 12$, với mặt lắp có kích thước theo bước $240$, $275$ và $205\ \text{mm}$ \cite{yaskawa_ds965,yaskawa_manual}.
 
 \begin{figure}[H]
    \centering
-   \includegraphics[width=\textwidth]{ban_ve_mpxl2600.png}
-   \caption{Bản vẽ kích thước, vùng làm việc, mặt bích dụng cụ (View A) và đế robot (View B) (nguồn: \cite{yaskawa_ds965})}
-   \label{fig:ban_ve_day_du}
+   \includegraphics[height=8.5cm]{ban_ve_mat_bich_de.png}
+   \caption{Mặt bích dụng cụ (View A) và đế robot (View B) (nguồn: \cite{yaskawa_ds965})}
+   \label{fig:mat_bich_de}
 \end{figure}
+
+\subsection{Cổ tay Lemma}
+
+Khác với cổ tay cầu quen thuộc (ba trục cắt nhau tại một điểm), cổ tay của MPXL2600 là loại cổ tay lệch dùng cho robot sơn: trục R nằm dọc theo cánh tay trên, và theo Hình~\ref{fig:co_tay}, tâm quay trục B và trục T nằm lệch so với đường tâm trục R ($141{,}5\ \text{mm}$ trên hình chiếu cạnh, $165\ \text{mm}$ trên hình chiếu bằng), cộng thêm đoạn $107\ \text{mm}$ dọc theo cánh tay trên. Thuật ngữ ``cổ tay Lemma'' lấy từ datasheet của nhà sản xuất \cite{yaskawa_ds965}; sách hướng dẫn \cite{yaskawa_manual} chỉ mô tả hình học qua các kích thước nêu trên. Hình học lệch này cần được xét tới khi xây dựng mô hình động học ở các chương sau, nhất là bài toán động học đảo, vì cổ tay không còn thoả điều kiện ba trục cổ tay cắt nhau.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.85\textwidth]{hinh_6_1_co_tay.png}
+   \caption{Hình học cổ tay: các kích thước $107$, $141{,}5$, $165$ và đồ thị tải cho phép theo vị trí trọng tâm dụng cụ (nguồn: \cite{yaskawa_manual}, Hình 6-1)}
+   \label{fig:co_tay}
+\end{figure}
+
+\canbosung{nhóm đối chiếu kỹ hình học cổ tay (Hình 6-1 và Hình 5-3) để xác định chính xác vị trí các trục R, B, T trước khi lập bảng DH ở Chương 2, đặc biệt là các giá trị $d_4$, $d_6$ và các khoảng lệch $141{,}5$, $165$}
+
+\subsection{Lắp đặt}
+
+Robot có thể lắp trên sàn, tường hoặc trần. Phạm vi quay của trục S là $\pm 150^\circ$ khi lắp sàn và $\pm 90^\circ$ khi lắp tường \cite{yaskawa_ds965}. Việc lắp tường hoặc trần là tuỳ chọn, phải báo với nhà sản xuất khi đặt hàng, và cần có biện pháp chống rơi robot trong trường hợp khẩn cấp (bốn vít M20 cường độ kéo từ $1200\ \text{N/mm}^2$ trở lên) \cite{yaskawa_manual}. Khối lượng robot thay đổi theo kiểu lắp: khoảng $520\ \text{kg}$ là khối lượng tay máy, còn khi vận chuyển kèm bulông và giá đỡ khối lượng khoảng $600\ \text{kg}$ (lắp sàn), $650\ \text{kg}$ (lắp tường) và $630\ \text{kg}$ (lắp trần) \cite{yaskawa_manual}.
 
 \section{Các thông số kỹ thuật cơ bản}
 
@@ -128,7 +161,7 @@ Robot có thể lắp trên sàn, tường hoặc trần. Phạm vi quay của t
 
 \begin{table}[H]
    \centering
-   \caption{Thông số kỹ thuật cơ bản của robot MPXL2600 \cite{yaskawa_ds965}}
+   \caption{Thông số kỹ thuật cơ bản của robot MPXL2600 \cite{yaskawa_ds965,yaskawa_manual}}
    \label{tab:thong_so}
    \begin{tblr}{
       width = 0.95\textwidth,
@@ -141,22 +174,28 @@ Robot có thể lắp trên sàn, tường hoặc trần. Phạm vi quay của t
       Cấu trúc & Tay máy khớp quay thẳng đứng \\
       Số trục điều khiển & $6$ \\
       Tải trọng cổ tay & $10\ \text{kg}$ \\
-      Tầm với dọc & $3\,844\ \text{mm}$ \\
+      Tải gắn trên cánh tay trên (U-arm) & $10\ \text{kg}$ \\
+      Tải thiết bị ngoại vi trên tay máy (gồm tải cổ tay) & $\le 30\ \text{kg}$ \\
+      Tầm với dọc & $3\,844\ \text{mm}$ (datasheet) \\
       Tầm với ngang & $2\,100\ \text{mm}$ \\
-      Độ lặp lại & $\pm 0{,}5\ \text{mm}$ \\
-      Tốc độ tối đa & $2{,}0\ \text{m/s}$ \\
+      Độ lặp lại & $\pm 0{,}5\ \text{mm}$ (ISO 9283) \\
+      Tốc độ tối đa & $2{,}0\ \text{m/s}$ (giá trị lớn nhất, phụ thuộc tải, tư thế) \\
       Khối lượng gần đúng & $520\ \text{kg}$ \\
       Phanh & Tất cả các trục \\
-      Công suất tiêu thụ & $3\ \text{kVA}$ \\
+      Công suất tiêu thụ & $3{,}0\ \text{kVA}$ (điều kiện đo của Yaskawa) \\
+      Cấp bảo vệ & IP4X (các trục cơ bản, không kể khối công tắc áp suất); IP67 hoặc tương đương (chỉ phần cổ tay) \\
+      Mức ồn liên tục tương đương (A) & $70{,}8\ \text{dB}$ \\
       Kiểu lắp đặt & Sàn, tường, trần \\
    \end{tblr}
 \end{table}
+
+\noindent Tốc độ từng trục, công suất động cơ và tỉ số truyền không được nêu trong hai tài liệu trên; khi cần dùng cho mô hình động lực học (Chương~6) phải ghi rõ là giá trị ước lượng.
 
 \subsection{Phạm vi chuyển động, momen và quán tính cho phép}
 
 \begin{table}[H]
    \centering
-   \caption{Phạm vi chuyển động tối đa và tải cho phép ở cổ tay \cite{yaskawa_ds965}}
+   \caption{Phạm vi chuyển động tối đa và tải cho phép ở cổ tay \cite{yaskawa_manual}}
    \label{tab:pham_vi}
    \begin{tblr}{
       width = 0.95\textwidth,
@@ -167,15 +206,41 @@ Robot có thể lắp trên sàn, tường hoặc trần. Phạm vi quay của t
    }
       Trục & Tên & Phạm vi chuyển động & Momen cho phép & Quán tính cho phép \\
       S & Turning/Sweep & $\pm 150^\circ$ (tường: $\pm 90^\circ$) & -- & -- \\
-      L & Lower Arm & $+130^\circ / -65^\circ$ & -- & -- \\
-      U & Upper Arm & $+180^\circ / -65^\circ$ & -- & -- \\
+      L & Lower Arm & $-65^\circ / +130^\circ$ & -- & -- \\
+      U & Upper Arm & $-65^\circ / +180^\circ$ & -- & -- \\
       R & Wrist Roll & $\pm 260^\circ$ & $30{,}4\ \mathrm{N\cdot m}$ & $0{,}97\ \mathrm{kg\cdot m^2}$ \\
-      B & Bend/Pitch/Yaw & $\pm 270^\circ$\,* & $19{,}6\ \mathrm{N\cdot m}$ & $0{,}40\ \mathrm{kg\cdot m^2}$ \\
+      B & Bend/Pitch/Yaw & $\pm 270^\circ$ (phụ thuộc trục R, Bảng~\ref{tab:truc_b}) & $19{,}6\ \mathrm{N\cdot m}$ & $0{,}40\ \mathrm{kg\cdot m^2}$ \\
       T & Wrist Twist & $\pm 260^\circ$ & $9{,}8\ \mathrm{N\cdot m}$ & $0{,}10\ \mathrm{kg\cdot m^2}$ \\
    \end{tblr}
 \end{table}
 
-\noindent * Theo ghi chú của nhà sản xuất, giới hạn thực tế của trục B cần tra bản vẽ kỹ thuật riêng. Góc của trục U là góc tương đối so với cánh tay dưới. Các giới hạn khớp này được dùng làm ràng buộc khi thiết kế quỹ đạo (Chương~5) và khi chọn nghiệm động học đảo (Chương~4).
+\noindent Góc của trục U là góc tương đối giữa cánh tay trên và cánh tay dưới. Giá trị $\pm 90^\circ$ của trục S khi lắp tường lấy từ datasheet tóm tắt \cite{yaskawa_ds965}.
+
+Giới hạn thực tế của trục B \textbf{không cố định} mà phụ thuộc vào góc của trục R, như trong Bảng~\ref{tab:truc_b}. Đây là ràng buộc cần xét khi thiết kế quỹ đạo (Chương~5) và khi chọn nghiệm động học đảo (Chương~4).
+
+\begin{table}[H]
+   \centering
+   \caption{Phạm vi trục B theo góc trục R (nguồn: \cite{yaskawa_manual}, Bảng 5-1)}
+   \label{tab:truc_b}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,1cm] Q[l,m,8cm] Q[c,m,4cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.7cm}
+   }
+      STT & Khoảng góc trục R & Phạm vi trục B \\
+      1 & $-260^\circ \ldots -145^\circ$ và $-20^\circ \ldots +215^\circ$ & $-270^\circ \ldots +270^\circ$ \\
+      2 & $-40^\circ \ldots -20^\circ$ & $-195^\circ \ldots +60^\circ$ \\
+      3 & $-45^\circ \ldots -40^\circ$ & $-195^\circ \ldots +50^\circ$ \\
+      4 & $-50^\circ \ldots -45^\circ$ & $-195^\circ \ldots +40^\circ$ \\
+      5 & $-60^\circ \ldots -50^\circ$ & $-195^\circ \ldots +25^\circ$ \\
+      6 & $-120^\circ \ldots -60^\circ$ và $+240^\circ \ldots +260^\circ$ & $-195^\circ \ldots +15^\circ$ \\
+      7 & $-120^\circ \ldots -45^\circ$ và $+215^\circ \ldots +240^\circ$ (đúng như ghi trong tài liệu) & $-245^\circ \ldots +15^\circ$ \\
+   \end{tblr}
+\end{table}
+
+\canbosung{kiểm tra dòng 7 của Bảng~\ref{tab:truc_b}: khoảng R ghi trong tài liệu ($-120^\circ \ldots -45^\circ$) chồng lấn với các dòng 3--6 nên có thể là lỗi in; khoảng R từ $-145^\circ$ đến $-120^\circ$ không được liệt kê ở dòng nào. Cần xác nhận với nhà sản xuất hoặc nêu rõ giả thiết khi dùng làm ràng buộc}
 
 \subsection{Tủ điều khiển DX200-FM}
 
@@ -222,4 +287,4 @@ Hình~\ref{fig:robot} là ảnh của robot MPXL2600 theo datasheet của nhà s
 
 \section{Nhận xét}
 
-MPXL2600 là robot sáu bậc tự do với cổ tay Lemma chuyên dụng cho sơn phủ. Vùng làm việc rộng (tầm với ngang $2100\ \text{mm}$), tải trọng $10\ \text{kg}$ và độ lặp lại $\pm 0{,}5\ \text{mm}$ phù hợp bài toán sơn chi tiết cỡ trung. Các thông số hình học ($600$, $1000$, $1100$ mm), giới hạn khớp và tải cho phép ở trên là cơ sở để xây dựng mô hình động học (Chương~2 đến Chương~4), thiết kế quỹ đạo (Chương~5) và mô hình động lực học (Chương~6).
+MPXL2600 là robot sáu bậc tự do với cổ tay lệch chuyên dụng cho sơn phủ. Vùng làm việc rộng (tầm với ngang $2100\ \text{mm}$), tải trọng $10\ \text{kg}$ và độ lặp lại $\pm 0{,}5\ \text{mm}$ phù hợp bài toán sơn chi tiết cỡ trung. Các thông số hình học ($600$, $1000$, $1100\ \text{mm}$), giới hạn khớp (đặc biệt là giới hạn trục B phụ thuộc trục R) và tải cho phép ở trên là cơ sở để xây dựng mô hình động học (Chương~2 đến Chương~4), thiết kế quỹ đạo (Chương~5) và mô hình động lực học (Chương~6).

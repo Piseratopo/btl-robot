@@ -1,8 +1,11 @@
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hình chiếu cạnh và vùng làm việc của robot MPXL2600 (nguồn: \cite {yaskawa_ds965})}}{3}{figure.caption.5}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bản vẽ kích thước, vùng làm việc, mặt bích dụng cụ (View A) và đế robot (View B) (nguồn: \cite {yaskawa_ds965})}}{5}{figure.caption.7}%
-\contentsline {figure}{\numberline {1.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Robot Yaskawa MPXL2600 (nguồn: \cite {yaskawa_ds965})}}{8}{figure.caption.11}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tên các bộ phận, các trục và chiều chuyển động dương/âm (nguồn: \cite {yaskawa_manual}, Hình 5-1)}}{4}{figure.caption.5}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kích thước và vùng làm việc của điểm P (nguồn: \cite {yaskawa_manual}, Hình 5-3)}}{5}{figure.caption.6}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mặt bích dụng cụ (View A) và đế robot (View B) (nguồn: \cite {yaskawa_ds965})}}{7}{figure.caption.8}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hình học cổ tay: các kích thước $107$, $141{,}5$, $165$ và đồ thị tải cho phép theo vị trí trọng tâm dụng cụ (nguồn: \cite {yaskawa_manual}, Hình 6-1)}}{8}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Robot Yaskawa MPXL2600 (nguồn: \cite {yaskawa_ds965})}}{12}{figure.caption.14}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các hệ tọa độ D--H gắn lên robot MPXL2600 ở tư thế $q = 0$, nhìn từ bên cạnh (trục $x_0$ hướng sang phải, trục $y_0$ hướng vào trang). Ký hiệu $\otimes $: trục hướng vào trang, $\odot $: trục hướng ra khỏi trang. Hình nền là hình chiếu cạnh trong datasheet \cite {yaskawa_ds965} đã làm sạch.}}{14}{figure.caption.15}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

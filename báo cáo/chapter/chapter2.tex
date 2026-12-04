@@ -6,11 +6,59 @@
 
 Bảng thông số D--H được xây dựng theo quy ước D--H chuẩn, ma trận biến đổi giữa hai hệ tọa độ liên tiếp là $\mathbf{A}_i = \mathrm{Rot}(z,\theta_i)\,\mathrm{Trans}(z,d_i)\,\mathrm{Trans}(x,a_i)\,\mathrm{Rot}(x,\alpha_i)$. Các góc khớp $q_i$ được chọn sao cho $q = 0$ ứng với \textbf{tư thế tham chiếu} trên bản vẽ của nhà sản xuất (Hình~\ref{fig:vung_lam_viec}, Chương~1): cánh tay dưới thẳng đứng, cánh tay trên nằm ngang hướng ra phía trước và trục dụng cụ hướng ra phía trước. Hình~\ref{fig:dh_khung} đặt các hệ tọa độ $O_0x_0y_0z_0, \ldots, O_6x_6y_6z_6$ lên robot ở tư thế này; theo quy ước D--H, trục $z_{i-1}$ là trục quay của khớp $i$.
 
+\tdplotsetmaincoords{70}{115}
+
+% Cú pháp: \drawframe{vị_trí_khớp}{vị_trí_đặt_trục}{alpha}{beta}{gamma}{chỉ_số}{chiều_dài}
+\newcommand{\drawframe}[7]{%
+   \fill[black] #1 circle (1.5pt);
+   \draw[densely dotted, thick, black!75] #1 -- #2;
+   \begin{scope}[shift={#2}, tdplot_main_coords]
+      % Xoay hệ tọa độ cục bộ theo 3 góc Euler (alpha, beta, gamma)
+      \tdplotsetrotatedcoords{#3}{#4}{#5}
+      \begin{scope}[tdplot_rotated_coords, >=Stealth, line width=1.1pt]
+         % Trục x (Đỏ)
+         \draw[->, red!85!black] (0,0,0) -- (#7,0,0) node[below right=-2pt]{$x_{#6}$};
+         % Trục y (Xanh lá)
+         \draw[->, green!60!black] (0,0,0) -- (0,#7,0) node[above right=-2pt]{$y_{#6}$};
+         % Trục z (Xanh dương)
+         \draw[->, blue!85!black] (0,0,0) -- (0,0,#7) node[above=-1pt]{$z_{#6}$};
+         % Chấm gốc hệ trục
+         \fill[black] (0,0,0) circle (1.3pt);
+      \end{scope}
+   \end{scope}
+}
+
 \begin{figure}[H]
-   \centering
-   \includegraphics[width=0.95\textwidth]{robot_dh_khung_toa_do.png}
-   \caption{Các hệ tọa độ D--H gắn lên robot MPXL2600 ở tư thế $q = 0$, nhìn từ bên cạnh (trục $x_0$ hướng sang phải, trục $y_0$ hướng vào trang). Ký hiệu $\otimes$: trục hướng vào trang, $\odot$: trục hướng ra khỏi trang. Hình nền là hình chiếu cạnh trong datasheet \cite{yaskawa_ds965} đã làm sạch.}
-   \label{fig:dh_khung}
+    \centering
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (robot) at (0,0) {
+            \includegraphics[width=0.75\textwidth]{so_do_quay_robot.png}
+        };
+        \begin{scope}[x={(robot.south east)}, y={(robot.north west)}]
+            % Hệ {0} tại đế (trục S) - đặt bên trái
+            \drawframe{(0.36, 0.18)}{(-0.06, 0.18)}{-30}{0}{0}{0}{2}
+
+            % Hệ {1} tại khớp vai (trục L) - đặt bên trái
+            \drawframe{(0.36, 0.38)}{(-0.06, 0.52)}{150}{90}{-90}{1}{2}
+
+            % Hệ {2} tại khớp khuỷu (trục U) - đặt bên trái
+            \drawframe{(0.36, 0.78)}{(-0.06, 0.78)}{-30}{90}{90}{2}{2}
+
+            % Hệ {3} trên thân cánh tay trên (trục R) - đặt bên phải
+            \drawframe{(0.60, 0.53)}{(0.9, 0.78)}{-30}{90}{90}{3}{2}
+
+            % Hệ {4} tại cổ tay Lemma (trục B) - đặt bên phải
+            \drawframe{(0.55, 0.46)}{(0.9, 0.58)}{-30}{0}{90}{4}{2}
+
+            % Hệ {5} tại cổ tay trước mặt bích - đặt bên phải
+            \drawframe{(0.565, 0.434)}{(0.9, 0.38)}{60}{90}{90}{5}{2}
+
+            % Hệ {6} tại mặt bích đầu công tác (trục T) - đặt bên phải
+            \drawframe{(0.575, 0.425)}{(0.9, 0.18)}{60}{90}{90}{6}{2}
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Sơ đồ đặt các hệ tọa độ Denavit--Hartenberg cho robot Yaskawa MPXL2600}
+    \label{fig:dh_khung}
 \end{figure}
 
 \begin{table}[H]

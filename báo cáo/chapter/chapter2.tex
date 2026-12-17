@@ -1,14 +1,510 @@
 \chapter{Động học thuận vị trí và chương trình MATLAB}
 
 \section{Phương trình động học thuận vị trí}
+
+Bài toán động học thuận vị trí nhằm xác định vị trí và hướng của hệ tọa độ gắn tại tâm mặt bích đầu công tác $\{6\}$ so với hệ tọa độ gốc cố định $\{0\}$ đặt tại đế robot khi biết trước vectơ biến khớp $\boldsymbol{\theta} = [\theta_1,\ \theta_2,\ \theta_3,\ \theta_4,\ \theta_5,\ \theta_6]^T$. Trong chương này, mô hình động học của robot sơn công nghiệp Yaskawa MPX2600 được xây dựng theo phương pháp chuẩn Denavit--Hartenberg (D--H) dựa trên toàn bộ kích thước hình học từ bản vẽ kỹ thuật của nhà sản xuất (Bảng~\ref{tab:kich_thuoc}, Hình~\ref{fig:vung_lam_viec}, Hình~\ref{fig:view_a_co_tay}) \cite{yaskawa_ds885,yaskawa_manual}.
+
 \subsection{Đặt hệ tọa độ và bảng thông số Denavit--Hartenberg}
-% Hệ tọa độ D-H cho MPX2600 (L0 = 600, L1 = 1000, a3 = 0, d4 = 1000, co tay rong 3 truc nghieng 60 deg: d5 ~= 114, d6 = 123)
+
+Theo quy tắc Denavit--Hartenberg chuẩn, phép biến đổi thuần nhất từ hệ tọa độ $\{i\}$ về hệ tọa độ $\{i-1\}$ được xác định bởi bốn tham số $(\theta_i,\ d_i,\ a_i,\ \alpha_i)$ thông qua tích bốn phép biến đổi cơ bản:
+\begin{equation}
+\begin{aligned}
+   {}^{i-1}\mathbf{T}_i &= \operatorname{Rot}_{z}(\theta_i)\,\operatorname{Trans}_{z}(d_i)\,\operatorname{Trans}_{x}(a_i)\,\operatorname{Rot}_{x}(\alpha_i) \\[4pt]
+   &= \begin{bmatrix}
+      \cos\theta_i & -\sin\theta_i\cos\alpha_i & \sin\theta_i\sin\alpha_i & a_i\cos\theta_i \\
+      \sin\theta_i & \cos\theta_i\cos\alpha_i  & -\cos\theta_i\sin\alpha_i & a_i\sin\theta_i \\
+      0            & \sin\alpha_i              & \cos\alpha_i              & d_i \\
+      0            & 0                         & 0                         & 1
+   \end{bmatrix}.
+\end{aligned}
+\label{eq:dh_tong_quat}
+\end{equation}
+Trong đó, với tay máy $6$ bậc tự do toàn khớp quay như MPX2600, trục $z_{i-1}$ đặt dọc theo đường tâm trục quay của khớp thứ $i$; trục $x_i$ hướng dọc theo đường vuông góc chung từ $z_{i-1}$ sang $z_i$ (hoặc vuông góc với mặt phẳng chứa hai trục cắt nhau); $d_i$ là khoảng cách dọc trục $z_{i-1}$ từ gốc $O_{i-1}$ đến giao điểm của $x_i$ với $z_{i-1}$; $\theta_i$ là góc quay quanh $z_{i-1}$ từ $x_{i-1}$ đến $x_i$; $a_i$ là khoảng cách dọc $x_i$ từ $z_{i-1}$ đến $z_i$; và $\alpha_i$ là góc xoắn quanh $x_i$ từ $z_{i-1}$ đến $z_i$.
+
+Từ bản vẽ kích thước cơ bản và mặt cắt cổ tay của MPX2600 (Hình~\ref{fig:vung_lam_viec} và Hình~\ref{fig:view_a_co_tay}), các thông số kích thước hình học dương theo ký hiệu D--H gồm:
+\begin{itemize}
+   \item $d_1 = 600\ \text{mm}$: khoảng cách thẳng đứng từ mặt đế lắp đặt ($O_0$) đến giao điểm trục S và trục L ($O_1$);
+   \item $a_2 = 1\,000\ \text{mm}$: chiều dài cánh tay dưới từ tâm khớp L ($O_1$) đến tâm khớp U ($O_2$);
+   \item $d_4 = 1\,000\ \text{mm}$: khoảng cách dọc cánh tay trên từ tâm khớp U ($O_3 \equiv O_2$) đến điểm P ($O_4$, giao điểm trục R và trục nghiêng B), với độ lệch giữa trục U và trục R bằng $a_3 = 0$;
+   \item $d_5 = \dfrac{98{,}7}{\sin 60^\circ} \approx 113{,}97\ \text{mm}$: khoảng cách dọc theo trục nghiêng B từ điểm P ($O_4$) đến giao điểm trục B--T ($O_5$), ứng với độ lệch đứng $d_5\sin 60^\circ = 98{,}7\ \text{mm}$ và hình chiếu ngang $d_5\cos 60^\circ \approx 56{,}98\ \text{mm}$;
+   \item $d_6 = 180 - d_5\cos 60^\circ \approx 123{,}02\ \text{mm}$: khoảng cách dọc trục T từ giao điểm B--T ($O_5$) đến tâm mặt đầu bích gắn dụng cụ ($O_6$).
+\end{itemize}
+
+Để toàn bộ các khoảng cách $d_i, a_i$ đều mang dấu dương và các biểu thức động học gọn tối đa theo biến khớp $\theta_1,\dots,\theta_6$, các hệ tọa độ D--H từ $\{0\}$ đến $\{6\}$ được đặt trên robot MPX2600 ở tư thế tham chiếu trên bản vẽ (cánh tay dưới thẳng đứng hướng lên trên, cánh tay trên và mặt bích trục T nằm ngang hướng về phía trước) như minh họa trên Hình~\ref{fig:he_toa_do_dh}:
+\begin{enumerate}
+   \item \textbf{Hệ tọa độ gốc $\{0\}$ ($O_0 x_0 y_0 z_0$):} Gốc $O_0$ đặt tại tâm mặt đế lắp đặt trên đường tâm trục S; trục $z_0$ hướng thẳng đứng lên trên dọc trục S; trục $x_0$ nằm ngang hướng về phía trước theo phương duỗi của cánh tay trên; trục $y_0$ hướng sang trái (đi vào trong mặt phẳng giấy) tạo thành hệ tọa độ thuận.
+   \item \textbf{Hệ tọa độ $\{1\}$ ($O_1 x_1 y_1 z_1$):} Gốc $O_1$ đặt tại giao điểm của trục S và trục L, cách $O_0$ một đoạn $d_1 = 600\ \text{mm}$ dọc theo $+z_0$. Trục $z_1$ đặt dọc trục khớp L hướng đi ra khỏi mặt phẳng giấy (theo $-y_0$); trục $x_1$ hướng sang phải (dọc $+x_0$ ở tư thế tham chiếu), suy ra $a_1 = 0$ và $\alpha_1 = +90^\circ$.
+   \item \textbf{Hệ tọa độ $\{2\}$ ($O_2 x_2 y_2 z_2$):} Gốc $O_2$ đặt tại tâm trục khớp U, cách $O_1$ một đoạn $a_2 = 1\,000\ \text{mm}$ dọc theo cánh tay dưới. Trục $z_2$ đặt dọc trục khớp U song song và cùng chiều với $z_1$ (hướng đi ra khỏi mặt phẳng giấy); trục $x_2$ hướng dọc cánh tay dưới từ $O_1$ tới $O_2$ (hướng lên trên theo $+z_0$ ở tư thế tham chiếu), suy ra $d_2 = 0$, $a_2 = 1\,000\ \text{mm}$ và $\alpha_2 = 0^\circ$.
+   \item \textbf{Hệ tọa độ $\{3\}$ ($O_3 x_3 y_3 z_3$):} Do đường tâm trục R cắt vuông góc đường tâm trục U ($a_3 = 0$), gốc $O_3$ trùng với $O_2$. Trục $z_3$ đặt dọc đường tâm trục R hướng về phía trước tới cổ tay (dọc $+x_0$ ở tư thế tham chiếu) để khoảng dịch chuyển $d_4 > 0$; trục $x_3$ hướng thẳng đứng lên trên (trùng $x_2$), suy ra $d_3 = 0$, $a_3 = 0$ và $\alpha_3 = +90^\circ$.
+   \item \textbf{Hệ tọa độ $\{4\}$ ($O_4 x_4 y_4 z_4$):} Gốc $O_4$ đặt tại điểm P (giao điểm giữa đường tâm trục R và đường tâm trục nghiêng B), nằm phía trước $O_3$ một đoạn $d_4 = 1\,000\ \text{mm}$ dọc theo $+z_3$. Trục $z_4$ đặt dọc đường tâm trục nghiêng B hướng chếch xuống--trước một góc $60^\circ$ so với $+z_3$ (từ $O_4$ hướng về $O_5$) để $d_5 > 0$; trục $x_4$ vuông góc chung với $z_3$ và $z_4$, chọn hướng đi ra khỏi mặt phẳng giấy (cùng hướng với $z_1, z_2$), cho $a_4 = 0$ và $\alpha_4 = -60^\circ$.
+   \item \textbf{Hệ tọa độ $\{5\}$ ($O_5 x_5 y_5 z_5$):} Gốc $O_5$ đặt tại giao điểm của trục nghiêng B và trục T, cách điểm P một khoảng $d_5 \approx 113{,}97\ \text{mm}$ dọc theo $+z_4$. Trục $z_5$ đặt dọc đường tâm trục T hướng về phía trước ra mặt bích (dọc $+x_0$ ở tư thế tham chiếu) để $d_6 > 0$; trục $x_5$ chọn trùng hướng với $x_4$ (đi ra khỏi mặt phẳng giấy), cho $a_5 = 0$ và $\alpha_5 = +60^\circ$.
+   \item \textbf{Hệ tọa độ công tác $\{6\}$ ($O_6 x_6 y_6 z_6$):} Gốc $O_6$ (điểm đầu công tác $E$) đặt tại tâm mặt đầu bích trục T, cách $O_5$ một khoảng $d_6 \approx 123{,}02\ \text{mm}$ dọc theo $+z_5$. Trục tiếp cận $z_6$ trùng chiều với $z_5$ (hướng thẳng ra ngoài mặt bích dọc theo hướng phun sơn $+x_0$), trục $x_6$ cùng hướng $x_5$ (đi ra khỏi mặt phẳng giấy) và trục $y_6$ hướng xuống dưới ($-z_0$), suy ra $a_6 = 0$ và $\alpha_6 = 0^\circ$.
+\end{enumerate}
+
+\begin{figure}[H]
+   \centering
+   \resizebox{\textwidth}{!}{%
+   \begin{tikzpicture}[
+      >=Stealth,
+      font=\small,
+      link/.style={line width=2.2pt, draw=black!80},
+      axisX/.style={->, line width=0.95pt, draw=red!78!black},
+      axisY/.style={->, line width=0.95pt, draw=green!50!black},
+      axisZ/.style={->, line width=1.05pt, draw=blue!80!black},
+      dim/.style={<->, thin, draw=black!65},
+      ext/.style={thin, dashed, draw=black!45},
+      joint/.style={circle, draw=black!85, fill=white, inner sep=2.2pt, line width=0.9pt},
+      rotarrow/.style={->, line width=0.8pt, draw=orange!80!black}
+   ]
+      % ==================== PANEL (a): TOAN BO TAY MAY ====================
+      \begin{scope}[shift={(0,0)}]
+         % Mat de
+         \fill[gray!18] (-1.0,-0.32) rectangle (1.0,0);
+         \draw[thick] (-1.2,0) -- (1.2,0);
+         \foreach \x in {-1.0,-0.75,...,1.0} {
+            \draw[thin, gray!70] (\x,0) -- (\x-0.15,-0.22);
+         }
+
+         % Toa do cac khop
+         \coordinate (O0) at (0,0);
+         \coordinate (O1) at (0,1.8);
+         \coordinate (O2) at (0,4.8);
+         \coordinate (O4) at (3.2,4.8);
+         \coordinate (O5) at (3.62,4.07);
+         \coordinate (O6) at (4.45,4.07);
+
+         % Cac khau co khi
+         \draw[link] (O0) -- (O1) -- (O2) -- (O4);
+         \draw[link, draw=blue!35!black] (O4) -- (O5) -- (O6);
+
+         % Khop 1 (S)
+         \draw[fill=gray!25, thick] (-0.28,0.12) rectangle (0.28,0.72);
+         \node[left, font=\footnotesize] at (-0.34,0.42) {Khớp $1$ (S)};
+
+         % He {0}
+         \draw[axisZ] (O0) -- ++(0,1.12) node[right, blue!80!black] {$z_0$};
+         \draw[axisX] (O0) -- ++(1.15,0) node[right, red!78!black] {$x_0$};
+         \draw[green!50!black, fill=white, line width=0.8pt] (0.28,0.28) circle (3.2pt);
+         \draw[green!50!black, line width=0.7pt] (0.28-0.075,0.28-0.075) -- (0.28+0.075,0.28+0.075);
+         \draw[green!50!black, line width=0.7pt] (0.28-0.075,0.28+0.075) -- (0.28+0.075,0.28-0.075);
+         \node[right, green!50!black, font=\footnotesize] at (0.36,0.28) {$y_0$};
+         \node[below left] at (O0) {$O_0$};
+         % Mui ten theta1
+         \draw[rotarrow] (-0.42,0.92) arc[start angle=205, end angle=345, x radius=0.45, y radius=0.14];
+         \node[right, orange!80!black, font=\footnotesize] at (0.48,0.88) {$\theta_1$};
+
+         % He {1} tai O1 (L-axis) - z1 di ra khoi giay (circle-dot)
+         \node[joint] at (O1) {};
+         \draw[axisX] (O1) -- ++(1.05,0) node[right, red!78!black] {$x_1$};
+         \draw[blue!80!black, fill=white, line width=0.9pt] (O1) circle (4.5pt);
+         \fill[blue!80!black] (O1) circle (1.8pt);
+         \node[below right, blue!80!black] at ($(O1)+(0.08,-0.12)$) {$z_1$};
+         \node[left] at ($(O1)+(-0.18,0.02)$) {$O_1$ (L)};
+         % Mui ten theta2 (nguoc chieu kim dong ho quanh z1 ra trang)
+         \draw[rotarrow] ($(O1)+(0.68,0.14)$) arc[start angle=12, end angle=78, radius=0.68];
+         \node[above right, orange!80!black, font=\footnotesize] at ($(O1)+(0.46,0.46)$) {$\theta_2$};
+
+         % He {2} va {3} tai O2 = O3 (U-axis & R-axis) - z2 ra trang, z3 huong phai (+x0)
+         \node[joint] at (O2) {};
+         \draw[axisX] (O2) -- ++(0,0.98) node[left, red!78!black] {$x_2 \equiv x_3$};
+         \draw[axisZ] (O2) -- ++(1.18,0) node[above=2pt, blue!80!black] {$z_3$};
+         \draw[blue!80!black, fill=white, line width=0.9pt] (O2) circle (4.5pt);
+         \fill[blue!80!black] (O2) circle (1.8pt);
+         \node[below left, blue!80!black] at ($(O2)+(-0.10,-0.12)$) {$z_2$};
+         \node[below right] at ($(O2)+(0.08,-0.18)$) {$O_2 \equiv O_3$ (U)};
+         % Mui ten theta3 (nguoc chieu kim dong ho quanh z2 ra trang)
+         \draw[rotarrow] ($(O2)+(0.68,0.14)$) arc[start angle=12, end angle=78, radius=0.68];
+         \node[above right, orange!80!black, font=\footnotesize] at ($(O2)+(0.44,0.56)$) {$\theta_3$};
+         % Mui ten theta4 quanh z3
+         \draw[rotarrow] (2.10,5.15) arc[start angle=100, end angle=-100, x radius=0.14, y radius=0.35];
+         \node[below, orange!80!black, font=\footnotesize] at (2.10,4.38) {$\theta_4$};
+
+         % Diem P (O4), O5, O6 tren hinh tong the
+         \fill[black] (O4) circle (2.2pt);
+         \node[above] at ($(O4)+(0,0.08)$) {$O_4$ (P)};
+         \fill[black] (O5) circle (1.8pt);
+         \node[below left, font=\footnotesize] at ($(O5)+(-0.02,-0.02)$) {$O_5$};
+         % Mat bich O6
+         \draw[line width=1.6pt, draw=black!85] ($(O6)+(0,-0.25)$) -- ($(O6)+(0,0.25)$);
+         \draw[axisZ] (O6) -- ++(0.68,0) node[right, blue!80!black] {$z_6$};
+         \node[below, font=\footnotesize] at ($(O6)+(0.05,-0.26)$) {$O_6\ (E)$};
+
+         % Khung phong to co tay
+         \draw[dashed, rounded corners=3pt, draw=blue!55!black, line width=0.75pt]
+            (2.70,3.26) rectangle (5.76,5.38);
+         \node[below, blue!55!black, font=\footnotesize\itshape] at (4.23,3.22) {Phóng to ở hình (b)};
+
+         % Duong kich thuoc
+         \draw[ext] (O0) -- (-2.05,0);
+         \draw[ext] (O1) -- (-2.05,1.8);
+         \draw[ext] (O2) -- (-2.05,4.8);
+         \draw[dim] (-1.92,0) -- (-1.92,1.8) node[midway, left, font=\footnotesize] {$d_1 = 600$};
+         \draw[dim] (-1.92,1.8) -- (-1.92,4.8) node[midway, left, font=\footnotesize] {$a_2 = 1\,000$};
+
+         \draw[ext] (0,5.85) -- (0,6.48);
+         \draw[ext] (O4) -- (3.2,6.48);
+         \draw[ext] (O6) -- (4.45,6.48);
+         \draw[dim] (0,6.34) -- (3.2,6.34) node[midway, above, font=\footnotesize] {$d_4 = 1\,000$};
+         \draw[dim] (3.2,6.34) -- (4.45,6.34) node[midway, above, font=\footnotesize] {$180$};
+
+         % Chu thich quy uoc chieu vuong goc trang giay
+         \node[anchor=west, font=\footnotesize] at (-2.40,-0.82)
+            {(a) Sơ đồ tổng thể ở tư thế tham chiếu (đơn vị: mm; $\otimes$: vào trang, $\odot$: ra trang)};
+      \end{scope}
+
+      % ==================== PANEL (b): PHONG TO CO TAY NGHIENG 60 DEG ====================
+      \begin{scope}[shift={(7.55,0.45)}]
+         \draw[rounded corners=4pt, draw=blue!45!black, fill=blue!2, thin] (-1.30,-0.65) rectangle (7.75,5.65);
+
+         % Cac diem co tay (ty le phong to)
+         \coordinate (P)  at (1.15,4.15);
+         \coordinate (B5) at (2.45,1.90); % dx = 1.30 (~56.98), dz = -2.25 (~-98.7), goc -60 deg
+         \coordinate (E6) at (5.25,1.90); % dx = 2.80 (~123.02)
+
+         % Duong tam R, B, T
+         \draw[dash dot, gray!75] (-0.95,4.15) -- (3.85,4.15);
+         \draw[dash dot, gray!75] ($(P)+(-0.45,0.78)$) -- ($(B5)+(0.70,-1.21)$);
+         \draw[dash dot, gray!75] (0.55,1.90) -- (6.30,1.90);
+
+         % Khau co tay
+         \draw[link] (-0.95,4.15) -- (P);
+         \draw[link, draw=blue!35!black] (P) -- (B5) -- (E6);
+         % Nhan chieu dai d5 song song doan nghieng
+         \path (P) -- (B5) node[pos=0.50, sloped, below=3pt, font=\footnotesize, blue!35!black] {$d_5 \approx 113{,}97$};
+
+         % Mat bich truc T
+         \draw[fill=gray!25, draw=black!75] ($(E6)+(-0.18,-0.42)$) rectangle ($(E6)+(0,0.42)$);
+         \draw[line width=2.2pt, draw=black!85] ($(E6)+(0,-0.50)$) -- ($(E6)+(0,0.50)$);
+
+         % He {4} tai P (O4): z3 huong phai, z4 huong xuong-phai (-60 deg), x4 ra trang (circle-dot)
+         \fill[black] (P) circle (2.4pt);
+         \node[above left] at ($(P)+(-0.10,0.12)$) {$O_4$ (P)};
+         \draw[axisZ] (P) -- ++(1.55,0) node[above, blue!80!black] {$z_3$};
+         \draw[axisZ] (P) -- ++(0.75,-1.30) node[right=2pt, blue!80!black] {$z_4$};
+         % x4 ra trang (circle-dot)
+         \draw[red!78!black, fill=white, line width=0.85pt] (P) circle (4.2pt);
+         \fill[red!78!black] (P) circle (1.7pt);
+         \node[below left, red!78!black] at ($(P)+(-0.22,-0.04)$) {$x_4$};
+         % Goc alpha4 = -60 deg tu z3 sang z4 (quay cung chieu kim dong ho quanh x4 ra trang)
+         \draw[->, thin, blue!70!black] ($(P)+(0.80,0)$) arc[start angle=0, end angle=-58, radius=0.80];
+         \node[blue!70!black, font=\footnotesize] at ($(P)+(1.48,-0.46)$) {$\alpha_4 = -60^\circ$};
+         % Mui ten theta5 quanh z4
+         \draw[rotarrow] ($(P)+(0.30,-0.92)$) arc[start angle=205, end angle=35, x radius=0.28, y radius=0.13, rotate=-30];
+         \node[right, orange!80!black, font=\footnotesize] at ($(P)+(0.72,-0.92)$) {$\theta_5$};
+
+         % He {5} tai O5 (giao B-T): z4 tiep tuc xuong-phai, z5 huong phai, x5 ra trang (circle-dot)
+         \fill[black] (B5) circle (2.4pt);
+         \node[left] at ($(B5)+(-0.24,0.02)$) {$O_5$ (B--T)};
+         \draw[axisZ] (B5) -- ++(1.55,0) node[above, blue!80!black] {$z_5$};
+         % x5 ra trang (circle-dot)
+         \draw[red!78!black, fill=white, line width=0.85pt] (B5) circle (4.2pt);
+         \fill[red!78!black] (B5) circle (1.7pt);
+         \node[below left, red!78!black] at ($(B5)+(-0.08,-0.12)$) {$x_5$};
+         % Goc alpha5 = +60 deg tu z4 sang z5 (nguoc chieu kim dong ho quanh x5 ra trang)
+         \draw[->, thin, blue!70!black] ($(B5)+(0.38,-0.66)$) arc[start angle=-60, end angle=-2, radius=0.76];
+         \node[blue!70!black, font=\footnotesize] at ($(B5)+(1.32,-0.58)$) {$\alpha_5 = +60^\circ$};
+         % Mui ten theta6 quanh z5
+         \draw[rotarrow] (3.65,2.22) arc[start angle=100, end angle=-100, x radius=0.13, y radius=0.32];
+         \node[above, orange!80!black, font=\footnotesize] at (3.65,2.28) {$\theta_6$};
+
+         % He {6} tai O6 (mat bich dung cu E): z6 huong phai, y6 huong xuong (-z0), x6 ra trang
+         \fill[black] (E6) circle (2.2pt);
+         \draw[axisZ] (E6) -- ++(1.05,0) node[above=2pt, blue!80!black] {$z_6\,(\mathbf{a})$};
+         \draw[axisY] (E6) -- ++(0,-0.98) node[right, green!50!black] {$y_6\,(\mathbf{o})$};
+         \draw[red!78!black, fill=white, line width=0.85pt] (E6) circle (4.0pt);
+         \fill[red!78!black] (E6) circle (1.6pt);
+         \node[above left, red!78!black] at ($(E6)+(-0.18,0.46)$) {$x_6\,(\mathbf{n})$};
+         \node[above right] at ($(E6)+(0.08,0.46)$) {$O_6\ (E)$};
+
+         % Do lech dung 98.7
+         \draw[ext] (3.85,4.15) -- (6.92,4.15);
+         \draw[ext] (6.30,1.90) -- (6.92,1.90);
+         \draw[dim] (6.78,4.15) -- (6.78,1.90) node[midway, right, font=\footnotesize] {$98{,}7$};
+
+         % Chieu ngang 56.98 va d6 = 123.02
+         \draw[ext] (P) -- (1.15,0.18);
+         \draw[ext] (B5) -- (2.45,0.18);
+         \draw[ext] (E6) -- (5.25,0.18);
+         \draw[dim] (1.15,0.32) -- (2.45,0.32) node[midway, below, font=\footnotesize] {$56{,}98$};
+         \draw[dim] (2.45,0.32) -- (5.25,0.32) node[midway, below, font=\footnotesize] {$d_6 \approx 123{,}02$};
+
+         \node[anchor=center, font=\footnotesize] at (3.22,-0.98)
+            {(b) Chi tiết cổ tay rỗng nghiêng $60^\circ$ (hệ $\{4\}$, $\{5\}$, $\{6\}$)};
+      \end{scope}
+   \end{tikzpicture}%
+   }
+   \caption{Sơ đồ động học và đặt hệ tọa độ Denavit--Hartenberg chuẩn cho robot Yaskawa MPX2600}
+   \label{fig:he_toa_do_dh}
+\end{figure}
+
+Từ các hệ tọa độ đã thiết lập trên Hình~\ref{fig:he_toa_do_dh}, bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600 được tổng hợp trong Bảng~\ref{tab:dh_mpx2600}.
+
+\begin{table}[H]
+   \centering
+   \caption{Bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600}
+   \label{tab:dh_mpx2600}
+   \begin{tblr}{
+      width = 0.92\textwidth,
+      colspec = {Q[c,m,1.8cm] Q[c,m,2.4cm] X[1.3,c,m] Q[c,m,2.8cm] Q[c,m,2.8cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.76cm}
+   }
+      Khớp $i$ & $\theta_i$ & $d_i$ (mm) & $a_i$ (mm) & $\alpha_i$ \\
+      1 & $\theta_1$ & $d_1 = 600$ & $0$ & $+90^\circ$ \\
+      2 & $\theta_2$ & $0$ & $a_2 = 1\,000$ & $0^\circ$ \\
+      3 & $\theta_3$ & $0$ & $0$ & $+90^\circ$ \\
+      4 & $\theta_4$ & $d_4 = 1\,000$ & $0$ & $\alpha_4 = -60^\circ$ \\
+      5 & $\theta_5$ & $d_5 \approx 113{,}97$ & $0$ & $\alpha_5 = +60^\circ$ \\
+      6 & $\theta_6$ & $d_6 \approx 123{,}02$ & $0$ & $0^\circ$ \\
+   \end{tblr}
+\end{table}
+
+\noindent\textbf{Ghi chú về tư thế tham chiếu:} Với bảng thông số D--H trên (toàn bộ các khoảng cách $d_1, a_2, d_4, d_5, d_6$ đều dương và biến khớp viết gọn trực tiếp theo $\theta_1,\dots,\theta_6$), tư thế tham chiếu trên bản vẽ của nhà sản xuất (Hình~\ref{fig:vung_lam_viec}) ứng với bộ góc khớp $\boldsymbol{\theta}_0 = [0^\circ,\ 90^\circ,\ 0^\circ,\ 90^\circ,\ 0^\circ,\ 0^\circ]^T$.
 
 \subsection{Các ma trận biến đổi thuần nhất thành phần}
-% Các ma trận 0T1 .. 5T6
 
-\subsection{Ma trận biến đổi tổng hợp ${}^0\mathbf{T}_6$ và tọa độ điểm đầu công tác}
-% Biểu thức giải tích của 0T6 và vectơ vị trí p_E = [x_E, y_E, z_E]^T
+Để viết gọn các biểu thức lượng giác, quy ước các ký hiệu sau cho toàn bộ chương:
+\[
+   c_i = \cos\theta_i, \quad s_i = \sin\theta_i \quad (i = 1,\dots,6), \qquad
+   c_{23} = \cos(\theta_2 + \theta_3), \quad s_{23} = \sin(\theta_2 + \theta_3),
+\]
+và với hai góc xoắn cổ tay $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$:
+\[
+   c_{\alpha_4} = \cos\alpha_4 = \frac{1}{2}, \quad
+   s_{\alpha_4} = \sin\alpha_4 = -\frac{\sqrt{3}}{2}, \qquad
+   c_{\alpha_5} = \cos\alpha_5 = \frac{1}{2}, \quad
+   s_{\alpha_5} = \sin\alpha_5 = \frac{\sqrt{3}}{2}.
+\]
+
+Thay từng hàng của Bảng~\ref{tab:dh_mpx2600} vào công thức tổng quát~\eqref{eq:dh_tong_quat}, thu được sáu ma trận biến đổi thuần nhất thành phần:
+\begin{align}
+   {}^0\mathbf{T}_1 &= \begin{bmatrix}
+      c_1 & 0 & s_1  & 0 \\
+      s_1 & 0 & -c_1 & 0 \\
+      0   & 1 & 0    & d_1 \\
+      0   & 0 & 0    & 1
+   \end{bmatrix},
+   &
+   {}^1\mathbf{T}_2 &= \begin{bmatrix}
+      c_2 & -s_2 & 0 & a_2 c_2 \\
+      s_2 & c_2  & 0 & a_2 s_2 \\
+      0   & 0    & 1 & 0 \\
+      0   & 0    & 0 & 1
+   \end{bmatrix},
+   \label{eq:T01_T12} \\[6pt]
+   {}^2\mathbf{T}_3 &= \begin{bmatrix}
+      c_3 & 0 & s_3  & 0 \\
+      s_3 & 0 & -c_3 & 0 \\
+      0   & 1 & 0    & 0 \\
+      0   & 0 & 0    & 1
+   \end{bmatrix},
+   &
+   {}^3\mathbf{T}_4 &= \begin{bmatrix}
+      c_4 & -s_4 c_{\alpha_4} & s_4 s_{\alpha_4}  & 0 \\
+      s_4 & c_4 c_{\alpha_4}  & -c_4 s_{\alpha_4} & 0 \\
+      0   & s_{\alpha_4}      & c_{\alpha_4}      & d_4 \\
+      0   & 0                 & 0                 & 1
+   \end{bmatrix},
+   \label{eq:T23_T34} \\[6pt]
+   {}^4\mathbf{T}_5 &= \begin{bmatrix}
+      c_5 & -s_5 c_{\alpha_5} & s_5 s_{\alpha_5}  & 0 \\
+      s_5 & c_5 c_{\alpha_5}  & -c_5 s_{\alpha_5} & 0 \\
+      0   & s_{\alpha_5}      & c_{\alpha_5}      & d_5 \\
+      0   & 0                 & 0                 & 1
+   \end{bmatrix},
+   &
+   {}^5\mathbf{T}_6 &= \begin{bmatrix}
+      c_6 & -s_6 & 0 & 0 \\
+      s_6 & c_6  & 0 & 0 \\
+      0   & 0    & 1 & d_6 \\
+      0   & 0    & 0 & 1
+   \end{bmatrix}.
+   \label{eq:T45_T56}
+\end{align}
+
+Để thuận lợi cho việc tổng hợp phương trình động học thuận và tách cấu trúc cụm định vị--định hướng ở các chương tiếp theo, thực hiện nhân nhóm hai cụm ma trận ${}^0\mathbf{T}_3$ (cụm cánh tay cơ bản 3 trục S--L--U) và ${}^3\mathbf{T}_6$ (cụm cổ tay rỗng 3 trục nghiêng R--B--T).
+
+\paragraph{Cụm cánh tay cơ bản (${}^0\mathbf{T}_3 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2\,{}^2\mathbf{T}_3$):}
+Trước hết, nhân ${}^0\mathbf{T}_1$ với ${}^1\mathbf{T}_2$:
+\begin{equation}
+   {}^0\mathbf{T}_2 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2 = \begin{bmatrix}
+      c_1 c_2 & -c_1 s_2 & s_1  & a_2 c_1 c_2 \\
+      s_1 c_2 & -s_1 s_2 & -c_1 & a_2 s_1 c_2 \\
+      s_2     & c_2      & 0    & d_1 + a_2 s_2 \\
+      0       & 0        & 0    & 1
+   \end{bmatrix}.
+   \label{eq:T02}
+\end{equation}
+Tiếp tục nhân ${}^0\mathbf{T}_2$ với ${}^2\mathbf{T}_3$ và áp dụng các đồng nhất thức $c_2 c_3 - s_2 s_3 = c_{23}$, $s_2 c_3 + c_2 s_3 = s_{23}$:
+\begin{equation}
+   {}^0\mathbf{T}_3 = {}^0\mathbf{T}_2\,{}^2\mathbf{T}_3 = \begin{bmatrix}
+      c_1 c_{23} & s_1  & c_1 s_{23} & a_2 c_1 c_2 \\
+      s_1 c_{23} & -c_1 & s_1 s_{23} & a_2 s_1 c_2 \\
+      s_{23}     & 0    & -c_{23}    & d_1 + a_2 s_2 \\
+      0          & 0    & 0          & 1
+   \end{bmatrix}.
+   \label{eq:T03}
+\end{equation}
+
+\paragraph{Cụm cổ tay rỗng nghiêng (${}^3\mathbf{T}_6 = {}^3\mathbf{T}_4\,{}^4\mathbf{T}_5\,{}^5\mathbf{T}_6$):}
+Nhân ${}^3\mathbf{T}_4$ với ${}^4\mathbf{T}_5$, thu được ma trận ${}^3\mathbf{T}_5$ có dạng:
+\begin{equation}
+   {}^3\mathbf{T}_5 = {}^3\mathbf{T}_4\,{}^4\mathbf{T}_5 = \begin{bmatrix}
+      u_{1x} & u_{2x} & u_{3x} & d_5 s_4 s_{\alpha_4} \\
+      u_{1y} & u_{2y} & u_{3y} & -d_5 c_4 s_{\alpha_4} \\
+      u_{1z} & u_{2z} & u_{3z} & d_4 + d_5 c_{\alpha_4} \\
+      0      & 0      & 0      & 1
+   \end{bmatrix},
+   \label{eq:T35}
+\end{equation}
+trong đó các thành phần của ba vectơ cột đơn vị $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$ (biểu diễn trục $x_5, y_5, z_5$ trong hệ $\{3\}$) là:
+\begin{equation}
+\begin{aligned}
+   \mathbf{u}_1 &= \begin{bmatrix}
+      c_4 c_5 - s_4 s_5 c_{\alpha_4} \\
+      s_4 c_5 + c_4 s_5 c_{\alpha_4} \\
+      s_5 s_{\alpha_4}
+   \end{bmatrix},
+   \qquad
+   \mathbf{u}_2 = \begin{bmatrix}
+      -c_4 s_5 c_{\alpha_5} - s_4 (c_5 c_{\alpha_4} c_{\alpha_5} - s_{\alpha_4} s_{\alpha_5}) \\
+      -s_4 s_5 c_{\alpha_5} + c_4 (c_5 c_{\alpha_4} c_{\alpha_5} - s_{\alpha_4} s_{\alpha_5}) \\
+      c_5 s_{\alpha_4} c_{\alpha_5} + c_{\alpha_4} s_{\alpha_5}
+   \end{bmatrix}, \\[6pt]
+   \mathbf{u}_3 &= \begin{bmatrix}
+      c_4 s_5 s_{\alpha_5} + s_4 (c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}) \\
+      s_4 s_5 s_{\alpha_5} - c_4 (c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}) \\
+      -c_5 s_{\alpha_4} s_{\alpha_5} + c_{\alpha_4} c_{\alpha_5}
+   \end{bmatrix}.
+\end{aligned}
+\label{eq:u123}
+\end{equation}
+Tiếp tục nhân ${}^3\mathbf{T}_5$ với ${}^5\mathbf{T}_6$, ma trận biến đổi của cụm cổ tay được viết gọn như sau:
+\begin{equation}
+   {}^3\mathbf{T}_6 = {}^3\mathbf{T}_5\,{}^5\mathbf{T}_6 = \begin{bmatrix}
+      r^{(w)}_{11} & r^{(w)}_{12} & r^{(w)}_{13} & w_x \\
+      r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\
+      r^{(w)}_{31} & r^{(w)}_{32} & r^{(w)}_{33} & w_z \\
+      0            & 0            & 0            & 1
+   \end{bmatrix},
+   \label{eq:T36}
+\end{equation}
+với ba cột ma trận quay cổ tay ${}^3\mathbf{R}_6 = [\mathbf{r}^{(w)}_1,\ \mathbf{r}^{(w)}_2,\ \mathbf{r}^{(w)}_3]$ thỏa mãn:
+\begin{equation}
+   \mathbf{r}^{(w)}_1 = c_6 \mathbf{u}_1 + s_6 \mathbf{u}_2, \qquad
+   \mathbf{r}^{(w)}_2 = -s_6 \mathbf{u}_1 + c_6 \mathbf{u}_2, \qquad
+   \mathbf{r}^{(w)}_3 = \mathbf{u}_3,
+   \label{eq:R36_cols}
+\end{equation}
+và vectơ vị trí tâm mặt bích ${}^3\mathbf{p}_6 = [w_x,\ w_y,\ w_z]^T$ biểu diễn trong hệ tọa độ $\{3\}$ là:
+\begin{equation}
+   \begin{cases}
+      w_x = d_5 s_4 s_{\alpha_4} + d_6 u_{3x} = -s_4 A_w(\theta_5) + c_4 B_w(\theta_5), \\
+      w_y = -d_5 c_4 s_{\alpha_4} + d_6 u_{3y} = c_4 A_w(\theta_5) + s_4 B_w(\theta_5), \\
+      w_z = d_4 + d_5 c_{\alpha_4} + d_6 u_{3z} = C_w(\theta_5),
+   \end{cases}
+   \label{eq:w_vec}
+\end{equation}
+trong đó các hàm phụ trợ chỉ phụ thuộc vào góc khớp cổ tay $\theta_5$ (thay $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$) được định nghĩa là:
+\begin{align}
+   A_w(\theta_5) &= -d_5 s_{\alpha_4} - d_6 \big(c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}\big)
+                  = \frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5), \label{eq:Aw} \\
+   B_w(\theta_5) &= d_6 s_{\alpha_5} s_5 = \frac{\sqrt{3}}{2} d_6 s_5, \label{eq:Bw} \\
+   C_w(\theta_5) &= d_4 + d_5 c_{\alpha_4} + d_6 \big(c_{\alpha_4} c_{\alpha_5} - c_5 s_{\alpha_4} s_{\alpha_5}\big)
+                  = d_4 + \frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5). \label{eq:Cw}
+\end{align}
+
+\subsection{Ma trận biến đổi tổng hợp \texorpdfstring{${}^0\mathbf{T}_6$}{0T6} và tọa độ điểm đầu công tác}
+
+Ma trận biến đổi thuần nhất tổng hợp mô tả vị trí và hướng của hệ tọa độ đầu công tác $\{6\}$ so với hệ tọa độ gốc $\{0\}$ là:
+\begin{equation}
+   {}^0\mathbf{T}_6 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2\,{}^2\mathbf{T}_3\,{}^3\mathbf{T}_4\,{}^4\mathbf{T}_5\,{}^5\mathbf{T}_6
+   = {}^0\mathbf{T}_3\,{}^3\mathbf{T}_6
+   = \begin{bmatrix}
+      r_{11} & r_{12} & r_{13} & x_E \\
+      r_{21} & r_{22} & r_{23} & y_E \\
+      r_{31} & r_{32} & r_{33} & z_E \\
+      0      & 0      & 0      & 1
+   \end{bmatrix}
+   = \begin{bmatrix}
+      \mathbf{n} & \mathbf{o} & \mathbf{a} & \mathbf{p}_E \\
+      0 & 0 & 0 & 1
+   \end{bmatrix}.
+   \label{eq:T06_tong_hop}
+\end{equation}
+
+\paragraph{1. Ma trận hướng ${}^0\mathbf{R}_6 = [\mathbf{n},\ \mathbf{o},\ \mathbf{a}]$:}
+Từ phép nhân ${}^0\mathbf{R}_6 = {}^0\mathbf{R}_3\,{}^3\mathbf{R}_6$ theo~\eqref{eq:T03} và~\eqref{eq:T36}, chín phần tử của ma trận hướng với $k \in \{1, 2, 3\}$ (tương ứng ba cột $\mathbf{n}, \mathbf{o}, \mathbf{a}$) được tính giải tích như sau:
+\begin{equation}
+   \begin{cases}
+      r_{1k} = c_1 \big(r^{(w)}_{1k} c_{23} + r^{(w)}_{3k} s_{23}\big) + s_1 r^{(w)}_{2k}, \\
+      r_{2k} = s_1 \big(r^{(w)}_{1k} c_{23} + r^{(w)}_{3k} s_{23}\big) - c_1 r^{(w)}_{2k}, \\
+      r_{3k} = r^{(w)}_{1k} s_{23} - r^{(w)}_{3k} c_{23}.
+   \end{cases}
+   \label{eq:R06_elements}
+\end{equation}
+Đặc biệt, cột thứ ba $\mathbf{a} = [r_{13},\ r_{23},\ r_{33}]^T$ (vectơ tiếp cận dọc theo trục phun sơn $z_6$) không phụ thuộc vào góc xoắn $\theta_6$ và có biểu thức tường minh:
+\begin{equation}
+   \begin{cases}
+      r_{13} = c_1 \big(u_{3x} c_{23} + u_{3z} s_{23}\big) + s_1 u_{3y}, \\
+      r_{23} = s_1 \big(u_{3x} c_{23} + u_{3z} s_{23}\big) - c_1 u_{3y}, \\
+      r_{33} = u_{3x} s_{23} - u_{3z} c_{23},
+   \end{cases}
+   \label{eq:approach_vec}
+\end{equation}
+trong đó $u_{3x}, u_{3y}, u_{3z}$ cho bởi~\eqref{eq:u123}. Khi xoay khớp cổ tay $\theta_5$, góc gập giữa trục phun $z_6$ và đường tâm cánh tay trên $z_3$ thỏa mãn $\cos\gamma = u_{3z} = \frac{1}{4}(1 + 3\cos\theta_5)$, đạt cực đại $\gamma_{\max} = \arccos\!\left(-\frac{1}{2}\right) = 120^\circ$ tại $\theta_5 = \pm 180^\circ$, phù hợp hoàn toàn với thông số của nhà sản xuất \cite{yaskawa_ds885}.
+
+\paragraph{2. Tọa độ điểm đầu công tác $\mathbf{p}_E = [x_E,\ y_E,\ z_E]^T$:}
+Thực hiện phép biến đổi $\mathbf{p}_E = {}^0\mathbf{p}_3 + {}^0\mathbf{R}_3\,{}^3\mathbf{p}_6$ từ~\eqref{eq:T03} và~\eqref{eq:w_vec}, với $A_w = A_w(\theta_5)$, $B_w = B_w(\theta_5)$ và $C_w = C_w(\theta_5)$ xác định theo~\eqref{eq:Aw}--\eqref{eq:Cw}, phương trình động học thuận vị trí tâm mặt đầu bích dụng cụ $O_6$ là:
+\begin{equation}
+   \begin{cases}
+      x_E = c_1 \big[ a_2 c_2 + C_w s_{23} + (-s_4 A_w + c_4 B_w) c_{23} \big]
+            + s_1 (c_4 A_w + s_4 B_w), \\[4pt]
+      y_E = s_1 \big[ a_2 c_2 + C_w s_{23} + (-s_4 A_w + c_4 B_w) c_{23} \big]
+            - c_1 (c_4 A_w + s_4 B_w), \\[4pt]
+      z_E = d_1 + a_2 s_2 - C_w c_{23} + (-s_4 A_w + c_4 B_w) s_{23}.
+   \end{cases}
+   \label{eq:pE_chinh_thuc}
+\end{equation}
+Phương trình~\eqref{eq:pE_chinh_thuc} cho thấy tọa độ điểm đầu công tác $E$ phụ thuộc vào năm biến khớp $\theta_1,\dots,\theta_5$ (không phụ thuộc $\theta_6$ vì $O_6$ nằm trên trục quay $z_5$). Do cổ tay rỗng nghiêng $60^\circ$ có đoạn lệch $d_5 \approx 113{,}97\ \text{mm} \neq 0$, hai góc cổ tay $(\theta_4, \theta_5)$ tác động trực tiếp vào tọa độ tâm mặt bích thông qua ba hàm $A_w(\theta_5)$, $B_w(\theta_5)$ và $C_w(\theta_5)$.
+
+Trong khi đó, tọa độ điểm P ($O_4$, giao điểm giữa trục R và trục B — điểm tham chiếu vẽ vùng làm việc trên Hình~\ref{fig:vung_lam_viec}) thu được từ cột thứ tư của ${}^0\mathbf{T}_4 = {}^0\mathbf{T}_3\,{}^3\mathbf{T}_4$ (tương đương đặt $d_5 = d_6 = 0$ trong~\eqref{eq:pE_chinh_thuc}) và chỉ phụ thuộc vào ba khớp định vị cơ bản $(\theta_1, \theta_2, \theta_3)$:
+\begin{equation}
+   \mathbf{p}_P = \begin{bmatrix} x_P \\ y_P \\ z_P \end{bmatrix}
+   = \begin{bmatrix}
+      c_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
+      s_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
+      d_1 + a_2 s_2 - d_4 c_{23}
+   \end{bmatrix}.
+   \label{eq:pP}
+\end{equation}
+
+\paragraph{3. Kiểm chứng giải tích tại các tư thế đặc trưng:}
+Để kiểm chứng tính chính xác của hệ tọa độ, bảng thông số D--H và phương trình~\eqref{eq:T06_tong_hop}--\eqref{eq:pP}, Bảng~\ref{tab:kiem_chung_dk} đối chiếu kết quả tính từ phương trình động học thuận tại một số tư thế điển hình với kích thước công bố trên bản vẽ vùng làm việc (Hình~\ref{fig:vung_lam_viec}) và mặt cắt cổ tay (Hình~\ref{fig:view_a_co_tay}).
+
+\begin{table}[H]
+   \centering
+   \caption{Kiểm chứng phương trình động học thuận tại các tư thế đặc trưng của MPX2600}
+   \label{tab:kiem_chung_dk}
+   \begin{tblr}{
+      width = \textwidth,
+      colspec = {Q[l,m,2.35cm] Q[c,m,2.85cm] Q[c,m,2.95cm] Q[c,m,3.15cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\footnotesize\bfseries, bg=gray!15, c},
+      rows = {font=\footnotesize, ht=0.78cm}
+   }
+      Tư thế kiểm chứng & $\boldsymbol{\theta}$ ($^\circ$) & $\mathbf{p}_P$ (mm) & $\mathbf{p}_E$ (mm) & Đối chiếu bản vẽ \cite{yaskawa_ds885,yaskawa_manual} \\
+      Tư thế tham chiếu & $[0,90,0,90,0,0]$ & $[1\,000;\,0;\,1\,600]$ & $[1\,180{,}0;\,0;\,1\,501{,}3]$ & Khớp $1\,000+180$, lệch đứng $-98{,}7$, $\mathbf{a}=[1,0,0]^T$ \\
+      Tầm với ngang cực đại & $[0,0,90,90,0,0]$ & $[2\,000;\,0;\,600]$ & $[2\,180{,}0;\,0;\,501{,}3]$ & Khớp bán kính $R2000$ \\
+      Tầm với cao cực đại & $[0,90,90,90,0,0]$ & $[0;\,0;\,2\,600]$ & $[98{,}7;\,0;\,2\,780{,}0]$ & Khớp $+2\,000$ trên trục L \\
+      Biên lùi cực hạn & $[0,155,150,90,0,0]$ & $[-1\,725{,}5;\,0;\,449{,}0]$ & $[-1\,929{,}5;\,0;\,426{,}7]$ & Khớp ngang $1\,726$, dưới trục L $151$ \\
+      Tầm với sâu cực đại & $[0,-40,40,90,0,0]$ & $[766{,}0;\,0;\,-1\,042{,}8]$ & $[667{,}3;\,0;\,-1\,222{,}8]$ & Khớp ngang $767$, dưới đế $1\,043$ ($-1\,643$ dưới L) \\
+      Gập cổ tay $\theta_5 = 180^\circ$ & $[0,90,0,90,180,0]$ & $[1\,000;\,0;\,1\,600]$ & $[995{,}5;\,0;\,1\,394{,}8]$ & Gập $120^\circ$, $\mathbf{a}=[-0{,}5;\,0;\,-0{,}866]^T$ \\
+   \end{tblr}
+\end{table}
+
+Kết quả đối chiếu ở Bảng~\ref{tab:kiem_chung_dk} cho thấy toàn bộ tọa độ điểm P, tọa độ tâm mặt bích $E$ và hướng tiếp cận $\mathbf{a}$ đều trùng khớp chính xác tới từng milimét với bản vẽ kỹ thuật của nhà sản xuất, khẳng định tính đúng đắn của hệ tọa độ và phương trình động học thuận đã thiết lập.
 
 \section{Chương trình MATLAB tính toán động học thuận vị trí}
-% Mã nguồn MATLAB nhập dữ liệu và hiển thị kết quả động học thuận MPX2600
+% Sẽ triển khai ở bước tiếp theo sau khi hoàn tất phần 2.1

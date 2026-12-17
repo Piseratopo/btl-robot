@@ -77,7 +77,7 @@ Nguồn: Table 5-1 (trang 61) & Table 6-1 (trang 75) trong [c309fa.pdf](file:///
 - [x] Bản vẽ kích thước & vùng làm việc P-point (`hinh_5_3_vung_lam_viec.png` — trích từ [c309fa.pdf](file:///c:/D/20_HocTap/HUST/ROBOT-CONG-NGHIEP/btl-robot/b%C3%A1o%20c%C3%A1o/c309fa.pdf), trang 64 — Fig. 5-3).
 - [x] Bản vẽ mặt bích dụng cụ, đế robot & mặt cắt nghiêng cổ tay (`hinh_5_2_de_robot.png`, `hinh_6_2_mat_bich.png`, `view_a_co_tay_mpx2600.png` — trích từ [c309fa.pdf](file:///c:/D/20_HocTap/HUST/ROBOT-CONG-NGHIEP/btl-robot/b%C3%A1o%20c%C3%A1o/c309fa.pdf) Fig. 5-2, Fig. 6-2 và [mpx2600.pdf](file:///c:/D/20_HocTap/HUST/ROBOT-CONG-NGHIEP/btl-robot/b%C3%A1o%20c%C3%A1o/mpx2600.pdf) View A).
 - [x] Đồ thị momen tải cổ tay theo vị trí trọng tâm (`hinh_6_1_momen_co_tay.png` — trích từ [c309fa.pdf](file:///c:/D/20_HocTap/HUST/ROBOT-CONG-NGHIEP/btl-robot/b%C3%A1o%20c%C3%A1o/c309fa.pdf), trang 75 — Fig. 6-1).
-- [ ] Sơ đồ đặt các hệ tọa độ Denavit--Hartenberg lên robot MPX2600 (vẽ mới phục vụ Chương 2).
+- [x] Sơ đồ đặt các hệ tọa độ Denavit--Hartenberg lên robot MPX2600 (vẽ trực tiếp bằng TikZ trong `chapter2.tex` phục vụ Chương 2).
 
 ---
 

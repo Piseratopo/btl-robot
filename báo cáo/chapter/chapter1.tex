@@ -1,19 +1,290 @@
 \chapter{Giới thiệu về Robot Yaskawa MPX2600}
 
+% Tài liệu nguồn của chương:
+%   [1] yaskawa_ds885   : datasheet MPX2600 (DS-885, 01/2021)
+%   [2] yaskawa_manual  : sách hướng dẫn MOTOMAN-MPX2600 Instructions (180788-1CD / HW1484370)
+
 \section{Giới thiệu chung}
-% Nội dung giới thiệu tổng quan robot sơn Yaskawa Motoman MPX2600 (YR-MPX2600-*00)
+
+Robot công nghiệp Yaskawa MPX2600 thuộc dòng Motoman (mã máy \texttt{YR-MPX2600-*00}, hay \texttt{YR-MPX2600-*0*} trong sách hướng dẫn) là tay máy sáu bậc tự do kiểu khớp quay thẳng đứng (\textit{vertically articulated / vertical jointed-arm}), được Yaskawa phát triển chuyên dụng cho các dây chuyền sơn phủ (\textit{coating}) và phun/bơm định lượng (\textit{dispensing}) \cite{yaskawa_ds885,yaskawa_manual}. Với kết cấu cổ tay rỗng ba trục nghiêng (\textit{3-roll hollow wrist}) đường kính thông suốt lớn $\varnothing 70\ \text{mm}$, tải trọng cổ tay $15\ \text{kg}$, tầm với ngang $2\,000\ \text{mm}$ và tầm với dọc $3\,643\ \text{mm}$, MPX2600 đáp ứng tốt yêu cầu sơn phủ tốc độ cao, quỹ đạo mượt và độ lặp lại $\pm 0{,}2\ \text{mm}$ theo tiêu chuẩn ISO~9283 \cite{yaskawa_ds885,yaskawa_manual}.
+
+Những đặc điểm kỹ thuật nổi bật của robot Yaskawa MPX2600 gồm:
+\begin{itemize}
+   \item Tải trọng cổ tay đạt $15\ \text{kg}$, cho phép gá lắp đồng thời nhiều loại súng phun sơn hoặc các đầu phun chuông tĩnh điện (\textit{rotary bell}) cỡ lớn \cite{yaskawa_ds885}.
+   \item Cổ tay rỗng ba trục nghiêng $\varnothing 70\ \text{mm}$ (\textit{3-roll hollow wrist}) cho phép luồn ống dẫn sơn và ống khí nén xuyên tâm qua cổ tay, hạn chế hiện tượng xoắn, cọ xát và vướng đường ống khi robot thực hiện các góc xoay lớn tới $\pm 720^\circ$ \cite{yaskawa_ds885,yaskawa_manual}.
+   \item Cánh tay trên thuôn gọn, tích hợp sẵn các điểm gá kẹp ống dẫn sơn/khí và các lỗ ren tiêu chuẩn để lắp thiết bị phụ trợ, với tổng tải cho phép trên cánh tay trên (U-arm) và cánh tay dưới (L-arm) lên tới $20\ \text{kg}$ \cite{yaskawa_ds885,yaskawa_manual}.
+   \item Khai thác tối ưu vùng làm việc nhờ thiết kế cụm khớp gọn, giúp đặt robot gần chi tiết hơn để giảm diện tích chiếm chỗ trong buồng sơn trong khi vẫn đạt tốc độ dài tối đa $2{,}0\ \text{m/s}$ \cite{yaskawa_ds885}.
+   \item Kết cấu chống nổ được chứng nhận an toàn phòng nổ \textit{Factory Mutual} (FM) chuẩn \textit{Class I, Division 1} và ATEX; đồng thời hỗ trợ ba phương án lắp đặt trên sàn, tường hoặc trần tùy theo mặt bằng dây chuyền \cite{yaskawa_ds885,yaskawa_manual}.
+\end{itemize}
+
+Robot vận hành cùng tủ điều khiển DX200-FM (tên gọi dòng tủ cho ứng dụng sơn phòng nổ trên datasheet; sách hướng dẫn gọi chung là DX200) tích hợp sẵn phần mềm chuyên dụng cho công nghệ sơn (điều khiển thời gian trễ cò súng, hiệu chuẩn áp suất khí, lập trình thời gian đóng/mở van, lệnh bắt đầu/kết thúc phun và các tệp thông số sơn) \cite{yaskawa_ds885,yaskawa_manual}. Tủ hỗ trợ đầy đủ các chuẩn truyền thông công nghiệp như Ethernet, EtherNet/IP, CC-Link, DeviceNet, EtherCAT, PROFINET để kết nối với PLC tuyến và bộ điều khiển thiết bị sơn, đồng thời tương thích phần mềm mô phỏng \textit{MotoSim EG-VRC} (từ phiên bản 2017 trở lên) \cite{yaskawa_ds885}.
 
 \section{Ứng dụng trong công nghiệp}
-% Các lĩnh vực ứng dụng (sơn phủ, phun/bơm định lượng), cấu trúc chống nổ nén áp & chứng nhận FM/ATEX
+\label{sec:ungdung}
+
+\subsection{Các lĩnh vực ứng dụng}
+
+Theo tài liệu kỹ thuật của nhà sản xuất \cite{yaskawa_ds885}, Yaskawa MPX2600 được thiết kế tối ưu cho hai nhóm ứng dụng chính là sơn phủ và phun/bơm định lượng:
+\begin{itemize}
+   \item Sơn chi tiết ô tô: sơn thân vỏ, cản xe, cụm chi tiết nội/ngoại thất trên dây chuyền tự động tốc độ cao, đòi hỏi chiều dày màng sơn đồng đều và độ ổn định lặp lại cao giữa các chu kỳ.
+   \item Sơn phủ công nghiệp khác: sơn bảo vệ chống ăn mòn và sơn hoàn thiện bề mặt cho sản phẩm cơ khí, nhựa, đồ gia dụng cấp phôi liên tục trên băng tải.
+   \item Phun/bơm định lượng (\textit{dispensing}): rải keo, chất làm kín hoặc lớp phủ bảo vệ theo quỹ đạo không gian ba chiều liên tục với vận tốc ổn định.
+\end{itemize}
+
+\subsection{Lý do sử dụng robot trong buồng sơn}
+
+\begin{itemize}
+   \item Bảo đảm an toàn cho người vận hành: buồng sơn chứa hơi dung môi hữu cơ dễ cháy nổ và độc hại đối với sức khỏe, nên việc dùng robot phòng nổ giúp thay thế hoàn toàn thao tác trực tiếp của con người trong vùng nguy hiểm. Ngoài ra, tủ điều khiển DX200-FM có tùy chọn khối an toàn chức năng \textit{Functional Safety Unit} (FSU, đạt Category~3, PLd) hỗ trợ giám sát tốc độ an toàn, giới hạn vùng chuyển động mềm và dừng giám sát an toàn, cho phép bố trí robot trong buồng sơn hẹp ngay cạnh khu vực có công nhân thao tác phụ trợ \cite{yaskawa_ds885}.
+   \item Nâng cao chất lượng và tính đồng nhất: độ lặp lại $\pm 0{,}2\ \text{mm}$ cùng khả năng nội suy quỹ đạo mượt giúp giữ ổn định khoảng cách và góc nghiêng súng phun so với bề mặt phôi.
+   \item Tiết kiệm vật tư và không gian: đóng/ngắt tia phun chính xác tại điểm vào--ra quỹ đạo giúp giảm hao hụt sơn; thân máy gọn và cổ tay rỗng giảm bán kính vướng víu, tiết kiệm diện tích buồng sơn \cite{yaskawa_ds885}.
+\end{itemize}
+
+\subsection{Cấu trúc chống nổ và chứng nhận an toàn}
+
+Để làm việc tin cậy trong môi trường khí cháy nổ của buồng sơn, tay máy MPX2600 kết hợp đồng thời hai nguyên lý bảo vệ \cite{yaskawa_manual}:
+\begin{enumerate}
+   \item Cấu trúc phòng nổ nén áp dương (\textit{pressurized enclosure}): các động cơ servo và đầu nối bên trong thân tay máy được đặt trong khoang kín nạp khí khô sạch ở áp suất dương, ngăn không cho hơi dung môi từ bên ngoài xâm nhập vào trong. Áp suất và lưu lượng khí được giám sát liên tục bởi khối công tắc áp suất (\textit{pressure switch unit}) đi kèm \cite{yaskawa_manual}.
+   \item Cấu trúc an toàn nội tại (\textit{intrinsic safety}): áp dụng cho mạch pin dự phòng bộ mã hóa tuyệt đối ($4{,}5\ \text{VDC}$, $37{,}9\ \text{mA}$) và mạch công tắc phát hiện áp suất/lưu lượng, bảo đảm năng lượng điện giới hạn dưới ngưỡng phát sinh tia lửa ngay cả khi ngắt nguồn chính \cite{yaskawa_manual}.
+\end{enumerate}
+
+Theo quy trình vận hành ghi trong sách hướng dẫn \cite{yaskawa_manual}, nguồn khí bảo vệ đầu vào có dải áp suất $0{,}35 \div 0{,}65\ \text{MPa}$ (nhiệt độ $0 \div 40^\circ\text{C}$). Trước khi cấp nguồn động lực, hệ thống thực hiện chu trình sục khí (\textit{purging}) ở áp suất cài đặt $0{,}18 \div 0{,}20\ \text{MPa}$ với lưu lượng tối thiểu $320\ \text{L/phút}$ trong thời gian tối thiểu $4\ \text{phút}$; sau đó chuyển sang chế độ làm việc với áp suất cài đặt $0{,}01 \div 0{,}02\ \text{MPa}$ (duy trì độ chênh áp bên trong khoang từ $5\ \text{kPa}$ đến $50\ \text{kPa}$, lưu lượng pha loãng/rò rỉ tối thiểu $15\ \text{NL/phút}$). Cần lưu ý rằng cáp động lực nối từ đế tay máy về tủ DX200 không nằm trong khoang nén áp dương nên bắt buộc phải bọc ống mềm hoặc vỏ bảo vệ chống dung môi nhằm tránh cháy nổ khi vỏ cáp bị hư hại \cite{yaskawa_manual}. Các ký hiệu chứng nhận phòng nổ của MPX2600 gồm:
+\begin{itemize}
+   \item FM (Bắc Mỹ): \textit{Class I, Division 1} \cite{yaskawa_ds885}.
+   \item ATEX (châu Âu, Category 2): \texttt{II 2G Ex ib pxb IIB T4 Gb} (khi cấp nguồn) và \texttt{II 2G Ex ib IIB T4 Gb} (khi ngắt nguồn) \cite{yaskawa_manual}.
+   \item TIIS (Nhật Bản): \texttt{Ex ib px IIB T4 Gb} (khi cấp nguồn) và \texttt{Ex ib IIB T4 Gb} (khi ngắt nguồn) \cite{yaskawa_manual}.
+\end{itemize}
 
 \section{Kết cấu cơ khí}
-% Cấu hình 6 trục quay (S, L, U, R, B, T), kích thước hình học & vùng làm việc P-point, cổ tay cầu rỗng 70 mm, lắp đặt
+
+\subsection{Cấu hình tổng thể}
+
+MPX2600 là robot công nghiệp $6$ bậc tự do, toàn bộ $6$ khớp đều là khớp quay (\textit{revolute joint}). Ba trục cơ bản đầu tiên (S, L, U) đảm nhiệm việc định vị cụm cánh tay trong không gian, còn ba trục sau (R, B, T) tạo thành cụm cổ tay rỗng ba trục nghiêng định hướng cho đầu phun hoặc dụng cụ công tác. Tên gọi và chức năng từng trục được tổng hợp trong Bảng~\ref{tab:truc_mpx2600}; chiều chuyển động dương/âm theo quy ước của hãng được minh họa trên Hình~\ref{fig:ten_truc}.
+
+\begin{table}[H]
+   \centering
+   \caption{Các trục điều khiển của robot Yaskawa MPX2600 \cite{yaskawa_ds885,yaskawa_manual}}
+   \label{tab:truc_mpx2600}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,1.2cm] Q[c,m,1.5cm] Q[l,m,5.2cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.7cm}
+   }
+      Khớp & Trục & Tên gọi & Chức năng \\
+      1 & S & Turning / Sweep & Quay toàn bộ thân robot quanh trục thẳng đứng \\
+      2 & L & Lower Arm & Nâng/hạ cánh tay dưới \\
+      3 & U & Upper Arm & Nâng/hạ cánh tay trên (góc tương đối so với cánh tay dưới) \\
+      4 & R & Wrist Roll & Quay cổ tay quanh trục dọc cánh tay trên \\
+      5 & B & Wrist Pitch / Yaw (Bend) & Quay quanh trục cổ tay nghiêng ($60^\circ$) để gập và đảo hướng đầu phun \\
+      6 & T & Wrist Twist & Xoay mặt bích gắn dụng cụ \\
+   \end{tblr}
+\end{table}
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[height=8.2cm]{hinh_5_1_ten_truc.png}
+   \caption{Tên các bộ phận, các trục và chiều chuyển động dương/âm của MPX2600 (nguồn: \cite{yaskawa_manual}, Hình 5-1)}
+   \label{fig:ten_truc}
+\end{figure}
+
+\subsection{Kích thước hình học và vùng làm việc}
+
+Hình~\ref{fig:vung_lam_viec} trình bày bản vẽ kích thước cơ bản và đường bao vùng làm việc cực đại của điểm P (\textit{P-point}, giao điểm giữa đường tâm trục R và đường tâm trục nghiêng B của cổ tay) theo sách hướng dẫn của nhà sản xuất \cite{yaskawa_manual}; các giá trị kích thước chính được tóm tắt trong Bảng~\ref{tab:kich_thuoc}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.88\textwidth]{hinh_5_3_vung_lam_viec.png}
+   \caption{Kích thước cơ bản và vùng làm việc cực đại của điểm P (nguồn: \cite{yaskawa_manual}, Hình 5-3)}
+   \label{fig:vung_lam_viec}
+\end{figure}
+
+\begin{table}[H]
+   \centering
+   \caption{Các kích thước hình học chính của MPX2600 trên bản vẽ (mm) \cite{yaskawa_ds885,yaskawa_manual}}
+   \label{tab:kich_thuoc}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,3.2cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.68cm}
+   }
+      Kích thước & Ý nghĩa trên bản vẽ \\
+      $600$ & Chiều cao từ mặt đế lắp robot đến tâm trục khớp L ($L_0$) \\
+      $1\,000$ & Chiều dài cánh tay dưới từ tâm trục khớp L đến tâm trục khớp U ($L_1$) \\
+      $1\,000$ & Khoảng cách dọc cánh tay trên từ tâm trục khớp U đến điểm P ($d_4$) \\
+      $180$ & Khoảng cách ngang từ điểm P đến mặt đầu bích dụng cụ ở tư thế chuẩn (gồm $57\ \text{mm}$ hình chiếu ngang của đoạn trục B và $123\ \text{mm}$ dọc trục T) \\
+      $98{,}7$ & Độ lệch đứng giữa đường tâm trục R (điểm P) và đường tâm trục T (tâm mặt bích) ở tư thế chuẩn (Hình~\ref{fig:view_a_co_tay}) \\
+      $328$ & Độ nhô lùi của đuôi cụm khớp U về phía sau đường tâm trục S \\
+      $R2000$ & Bán kính tầm với ngang tối đa của điểm P ($1\,000 + 1\,000 = 2\,000\ \text{mm}$) \\
+      $R522$ & Bán kính vùng giới hạn gần trục quay S mà điểm P không đi vào \\
+      $2\,000;\ 1\,643$ & Độ cao tối đa phía trên và độ sâu tối đa phía dưới mặt phẳng ngang qua trục L của điểm P (ứng với $1\,043\ \text{mm}$ dưới mặt đế; tổng tầm với dọc $3\,643\ \text{mm}$) \\
+      $1\,907$ & Tầm vươn lùi tối đa của điểm P ra phía sau trục S (tổng bề ngang vùng bao $3\,907\ \text{mm}$) \\
+      $(755{,}6);\ (550)$ & Bề rộng tham khảo của thân trên (mép ngoài cánh tay dưới cách tâm trục S là $467\ \text{mm}$) và đế robot; chiều cao thân ở tư thế chuẩn $1\,775\ \text{mm}$ \\
+   \end{tblr}
+\end{table}
+
+Trên Hình~\ref{fig:vung_lam_viec} và bản vẽ tổng thể \cite{yaskawa_ds885}, mặc dù cánh tay dưới được bố trí lệch sang một bên hông ($467\ \text{mm}$), cụm cánh tay trên đã đưa đường tâm trục R trở về nằm đúng trong mặt phẳng đối xứng dọc chứa trục S và cắt vuông góc đường tâm trục U ($a_3 = 0$). Tại cụm cổ tay, điểm P là giao điểm của hai trục R và B, còn đường tâm trục T nằm lệch xuống $98{,}7\ \text{mm}$ ở tư thế chuẩn nên ba trục cổ tay không đồng quy tại một điểm. Chi tiết hình học này đóng vai trò then chốt khi thiết lập bảng Denavit--Hartenberg ở Chương~2 và giải bài toán động học đảo ở Chương~4.
+
+\subsection{Cổ tay rỗng ba trục nghiêng, mặt bích dụng cụ và đế lắp đặt}
+
+Khác với cổ tay cầu truyền thống (ba trục cắt nhau tại một điểm) và cũng khác với cổ tay lệch kiểu Lemma của một số dòng sơn khác (có độ lệch đồng thời theo hai phương ngang và đứng), MPX2600 sử dụng cổ tay rỗng ba trục nghiêng (\textit{3-roll oblique hollow wrist}) đường kính lòng rỗng $\varnothing 70\ \text{mm}$ như thể hiện trên Hình~\ref{fig:view_a_co_tay}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.78\textwidth]{view_a_co_tay_mpx2600.png}
+   \caption{Hình chiếu mặt cắt nghiêng cổ tay rỗng và kích thước mặt bích trục T (nguồn: \cite{yaskawa_ds885}, View A)}
+   \label{fig:view_a_co_tay}
+\end{figure}
+
+Trên Hình~\ref{fig:view_a_co_tay} kết hợp với Hình~\ref{fig:vung_lam_viec}, đường tâm trục B tạo góc nghiêng $60^\circ$ so với trục R (mặt ghép quay của khớp B nghiêng $30^\circ$) và tiếp tục tạo góc $60^\circ$ với trục T. Khoảng cách dọc theo trục B giữa giao điểm R--B (điểm P) và giao điểm B--T là $d_5 = 98{,}7 / \sin 60^\circ \approx 114\ \text{mm}$. Ở tư thế chuẩn ($q = 0$), trục R và trục T cùng nằm ngang trong mặt phẳng đối xứng dọc của tay máy (độ lệch ngang bằng $0$), trục T nằm thấp hơn đường tâm trục R đúng $98{,}7\ \text{mm}$ và hình chiếu ngang của đoạn trục B là $114\cos 60^\circ = 57\ \text{mm}$, cộng với đoạn thẳng dọc trục T tới mặt đầu bích $d_6 = 123\ \text{mm}$ cho tổng khoảng cách ngang $180\ \text{mm}$ tính từ điểm P. Cấu trúc nghiêng $60^\circ$ giúp bó ống dẫn sơn đi xuyên tâm $\varnothing 70\ \text{mm}$ có bán kính uốn trơn lớn, cho phép cả ba trục R, B, T quay độc lập trong phạm vi $\pm 720^\circ$ (không có vùng giới hạn chéo phụ thuộc lẫn nhau giữa trục B và trục R) và đạt góc gập trục súng phun tối đa tới $120^\circ$. Tuy nhiên, do tồn tại đoạn lệch $d_5 \approx 114\ \text{mm} \neq 0$, cổ tay MPX2600 là cổ tay không cầu (\textit{non-spherical wrist}), cần biểu diễn đầy đủ khâu lệch trục nghiêng khi xây dựng mô hình động học thuận--đảo ở các chương sau.
+
+Ngoài giá trị momen và quán tính cực đại, khi gá súng phun có trọng tâm lệch khỏi tâm mặt bích theo phương trục dụng cụ ($Y$) hoặc phương hướng kính ($X$), cần kiểm tra giới hạn tải trọng cho phép theo đồ thị momen trên Hình~\ref{fig:momen_co_tay}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.88\textwidth]{hinh_6_1_momen_co_tay.png}
+   \caption{Đồ thị tải trọng cho phép ở cổ tay MPX2600 theo tọa độ trọng tâm dụng cụ (nguồn: \cite{yaskawa_manual}, Hình 6-1)}
+   \label{fig:momen_co_tay}
+\end{figure}
+
+Kích thước chi tiết của mặt bích gắn dụng cụ ở đầu trục T được thể hiện trên Hình~\ref{fig:mat_bich}: đường kính ngoài $\varnothing 140\ \text{mm}$, gờ định vị $\varnothing 116_{-0,035}^{0}\ \text{mm}$, lỗ rỗng trung tâm $\varnothing 70\ \text{mm}$, chiều dày cụm mặt bích $21{,}5 \pm 0{,}1\ \text{mm}$ (chiều sâu lắp ghép chi tiết vào lòng cổ tay không vượt quá $21\ \text{mm}$). Trên mặt bích bố trí $6$ lỗ ren $\text{M6}\times 1{,}0$ (sâu $12\ \text{mm}$) nằm trên vòng chia $\text{P.C.D.}\ \varnothing 102\ \text{mm}$ cùng $2$ lỗ chốt định vị $\varnothing 5{,}2_{0}^{+0,012}\ \text{mm}$ (sâu $10\ \text{mm}$, cách tâm $\pm 51 \pm 0{,}02\ \text{mm}$) \cite{yaskawa_manual}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.78\textwidth]{hinh_6_2_mat_bich.png}
+   \caption{Bản vẽ kích thước mặt bích gắn dụng cụ trên trục T (nguồn: \cite{yaskawa_manual}, Hình 6-2)}
+   \label{fig:mat_bich}
+\end{figure}
+
+Đế lắp đặt robot (Hình~\ref{fig:de_robot}) sử dụng $4$ lỗ $\varnothing 22\ \text{mm}$ để bắt bu-lông $\text{M20}\times 90\ \text{mm}$ (momen siết $402\ \text{N}\cdot\text{m}$) lên tấm bệ thép dày tối thiểu $45\ \text{mm}$ với độ phẳng bề mặt lắp $\le 0{,}5\ \text{mm}$, kèm $2$ lỗ chốt định vị $\varnothing 12_{0}^{+0,018}\ \text{mm}$ bố trí theo bước $275 \pm 0{,}1$, $240 \pm 0{,}1$ và $205 \pm 0{,}1\ \text{mm}$ \cite{yaskawa_manual}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[height=8.2cm]{hinh_5_2_de_robot.png}
+   \caption{Bản vẽ kích thước đế lắp đặt robot MPX2600 (nguồn: \cite{yaskawa_manual}, Hình 5-2)}
+   \label{fig:de_robot}
+\end{figure}
+
+\subsection{Lắp đặt và gá thiết bị phụ trợ}
+
+MPX2600 hỗ trợ lắp đặt trên sàn (tiêu chuẩn), lắp trên tường hoặc lắp ngược trên trần (tùy chọn đặt hàng trước) \cite{yaskawa_ds885,yaskawa_manual}. Phạm vi quay của trục S ở cấu hình chuẩn là $\pm 150^\circ$, có thể điều chỉnh thu hẹp theo bước $30^\circ$ ($\pm 120^\circ, \pm 90^\circ, \pm 60^\circ, \pm 30^\circ$) bằng chốt chặn cơ khí M20 kết hợp giới hạn xung phần mềm; khi lắp tường, phạm vi trục S giới hạn ở $\pm 90^\circ$ \cite{yaskawa_manual}. Đối với phương án lắp tường hoặc lắp trần, cần bổ sung giá đỡ chống rơi khẩn cấp sử dụng $4$ bu-lông lục giác chìm M20 có cấp bền kéo từ $1\,200\ \text{N/mm}^2$ trở lên \cite{yaskawa_manual}.
+
+Khối lượng riêng của tay máy vào khoảng $485\ \text{kg}$; khi vận chuyển có gắn kèm bộ gá khóa bảo vệ (\textit{shipping bolts and brackets}), khối lượng vào khoảng $550\ \text{kg}$ (lắp sàn), $600\ \text{kg}$ (lắp tường) và $580\ \text{kg}$ (lắp trần) \cite{yaskawa_manual}. Ngoài ra, trên thân cánh tay trên (U-arm) và cánh tay dưới (L-arm) có sẵn các nhóm lỗ ren M6, M8, M10, M16 để gắn van điều áp hoặc bộ chia sơn với tổng tải phụ không vượt quá $20\ \text{kg}$, trong đó vùng lắp trên U-arm giới hạn tải tới $20\ \text{kg}$ ở độ cao $\le 270\ \text{mm}$ phía trên đường tâm trục U và tới $10\ \text{kg}$ ở tầm vươn ngang $\le 580\ \text{mm}$ tính từ trục U \cite{yaskawa_manual}.
 
 \section{Các thông số kỹ thuật cơ bản}
-% Bảng thông số tay máy, phạm vi chuyển động, tốc độ từng trục, momen & quán tính cho phép, tủ điều khiển DX200-FM
+
+\subsection{Thông số chung của tay máy}
+
+\begin{table}[H]
+   \centering
+   \caption{Thông số kỹ thuật cơ bản của robot Yaskawa MPX2600 \cite{yaskawa_ds885,yaskawa_manual}}
+   \label{tab:thong_so}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[l,m,6.2cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.65cm}
+   }
+      Thông số & Giá trị \\
+      Mã kiểu máy chuẩn & \texttt{YR-MPX2600-*00} (\texttt{YR-MPX2600-*0*}) \\
+      Cấu trúc tay máy & Khớp quay thẳng đứng (\textit{vertically articulated}) \\
+      Số bậc tự do & $6$ \\
+      Tải trọng cổ tay (trục T) & $15\ \text{kg}$ \\
+      Tải trọng phụ trên cánh tay (U-arm \& L-arm) & $\le 20\ \text{kg}$ \\
+      Tầm với ngang tối đa (P-point) & $2\,000\ \text{mm}$ \\
+      Tầm với dọc tối đa (P-point) & $3\,643\ \text{mm}$ \\
+      Độ lặp lại vị trí & $\pm 0{,}2\ \text{mm}$ (theo ISO~9283) \\
+      Tốc độ dài tối đa & $2{,}0\ \text{m/s}$ (phụ thuộc quỹ đạo và tải trọng) \\
+      Khối lượng gần đúng & $485\ \text{kg}$ \\
+      Phanh cơ khí & Trang bị trên tất cả $6$ trục \\
+      Công suất tiêu thụ & $3{,}0\ \text{kVA}$ \\
+      Cấp bảo vệ & Thân trục cơ bản: IP4X; cổ tay: IP67 (hoặc tương đương) \\
+      Mức ồn liên tục tương đương & $72\ \text{dB}$ (theo ISO~6926) \\
+      Điều kiện môi trường vận hành & Nhiệt độ $0 \div +40^\circ\text{C}$; độ ẩm $20 \div 80\%\ \text{RH}$ (không ngưng tụ); cao độ $\le 1\,000\ \text{m}$ \\
+      Kiểu lắp đặt & Sàn, tường, trần \\
+   \end{tblr}
+\end{table}
+
+\subsection{Phạm vi chuyển động, tốc độ, momen và quán tính cho phép}
+
+Bảng~\ref{tab:pham_vi} liệt kê đầy đủ giới hạn góc quay, vận tốc góc cực đại từng trục, cùng momen xoắn và momen quán tính ($GD^2/4$) cho phép ở cụm cổ tay theo tài liệu kỹ thuật của hãng \cite{yaskawa_manual}.
+
+\begin{table}[H]
+   \centering
+   \caption{Phạm vi chuyển động, tốc độ tối đa và tải cho phép trên các trục MPX2600 \cite{yaskawa_manual}}
+   \label{tab:pham_vi}
+   \begin{tblr}{
+      width = \textwidth,
+      colspec = {Q[c,m,0.9cm] X[1.35,l,m] X[1.3,c,m] X[1.3,c,m] Q[c,m,2.1cm] Q[c,m,2.2cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.72cm}
+   }
+      Trục & Tên gọi & Phạm vi góc & Tốc độ tối đa & Momen cho phép & Quán tính cho phép ($GD^2/4$) \\
+      S & Turning / Sweep & $\pm 150^\circ$ (tường: $\pm 90^\circ$) & $120^\circ/\text{s}$ ($2{,}09\ \text{rad/s}$) & -- & -- \\
+      L & Lower Arm & $-65^\circ \div +130^\circ$ & $120^\circ/\text{s}$ ($2{,}09\ \text{rad/s}$) & -- & -- \\
+      U & Upper Arm & $-65^\circ \div +150^\circ$ & $125^\circ/\text{s}$ ($2{,}18\ \text{rad/s}$) & -- & -- \\
+      R & Wrist Roll & $\pm 720^\circ$ & $360^\circ/\text{s}$ ($6{,}28\ \text{rad/s}$) & $93{,}2\ \text{N}\cdot\text{m}$ & $3{,}75\ \text{kg}\cdot\text{m}^2$ \\
+      B & Wrist Pitch / Yaw & $\pm 720^\circ$ & $360^\circ/\text{s}$ ($6{,}28\ \text{rad/s}$) & $58{,}8\ \text{N}\cdot\text{m}$ & $2{,}225\ \text{kg}\cdot\text{m}^2$ \\
+      T & Wrist Twist & $\pm 720^\circ$ & $360^\circ/\text{s}$ ($6{,}28\ \text{rad/s}$) & $19{,}6\ \text{N}\cdot\text{m}$ & $0{,}20\ \text{kg}\cdot\text{m}^2$ \\
+   \end{tblr}
+\end{table}
+
+\noindent Lưu ý rằng góc của trục U được đo tương đối so với cánh tay dưới (trục L), và cả ba trục cổ tay R, B, T của MPX2600 đều có phạm vi quay $\pm 720^\circ$ độc lập nhau. Các giới hạn góc khớp và vận tốc tối đa trong Bảng~\ref{tab:pham_vi} là ràng buộc trực tiếp cho bài toán chọn nghiệm động học đảo (Chương~4) và thiết kế quỹ đạo đa thức bậc 3 (Chương~5). Riêng thông số khối lượng, tọa độ trọng tâm và tenxơ quán tính chi tiết của từng khâu riêng lẻ không được nhà sản xuất công bố trong manual, nên sẽ được phân bổ và ước lượng hợp lý dựa trên tổng khối lượng $485\ \text{kg}$ khi xây dựng mô hình động lực học ở Chương~6.
+
+\subsection{Tủ điều khiển DX200-FM và tay dạy học}
+
+Hệ thống sử dụng tủ điều khiển DX200-FM (tên định danh cấu hình cho khu vực nguy hiểm trong datasheet; sách hướng dẫn gọi chung là DX200) đi kèm tay dạy học tiêu chuẩn (khối lượng $0{,}99\ \text{kg}$, kích thước $169 \times 314{,}5 \times 50\ \text{mm}$) hoặc tùy chọn tay dạy học an toàn nội tại (\textit{Intrinsically Safe Pendant}, khối lượng $1{,}3\ \text{kg}$, cấp bảo vệ IP54, màn hình LCD cảm ứng $5{,}7\ \text{inch}$, độ phân giải $320 \times 240\ \text{pixel}$, cáp tiêu chuẩn $8\ \text{m}$ và mở rộng tối đa $50\ \text{m}$) để vận hành trực tiếp trong khu vực phòng nổ \cite{yaskawa_ds885,yaskawa_manual}. Các thông số chính của tủ DX200-FM được cho ở Bảng~\ref{tab:dx200}.
+
+\begin{table}[H]
+   \centering
+   \caption{Thông số kỹ thuật chính của tủ điều khiển DX200-FM \cite{yaskawa_ds885}}
+   \label{tab:dx200}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[l,m,5.2cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.65cm}
+   }
+      Thông số & Giá trị \\
+      Kết cấu & Tủ đứng kín, làm mát gián tiếp \\
+      Kích thước (có biến áp) & $600 \times 1\,349 \times 520\ \text{mm}$ (R$\times$C$\times$S) \\
+      Khối lượng gần đúng & $250\ \text{kg}$ (có biến áp) \\
+      Nguồn cấp chính & 3 pha, $240/480/575\ \text{VAC}$, $50/60\ \text{Hz}$ (điện trở nối đất $\le 100\ \Omega$) \\
+      Nhiệt độ làm việc & $0^\circ\text{C}$ đến $+40^\circ\text{C}$ (bảo quản/vận chuyển: $-10^\circ\text{C}$ đến $+45^\circ\text{C}$) \\
+      Độ ẩm tương đối & Tối đa $90\%$, không ngưng tụ \\
+      Phản hồi vị trí & Bộ mã hóa tuyệt đối (\textit{absolute encoder}) \\
+      Bộ truyền động & Servopack điều khiển động cơ servo AC bằng phần mềm \\
+      Dung lượng chương trình & $200\,000$ bước JOB; $10\,000$ lệnh; $20\,000$ bước ladder I/O đồng thời \\
+      Tín hiệu vào/ra số & Chuyên dụng: $28$ vào / $7$ ra; đa dụng: $40$ vào / $40$ ra; mở rộng tối đa $4\,096$ vào / $4\,096$ ra \\
+      Mạng truyền thông hỗ trợ & CC-Link, DeviceNet, Ethernet (10/100 Base), EtherNet/IP, EtherCAT, PROFINET \\
+      An toàn & Nút dừng khẩn cấp 2 kênh, công tắc cho phép 3 vị trí, đạt chuẩn ANSI/RIA R15.06-1999 và tiêu chuẩn Canada \\
+   \end{tblr}
+\end{table}
 
 \section{Hình ảnh và clip hoạt động}
-% Hình ảnh thực tế robot MPX2600 và đường dẫn clip hoạt động
+
+Hình~\ref{fig:robot} là ảnh thực tế của robot công nghiệp Yaskawa Motoman MPX2600 trích từ datasheet chính thức của nhà sản xuất \cite{yaskawa_ds885}.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[height=7.5cm]{robot_mpx2600.png}
+   \caption{Robot sơn công nghiệp Yaskawa Motoman MPX2600 (nguồn: \cite{yaskawa_ds885})}
+   \label{fig:robot}
+\end{figure}
+
+Thông tin sản phẩm và các đoạn video trình diễn hoạt động phun sơn thực tế của dòng robot Yaskawa MPX2600 có thể tham khảo trực tiếp tại các nguồn chính thức sau:
+\begin{itemize}
+   \item Trang giới thiệu sản phẩm chính thức của Yaskawa Motoman: \\
+   {\small\url{https://www.motoman.com/en-us/products/robots/industrial/painting/mpx2600}}
+   \item Kênh video chính thức của Yaskawa Motoman Robotics trên YouTube (video minh họa \textit{``YASKAWA - PAINTING MOTOMAN-MPX2600 + MOTOFEEDER''} và danh sách phát \textit{Yaskawa Paint and Coating Robots}): \\
+   {\small\url{https://www.youtube.com/@YaskawaMotoman}}
+\end{itemize}
 
 \section{Nhận xét}
-% Tổng kết đặc điểm cơ khí - hình học làm cơ sở cho bài toán động học, quỹ đạo và động lực học
+
+Yaskawa MPX2600 là robot sơn $6$ bậc tự do đáp ứng đầy đủ các tiêu chuẩn phòng nổ công nghiệp, nổi bật nhờ cổ tay rỗng ba trục nghiêng $\varnothing 70\ \text{mm}$ cho tải trọng $15\ \text{kg}$, độ lặp lại $\pm 0{,}2\ \text{mm}$ và tầm với ngang $2\,000\ \text{mm}$. Đặc biệt, ba trục cổ tay R, B, T đều có phạm vi quay $\pm 720^\circ$ độc lập nhau (không bị giới hạn chéo giữa B và R như cấu trúc cổ tay lệch), nhưng trục B đặt nghiêng $60^\circ$ với khoảng lệch dọc trục $d_5 \approx 114\ \text{mm}$ làm tâm mặt bích trục T lệch đứng $98{,}7\ \text{mm}$ so với đường tâm trục R tại điểm P nên cổ tay không đồng quy tại một điểm. Bộ thông số hình học chuẩn ($L_0 = 600\ \text{mm}$, $L_1 = 1\,000\ \text{mm}$, $a_3 = 0$, $d_4 = 1\,000\ \text{mm}$, góc nghiêng cổ tay $\pm 60^\circ$, $d_5 \approx 114\ \text{mm}$, $d_6 = 123\ \text{mm}$), phạm vi khớp và tốc độ tối đa ($120^\circ/\text{s}$, $125^\circ/\text{s}$, $360^\circ/\text{s}$) cùng tổng khối lượng $485\ \text{kg}$ là cơ sở trực tiếp để triển khai tính toán động học, quy hoạch quỹ đạo và mô phỏng động lực học từ Chương~2 đến Chương~6.

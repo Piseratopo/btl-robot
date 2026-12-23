@@ -34,19 +34,33 @@
 \contentsline {subsection}{\numberline {2.2.4}Kiểm chứng chương trình}{25}{subsection.2.2.4}%
 \contentsline {chapter}{\numberline {3}Ma trận Jacoby và chương trình MATLAB}{26}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Tính toán ma trận Jacoby thông qua ma trận $\mathbf {J}_H$}{26}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Xác định các ma trận ${}^i\mathbf {T}_6$ và từng cột của $\mathbf {J}_H$}{26}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Tổng hợp ma trận $\mathbf {J}_H$ và quy chiếu về ma trận Jacoby $\mathbf {J}$}{26}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Chương trình MATLAB tính toán ma trận Jacoby}{26}{section.3.2}%
-\contentsline {chapter}{\numberline {4}Động học đảo vị trí}{27}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Tách bài toán vị trí và định hướng (cổ tay rỗng 3 trục nghiêng)}{27}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Giải các góc khớp định vị $(q_1, q_2, q_3)$}{27}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}{27}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Tổng hợp nghiệm và xét giới hạn khớp của MPX2600}{27}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{28}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Cơ sở lý thuyết quy hoạch quỹ đạo đa thức bậc 3}{28}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc vận tốc khớp MPX2600}{28}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{28}{section.5.3}%
-\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{29}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{29}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{29}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{29}{section.6.3}%
+\contentsline {subsection}{\numberline {3.1.1}Xác định các ma trận ${}^i\mathbf {T}_6$ và từng cột của $\mathbf {J}_H$}{27}{subsection.3.1.1}%
+\contentsline {paragraph}{1. Khớp 6 ($i = 5$):}{27}{paragraph*.33}%
+\contentsline {paragraph}{2. Khớp 5 ($i = 4$):}{27}{paragraph*.34}%
+\contentsline {paragraph}{3. Khớp 4 ($i = 3$):}{28}{paragraph*.35}%
+\contentsline {paragraph}{4. Khớp 3 ($i = 2$):}{28}{paragraph*.36}%
+\contentsline {paragraph}{5. Khớp 2 ($i = 1$):}{29}{paragraph*.37}%
+\contentsline {paragraph}{6. Khớp 1 ($i = 0$):}{29}{paragraph*.38}%
+\contentsline {subsection}{\numberline {3.1.2}Tổng hợp ma trận $\mathbf {J}_H$ và quy chiếu về ma trận Jacoby $\mathbf {J}$}{30}{subsection.3.1.2}%
+\contentsline {paragraph}{Ma trận $\mathbf {J}_H$:}{30}{paragraph*.39}%
+\contentsline {paragraph}{Ma trận $\mathbf {J}$:}{30}{paragraph*.40}%
+\contentsline {paragraph}{Định thức và tư thế kỳ dị:}{31}{paragraph*.41}%
+\contentsline {paragraph}{Ví dụ số và kiểm chứng:}{32}{paragraph*.42}%
+\contentsline {section}{\numberline {3.2}Chương trình MATLAB tính toán ma trận Jacoby}{32}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Cấu trúc chương trình}{32}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Mã nguồn phần tính toán}{33}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Kết quả chạy chương trình}{33}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Kiểm chứng chương trình}{35}{subsection.3.2.4}%
+\contentsline {chapter}{\numberline {4}Động học đảo vị trí}{36}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Tách bài toán vị trí và định hướng (cổ tay rỗng 3 trục nghiêng)}{36}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Giải các góc khớp định vị $(q_1, q_2, q_3)$}{36}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}{36}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Tổng hợp nghiệm và xét giới hạn khớp của MPX2600}{36}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{37}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Cơ sở lý thuyết quy hoạch quỹ đạo đa thức bậc 3}{37}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc vận tốc khớp MPX2600}{37}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{37}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{38}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{38}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{38}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{38}{section.6.3}%

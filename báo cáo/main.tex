@@ -45,6 +45,18 @@
    tabsize=4
 }
 \renewcommand{\lstlistingname}{Đoạn mã}
+% Đoạn mã đặt trong hai ô cạnh nhau
+\lstdefinestyle{haicot}{
+   basicstyle=\ttfamily\scriptsize,
+   columns=fullflexible,
+   keepspaces=true,
+   frame=none,
+   xleftmargin=1.5em,
+   numbersep=5pt,
+   aboveskip=2pt,
+   belowskip=0pt
+}
+\newsavebox{\hopma}
 
 % --- ĐỊNH DẠNG TIÊU ĐỀ CHƯƠNG & HEADER/FOOTER ---
 \usepackage{titlesec}

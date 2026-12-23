@@ -30,8 +30,8 @@
 \contentsline {section}{\numberline {2.2}Chương trình MATLAB tính toán động học thuận vị trí}{22}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Cấu trúc chương trình}{22}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Mã nguồn phần tính toán}{22}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Kết quả chạy chương trình}{24}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {2.2.4}Kiểm chứng chương trình}{24}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.3}Kết quả chạy chương trình}{23}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Kiểm chứng chương trình}{25}{subsection.2.2.4}%
 \contentsline {chapter}{\numberline {3}Ma trận Jacoby và chương trình MATLAB}{26}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Tính toán ma trận Jacoby thông qua ma trận $\mathbf {J}_H$}{26}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Xác định các ma trận ${}^i\mathbf {T}_6$ và từng cột của $\mathbf {J}_H$}{26}{subsection.3.1.1}%

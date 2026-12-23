@@ -1,56 +1,92 @@
 \chapter{Ma trận Jacoby và chương trình MATLAB}
 
-\section{Tính toán ma trận Jacoby thông qua ma trận \texorpdfstring{$\mathbf{J}_H$}{JH}}
+% Dao ham rieng bieu dien trong he ban tay, nhu ky hieu cua bai giang
+\providecommand{\dH}[2]{\dfrac{{}^H\partial #1}{\partial\theta_{#2}}}
 
-Ma trận Jacoby $\mathbf{J}(\boldsymbol{\theta})$ kích thước $6\times 6$ liên hệ vectơ vận tốc khớp $\dot{\boldsymbol{\theta}} = [\dot\theta_1,\ \dot\theta_2,\ \dots,\ \dot\theta_6]^T$ với vận tốc dài $\mathbf{v}_E$ của tâm mặt bích $E$ và vận tốc góc $\boldsymbol{\omega}_E$ của mặt bích, biểu diễn trong hệ tọa độ gốc $\{0\}$:
+\section{Tính toán ma trận Jacoby thông qua ma trận \texorpdfstring{$\mathbf{J}^H$}{JH}}
+
+Mục này trình bày theo trình tự của bài giảng \cite[slide~103--113]{bai_giang_robot}: định nghĩa ma trận $\mathbf{J}$ và $\mathbf{J}^H$, sau đó lần lượt thực hiện ba bước tính. Các ký hiệu $c_i$, $s_i$, $c_{23}$, $s_{23}$ được dùng như ở Chương~2.
+
+\subsection{Ma trận Jacoby \texorpdfstring{$\mathbf{J}$}{J} và ma trận \texorpdfstring{$\mathbf{J}^H$}{JH}}
+
+\paragraph{Bài toán động học thuận vị trí:} Từ các biến khớp $\mathbf{Q}$ xác định vị trí và hướng $\mathbf{X}$ của tay robot. Sáu khớp của MPX2600 đều là khớp quay nên $q_i = \theta_i$:
 \begin{equation}
-   \dot{\mathbf{X}} = \begin{bmatrix} \mathbf{v}_E \\ \boldsymbol{\omega}_E \end{bmatrix}
-   = \begin{bmatrix} v_x & v_y & v_z & \omega_x & \omega_y & \omega_z \end{bmatrix}^T
-   = \mathbf{J}(\boldsymbol{\theta})\,\dot{\boldsymbol{\theta}}.
+   \mathbf{Q} = \begin{bmatrix} \theta_1 & \theta_2 & \cdots & \theta_6 \end{bmatrix}^T
+   \ \longrightarrow\
+   \mathbf{X} = \begin{bmatrix} p_x & p_y & p_z & \Phi_x & \Phi_y & \Phi_z \end{bmatrix}^T,
+   \label{eq:Q_X}
+\end{equation}
+trong đó $p_x, p_y, p_z$ là tọa độ của tâm mặt bích $E$ trong hệ $\{0\}$, còn $\Phi_x, \Phi_y, \Phi_z$ là các góc quay quanh ba trục $x_0, y_0, z_0$.
+
+\paragraph{Bài toán động học thuận tốc độ:} Từ tốc độ các khớp $\dot{\mathbf{Q}}$ xác định tốc độ $\dot{\mathbf{X}}$ của tay robot:
+\begin{equation}
+   \dot{\mathbf{Q}} = \begin{bmatrix} \dot\theta_1 & \dot\theta_2 & \cdots & \dot\theta_6 \end{bmatrix}^T
+   \ \longrightarrow\
+   \dot{\mathbf{X}} = \begin{bmatrix} \dot p_x & \dot p_y & \dot p_z & \dot\Phi_x & \dot\Phi_y & \dot\Phi_z \end{bmatrix}^T,
+   \label{eq:dQ_dX}
+\end{equation}
+với $\dot\Phi_x, \dot\Phi_y, \dot\Phi_z$ là ba thành phần của vận tốc góc. Quan hệ giữa hai vectơ này là
+\begin{equation}
+   \dot{\mathbf{X}} = \mathbf{J}\,\dot{\mathbf{Q}}
+   \ \Rightarrow\
+   \mathbf{J} = \frac{\partial\mathbf{X}}{\partial\mathbf{Q}} = \begin{bmatrix}
+      \dfrac{\partial p_x}{\partial\theta_1} & \dfrac{\partial p_x}{\partial\theta_2} & \cdots & \dfrac{\partial p_x}{\partial\theta_6} \\[8pt]
+      \dfrac{\partial p_y}{\partial\theta_1} & \dfrac{\partial p_y}{\partial\theta_2} & \cdots & \dfrac{\partial p_y}{\partial\theta_6} \\[6pt]
+      \vdots & \vdots & \ddots & \vdots \\[2pt]
+      \dfrac{\partial\Phi_z}{\partial\theta_1} & \dfrac{\partial\Phi_z}{\partial\theta_2} & \cdots & \dfrac{\partial\Phi_z}{\partial\theta_6}
+   \end{bmatrix}_{6\times 6}.
    \label{eq:J_dinh_nghia}
 \end{equation}
-Viết theo vi phân, $\delta\mathbf{X} = [\delta x,\ \delta y,\ \delta z,\ \delta\Phi_x,\ \delta\Phi_y,\ \delta\Phi_z]^T = \mathbf{J}\,\delta\boldsymbol{\theta}$, trong đó $\delta\Phi_x, \delta\Phi_y, \delta\Phi_z$ là các góc quay vi phân quanh ba trục $x_0, y_0, z_0$, tương ứng với $\omega_x, \omega_y, \omega_z$.
 
-Gọi $\mathbf{J}_H$ là ma trận Jacoby của cùng chuyển động đó nhưng biểu diễn trong hệ tọa độ của bàn tay (\textit{hand}), tức hệ $\{6\}$ gắn với mặt bích. Các đại lượng trong hệ này có chỉ số trên $H$. Ma trận $\mathbf{J}$ được tính thông qua $\mathbf{J}_H$ theo ba bước \cite[slide~107--111]{bai_giang_robot}:
-\begin{enumerate}
-   \item Tính các ma trận ${}^i\mathbf{T}_6$ $= {}^{i}\mathbf{T}_{i+1} \cdots {}^{5}\mathbf{T}_6$ lần lượt với $i = 5, 4, 3, 2, 1, 0$ theo công thức truy hồi ${}^{i}\mathbf{T}_6 = {}^{i}\mathbf{T}_{i+1}\,{}^{i+1}\mathbf{T}_6$.
-   \item Xác định từng cột của $\mathbf{J}_H$. Khớp $i+1$ quay quanh trục $z_i$ của hệ $\{i\}$. Khi trục này quay với vận tốc góc bằng $1$, điểm $E$ có vận tốc $\mathbf{z}_i \times \mathbf{p}$, với $\mathbf{p}$ là vectơ từ $O_i$ đến $E$. Viết ${}^i\mathbf{T}_6 = \begin{bmatrix} \mathbf{n} & \mathbf{o} & \mathbf{a} & \mathbf{p} \\ 0 & 0 & 0 & 1 \end{bmatrix}$ rồi chiếu hai vectơ $\mathbf{z}_i \times \mathbf{p}$ và $\mathbf{z}_i$ lên ba trục $\mathbf{n}, \mathbf{o}, \mathbf{a}$ của hệ $\{6\}$, thu được cột thứ $i+1$:
-   \begin{equation}
-      \mathbf{J}_{H,\,i+1} = \begin{bmatrix}
-         {}^H\partial p_x / \partial\theta_{i+1} \\
-         {}^H\partial p_y / \partial\theta_{i+1} \\
-         {}^H\partial p_z / \partial\theta_{i+1} \\
-         {}^H\partial \Phi_x / \partial\theta_{i+1} \\
-         {}^H\partial \Phi_y / \partial\theta_{i+1} \\
-         {}^H\partial \Phi_z / \partial\theta_{i+1}
-      \end{bmatrix} = \begin{bmatrix}
-         n_y p_x - n_x p_y \\
-         o_y p_x - o_x p_y \\
-         a_y p_x - a_x p_y \\
-         n_z \\
-         o_z \\
-         a_z
-      \end{bmatrix}, \qquad i = 0, 1, \dots, 5.
-      \label{eq:cot_JH}
-   \end{equation}
-   Công thức này áp dụng cho cả sáu cột vì cả sáu khớp của MPX2600 đều là khớp quay.
-   \item Chuyển $\mathbf{J}_H$ từ hệ $\{6\}$ về hệ $\{0\}$ bằng ma trận hướng ${}^0\mathbf{R}_6$:
-   \begin{equation}
-      \mathbf{J} = \begin{bmatrix}
-         {}^0\mathbf{R}_6 & \mathbf{0}_{3\times 3} \\
-         \mathbf{0}_{3\times 3} & {}^0\mathbf{R}_6
-      \end{bmatrix} \mathbf{J}_H.
-      \label{eq:J_tu_JH}
-   \end{equation}
-\end{enumerate}
-
-Các ký hiệu $c_i$, $s_i$, $c_{23}$, $s_{23}$, $r^{(w)}_{ij}$, $w_x$, $w_y$, $w_z$ và $\mathbf{u}_1$ dùng dưới đây đã được định nghĩa ở Chương~2.
-
-\subsection{Xác định các ma trận \texorpdfstring{${}^i\mathbf{T}_6$}{iT6} và từng cột của \texorpdfstring{$\mathbf{J}_H$}{JH}}
-
-\paragraph{1. Khớp 6 ($i = 5$):} Ma trận ${}^5\mathbf{T}_6$ đã có ở~\eqref{eq:T45_T56}:
+\paragraph{Ma trận $\mathbf{J}^H$ (Hand Jacobi):} Ký hiệu ${}^H\mathbf{X}$ là vị trí và hướng của tay robot khi các chuyển động vi phân được biểu diễn trong hệ tọa độ của bàn tay, tức hệ $\{6\}$ gắn với mặt bích. Khi đó:
 \begin{equation}
-   {}^5\mathbf{T}_6 = \begin{bmatrix}
+   \mathbf{J}^H = \frac{\partial\,{}^H\mathbf{X}}{\partial\mathbf{Q}} = \begin{bmatrix}
+      \dH{p_x}{1} & \dH{p_x}{2} & \cdots & \dH{p_x}{6} \\[8pt]
+      \dH{p_y}{1} & \dH{p_y}{2} & \cdots & \dH{p_y}{6} \\[6pt]
+      \vdots & \vdots & \ddots & \vdots \\[2pt]
+      \dH{\Phi_z}{1} & \dH{\Phi_z}{2} & \cdots & \dH{\Phi_z}{6}
+   \end{bmatrix}_{6\times 6}.
+   \label{eq:JH_dinh_nghia}
+\end{equation}
+Ma trận $\mathbf{J}$ được tính thông qua $\mathbf{J}^H$ theo ba bước:
+\begin{itemize}
+   \item \textbf{Bước 1:} Xác định các ma trận ${}^i\mathbf{T}_6$ với $i = 0, 1, \dots, 5$.
+   \item \textbf{Bước 2:} Xác định ma trận $\mathbf{J}^H$, mỗi cột tính từ một ma trận ${}^i\mathbf{T}_6$.
+   \item \textbf{Bước 3:} Xác định ma trận $\mathbf{J}$ từ $\mathbf{J}^H$ và ma trận hướng ${}^0\mathbf{R}_6$.
+\end{itemize}
+
+\subsection{Bước 1: Xác định các ma trận \texorpdfstring{${}^i\mathbf{T}_6$ ($i = 0, 1, \dots, 5$)}{iT6 (i = 0, 1, ..., 5)}}
+
+Ký hiệu $\mathbf{A}_i = {}^{i-1}\mathbf{T}_i$ là sáu ma trận thành phần đã xác định ở~\eqref{eq:T01_T12}--\eqref{eq:T45_T56}. Ma trận ${}^i\mathbf{T}_6$ là tích các ma trận từ $\mathbf{A}_{i+1}$ đến $\mathbf{A}_6$ (Hình~\ref{fig:chuoi_iT6}):
+\begin{equation}
+   {}^i\mathbf{T}_6 = \begin{bmatrix}
+      {}^in_x & {}^io_x & {}^ia_x & {}^ip_x \\
+      {}^in_y & {}^io_y & {}^ia_y & {}^ip_y \\
+      {}^in_z & {}^io_z & {}^ia_z & {}^ip_z \\
+      0 & 0 & 0 & 1
+   \end{bmatrix} = \mathbf{A}_{i+1}(\theta_{i+1}) \cdots \mathbf{A}_6(\theta_6).
+   \label{eq:iT6}
+\end{equation}
+
+\begin{figure}[!htb]
+   \centering
+   \begin{tikzpicture}[>={Stealth[length=2.2mm]}, line width=0.7pt]
+      \foreach \i in {0,...,6} \node (h\i) at (1.95*\i, 0) {$\{\i\}$};
+      \foreach \i/\k in {0/1, 1/2, 2/3, 3/4, 4/5, 5/6}
+         \draw[->] (h\i) -- node[above] {$\mathbf{A}_\k$} (h\k);
+      \foreach \i in {0,...,5}
+         \draw[->, orange!85!black] (h\i.south) -- (1.95*\i, {-0.75-0.55*\i}) -- (12.3, {-0.75-0.55*\i})
+            node[right, black] {${}^\i\mathbf{T}_6$};
+   \end{tikzpicture}
+   \caption{Các ma trận ${}^i\mathbf{T}_6$ trong chuỗi biến đổi từ hệ $\{0\}$ đến hệ $\{6\}$}
+   \label{fig:chuoi_iT6}
+\end{figure}
+
+Các ma trận được tính lần lượt từ $i = 5$ về $i = 0$ theo công thức ${}^i\mathbf{T}_6 = \mathbf{A}_{i+1}\,{}^{i+1}\mathbf{T}_6$.
+
+\paragraph{Ma trận ${}^5\mathbf{T}_6$:}
+\begin{equation}
+   {}^5\mathbf{T}_6 = \mathbf{A}_6 = \begin{bmatrix}
       c_6 & -s_6 & 0 & 0 \\
       s_6 & c_6  & 0 & 0 \\
       0   & 0    & 1 & d_6 \\
@@ -58,15 +94,10 @@ Các ký hiệu $c_i$, $s_i$, $c_{23}$, $s_{23}$, $r^{(w)}_{ij}$, $w_x$, $w_y$, 
    \end{bmatrix}.
    \label{eq:T56_J}
 \end{equation}
-Vì $p_x = p_y = 0$, ba phần tử đầu của cột 6 bằng $0$:
-\begin{equation}
-   \mathbf{J}_{H,6} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \\ 1 \end{bmatrix}.
-   \label{eq:JH6}
-\end{equation}
 
-\paragraph{2. Khớp 5 ($i = 4$):} Nhân ${}^4\mathbf{T}_6 = {}^4\mathbf{T}_5\,{}^5\mathbf{T}_6$ và thay $\alpha_5 = +60^\circ$:
+\paragraph{Ma trận ${}^4\mathbf{T}_6$:} Thay $\alpha_5 = +60^\circ$:
 \begin{equation}
-   {}^4\mathbf{T}_6 = \begin{bmatrix}
+   {}^4\mathbf{T}_6 = \mathbf{A}_5\,{}^5\mathbf{T}_6 = \begin{bmatrix}
       c_5 c_6 - \frac{1}{2} s_5 s_6 & -c_5 s_6 - \frac{1}{2} s_5 c_6 & \frac{\sqrt{3}}{2} s_5  & \frac{\sqrt{3}}{2} d_6 s_5 \\[4pt]
       s_5 c_6 + \frac{1}{2} c_5 s_6 & -s_5 s_6 + \frac{1}{2} c_5 c_6 & -\frac{\sqrt{3}}{2} c_5 & -\frac{\sqrt{3}}{2} d_6 c_5 \\[4pt]
       \frac{\sqrt{3}}{2} s_6        & \frac{\sqrt{3}}{2} c_6         & \frac{1}{2}             & d_5 + \frac{1}{2} d_6 \\[4pt]
@@ -74,22 +105,10 @@ Vì $p_x = p_y = 0$, ba phần tử đầu của cột 6 bằng $0$:
    \end{bmatrix}.
    \label{eq:T46}
 \end{equation}
-Thay vào~\eqref{eq:cot_JH}, các số hạng chứa $\theta_5$ triệt tiêu:
-\begin{equation}
-   \mathbf{J}_{H,5} = \begin{bmatrix}
-      \frac{\sqrt{3}}{2} d_6 c_6 \\[4pt]
-      -\frac{\sqrt{3}}{2} d_6 s_6 \\[4pt]
-      0 \\[4pt]
-      \frac{\sqrt{3}}{2} s_6 \\[4pt]
-      \frac{\sqrt{3}}{2} c_6 \\[4pt]
-      \frac{1}{2}
-   \end{bmatrix}.
-   \label{eq:JH5}
-\end{equation}
 
-\paragraph{3. Khớp 4 ($i = 3$):} Ma trận ${}^3\mathbf{T}_6$ là ma trận của cụm cổ tay~\eqref{eq:T36}:
+\paragraph{Ma trận ${}^3\mathbf{T}_6$:} Đây là ma trận của cụm cổ tay~\eqref{eq:T36}:
 \begin{equation}
-   {}^3\mathbf{T}_6 = \begin{bmatrix}
+   {}^3\mathbf{T}_6 = \mathbf{A}_4\,{}^4\mathbf{T}_6 = \begin{bmatrix}
       r^{(w)}_{11} & r^{(w)}_{12} & r^{(w)}_{13} & w_x \\[2pt]
       r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\[2pt]
       r^{(w)}_{31} & r^{(w)}_{32} & r^{(w)}_{33} & w_z \\[2pt]
@@ -97,31 +116,28 @@ Thay vào~\eqref{eq:cot_JH}, các số hạng chứa $\theta_5$ triệt tiêu:
    \end{bmatrix}.
    \label{eq:T36_J}
 \end{equation}
-Khớp 4 quay quanh trục $z_3$ nên cột 4 không phụ thuộc $\theta_4$. Đặt
+Thay $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$ vào~\eqref{eq:u123}--\eqref{eq:w_vec}, các phần tử của ma trận này là
 \begin{equation}
 \begin{aligned}
-   g_1 &= \frac{\sqrt{3}}{4}\big[d_6 - (2 d_5 + d_6) c_5\big], \\[8pt]
-   g_2 &= \frac{\sqrt{3}}{4}(d_5 + 2 d_6) s_5,
+   r^{(w)}_{11} &= c_6 u_{1x} + s_6 u_{2x}, &\enspace r^{(w)}_{12} &= -s_6 u_{1x} + c_6 u_{2x}, &\enspace r^{(w)}_{13} &= u_{3x}, &\enspace w_x &= -\frac{\sqrt{3}}{2} d_5 s_4 + d_6 u_{3x}, \\[4pt]
+   r^{(w)}_{21} &= c_6 u_{1y} + s_6 u_{2y}, &\enspace r^{(w)}_{22} &= -s_6 u_{1y} + c_6 u_{2y}, &\enspace r^{(w)}_{23} &= u_{3y}, &\enspace w_y &= \frac{\sqrt{3}}{2} d_5 c_4 + d_6 u_{3y}, \\[4pt]
+   r^{(w)}_{31} &= c_6 u_{1z} + s_6 u_{2z}, &\enspace r^{(w)}_{32} &= -s_6 u_{1z} + c_6 u_{2z}, &\enspace r^{(w)}_{33} &= u_{3z}, &\enspace w_z &= d_4 + \frac{1}{2} d_5 + d_6 u_{3z},
 \end{aligned}
-\label{eq:g12}
+\label{eq:rw_J}
 \end{equation}
-sau khi thay~\eqref{eq:u123}, \eqref{eq:R36_cols}, \eqref{eq:w_vec} vào~\eqref{eq:cot_JH} và rút gọn, thu được:
+với
 \begin{equation}
-   \mathbf{J}_{H,4} = \begin{bmatrix}
-      g_1 c_6 + g_2 s_6 \\[4pt]
-      -g_1 s_6 + g_2 c_6 \\[4pt]
-      -\frac{3}{4} d_5 s_5 \\[4pt]
-      -\frac{\sqrt{3}}{2} s_5 c_6 + \frac{\sqrt{3}}{4}(1 - c_5) s_6 \\[4pt]
-      \frac{\sqrt{3}}{2} s_5 s_6 + \frac{\sqrt{3}}{4}(1 - c_5) c_6 \\[4pt]
-      \frac{1}{4}(1 + 3 c_5)
-   \end{bmatrix}.
-   \label{eq:JH4}
+\begin{aligned}
+   u_{1x} &= c_4 c_5 - \frac{1}{2} s_4 s_5, &\quad u_{2x} &= -\frac{1}{2} c_4 s_5 - \frac{1}{4} s_4 (3 + c_5), &\quad u_{3x} &= \frac{\sqrt{3}}{2} c_4 s_5 - \frac{\sqrt{3}}{4} s_4 (1 - c_5), \\[4pt]
+   u_{1y} &= s_4 c_5 + \frac{1}{2} c_4 s_5, &\quad u_{2y} &= -\frac{1}{2} s_4 s_5 + \frac{1}{4} c_4 (3 + c_5), &\quad u_{3y} &= \frac{\sqrt{3}}{2} s_4 s_5 + \frac{\sqrt{3}}{4} c_4 (1 - c_5), \\[4pt]
+   u_{1z} &= -\frac{\sqrt{3}}{2} s_5, &\quad u_{2z} &= \frac{\sqrt{3}}{4} (1 - c_5), &\quad u_{3z} &= \frac{1}{4} (1 + 3 c_5).
+\end{aligned}
+\label{eq:u_J}
 \end{equation}
-Vì $d_5 \neq 0$, phần tử thứ ba khác $0$ khi $s_5 \neq 0$: khi trục R quay, điểm $E$ có thành phần vận tốc dọc theo trục $z_6$. Với cổ tay cầu, phần tử này bằng $0$ ở mọi tư thế.
 
-\paragraph{4. Khớp 3 ($i = 2$):} Nhân ${}^2\mathbf{T}_6 = {}^2\mathbf{T}_3\,{}^3\mathbf{T}_6$:
+\paragraph{Ma trận ${}^2\mathbf{T}_6$:}
 \begin{equation}
-   {}^2\mathbf{T}_6 = \begin{bmatrix}
+   {}^2\mathbf{T}_6 = \mathbf{A}_3\,{}^3\mathbf{T}_6 = \begin{bmatrix}
       c_3 r^{(w)}_{11} + s_3 r^{(w)}_{31} & c_3 r^{(w)}_{12} + s_3 r^{(w)}_{32} & c_3 r^{(w)}_{13} + s_3 r^{(w)}_{33} & c_3 w_x + s_3 w_z \\[3pt]
       s_3 r^{(w)}_{11} - c_3 r^{(w)}_{31} & s_3 r^{(w)}_{12} - c_3 r^{(w)}_{32} & s_3 r^{(w)}_{13} - c_3 r^{(w)}_{33} & s_3 w_x - c_3 w_z \\[3pt]
       r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\[3pt]
@@ -129,9 +145,167 @@ Vì $d_5 \neq 0$, phần tử thứ ba khác $0$ khi $s_5 \neq 0$: khi trục R 
    \end{bmatrix}.
    \label{eq:T26}
 \end{equation}
-Khi thay vào~\eqref{eq:cot_JH}, các số hạng chứa $\theta_3$ triệt tiêu:
+
+\paragraph{Ma trận ${}^1\mathbf{T}_6$:} Trục $z_1$ song song với trục $z_2$ nên hai góc $\theta_2$ và $\theta_3$ cộng lại:
 \begin{equation}
-   \mathbf{J}_{H,3} = \begin{bmatrix}
+   \setlength{\arraycolsep}{2.5pt}
+   {}^1\mathbf{T}_6 = \mathbf{A}_2\,{}^2\mathbf{T}_6 = \begin{bmatrix}
+      c_{23} r^{(w)}_{11} + s_{23} r^{(w)}_{31} & c_{23} r^{(w)}_{12} + s_{23} r^{(w)}_{32} & c_{23} r^{(w)}_{13} + s_{23} r^{(w)}_{33} & a_2 c_2 + c_{23} w_x + s_{23} w_z \\[3pt]
+      s_{23} r^{(w)}_{11} - c_{23} r^{(w)}_{31} & s_{23} r^{(w)}_{12} - c_{23} r^{(w)}_{32} & s_{23} r^{(w)}_{13} - c_{23} r^{(w)}_{33} & a_2 s_2 + s_{23} w_x - c_{23} w_z \\[3pt]
+      r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\[3pt]
+      0 & 0 & 0 & 1
+   \end{bmatrix}.
+   \label{eq:T16}
+\end{equation}
+
+\paragraph{Ma trận ${}^0\mathbf{T}_6$:} Để viết gọn, đặt bốn phần tử hàng đầu của ${}^1\mathbf{T}_6$ là
+\begin{equation}
+\begin{aligned}
+   m_1 &= c_{23} r^{(w)}_{11} + s_{23} r^{(w)}_{31}, &\quad
+   m_2 &= c_{23} r^{(w)}_{12} + s_{23} r^{(w)}_{32}, \\
+   m_3 &= c_{23} r^{(w)}_{13} + s_{23} r^{(w)}_{33}, &\quad
+   \rho &= a_2 c_2 + c_{23} w_x + s_{23} w_z.
+\end{aligned}
+\label{eq:m_rho}
+\end{equation}
+Khi đó:
+\begin{equation}
+   \setlength{\arraycolsep}{4pt}
+   \begin{aligned}
+   {}^0\mathbf{T}_6 &= \mathbf{A}_1\,{}^1\mathbf{T}_6 = \begin{bmatrix}
+      r_{11} & r_{12} & r_{13} & x_E \\
+      r_{21} & r_{22} & r_{23} & y_E \\
+      r_{31} & r_{32} & r_{33} & z_E \\
+      0 & 0 & 0 & 1
+   \end{bmatrix} \\[6pt]
+   &= \begin{bmatrix}
+      c_1 m_1 + s_1 r^{(w)}_{21} & c_1 m_2 + s_1 r^{(w)}_{22} & c_1 m_3 + s_1 r^{(w)}_{23} & c_1 \rho + s_1 w_y \\[3pt]
+      s_1 m_1 - c_1 r^{(w)}_{21} & s_1 m_2 - c_1 r^{(w)}_{22} & s_1 m_3 - c_1 r^{(w)}_{23} & s_1 \rho - c_1 w_y \\[3pt]
+      s_{23} r^{(w)}_{11} - c_{23} r^{(w)}_{31} & s_{23} r^{(w)}_{12} - c_{23} r^{(w)}_{32} & s_{23} r^{(w)}_{13} - c_{23} r^{(w)}_{33} & d_1 + a_2 s_2 + s_{23} w_x - c_{23} w_z \\[3pt]
+      0 & 0 & 0 & 1
+   \end{bmatrix}.
+   \end{aligned}
+   \label{eq:T06_J}
+\end{equation}
+Kết quả này trùng với ma trận động học thuận~\eqref{eq:T06_tong_hop} ở Chương~2.
+
+\subsection{Bước 2: Xác định ma trận \texorpdfstring{$\mathbf{J}^H$}{JH}}
+
+Cả sáu khớp của MPX2600 đều là khớp quay, biến khớp $\theta_{i+1}$, nên các phần tử của $\mathbf{J}^H$ đều tính theo công thức cho khớp quay:
+\begin{equation}
+\left\{
+\begin{aligned}
+   \dH{p_x}{i+1} &= {}^in_y\,{}^ip_x - {}^in_x\,{}^ip_y; &\qquad \dH{\Phi_x}{i+1} &= {}^in_z \\[6pt]
+   \dH{p_y}{i+1} &= {}^io_y\,{}^ip_x - {}^io_x\,{}^ip_y; &\qquad \dH{\Phi_y}{i+1} &= {}^io_z \\[6pt]
+   \dH{p_z}{i+1} &= {}^ia_y\,{}^ip_x - {}^ia_x\,{}^ip_y; &\qquad \dH{\Phi_z}{i+1} &= {}^ia_z
+\end{aligned}
+\right.
+\label{eq:cot_JH}
+\end{equation}
+Sáu phần tử này tạo thành cột thứ $i+1$ của $\mathbf{J}^H$, ký hiệu $\mathbf{J}^H(:,\,i+1)$. Phép tính chỉ dùng hai hàng đầu và ba phần tử đầu của hàng thứ ba của ${}^i\mathbf{T}_6$:
+\begin{equation}
+   {}^i\mathbf{T}_6 = \left[\begin{array}{ccc|c}
+      {}^in_x & {}^io_x & {}^ia_x & {}^ip_x \\
+      {}^in_y & {}^io_y & {}^ia_y & {}^ip_y \\
+      {}^in_z & {}^io_z & {}^ia_z & \times \\
+      0 & 0 & 0 & 1
+   \end{array}\right] \ \Rightarrow\ \mathbf{J}^H(:,\,i+1).
+   \label{eq:iT6_cot}
+\end{equation}
+
+\paragraph{Cột 6 (khớp 6, $i = 5$):} Từ ${}^5\mathbf{T}_6$ ở~\eqref{eq:T56_J}, ${}^5p_x = {}^5p_y = 0$ nên:
+\begin{equation}
+\begin{aligned}
+   \dH{p_x}{6} &= {}^5n_y\,{}^5p_x - {}^5n_x\,{}^5p_y = 0, &\qquad \dH{\Phi_x}{6} &= {}^5n_z = 0, \\[6pt]
+   \dH{p_y}{6} &= {}^5o_y\,{}^5p_x - {}^5o_x\,{}^5p_y = 0, &\qquad \dH{\Phi_y}{6} &= {}^5o_z = 0, \\[6pt]
+   \dH{p_z}{6} &= {}^5a_y\,{}^5p_x - {}^5a_x\,{}^5p_y = 0, &\qquad \dH{\Phi_z}{6} &= {}^5a_z = 1
+\end{aligned}
+\label{eq:dJH6}
+\end{equation}
+\begin{equation}
+   \Rightarrow\ \mathbf{J}^H(:,\,6) = \begin{bmatrix} 0 & 0 & 0 & 0 & 0 & 1 \end{bmatrix}^T.
+   \label{eq:JH6}
+\end{equation}
+
+\paragraph{Cột 5 (khớp 5, $i = 4$):} Từ ${}^4\mathbf{T}_6$ ở~\eqref{eq:T46}:
+\begin{equation}
+\begin{aligned}
+   \dH{p_x}{5} &= {}^4n_y\,{}^4p_x - {}^4n_x\,{}^4p_y \\
+      &= \big(s_5 c_6 + \frac{1}{2} c_5 s_6\big) \frac{\sqrt{3}}{2} d_6 s_5 + \big(c_5 c_6 - \frac{1}{2} s_5 s_6\big) \frac{\sqrt{3}}{2} d_6 c_5 = \frac{\sqrt{3}}{2} d_6 c_6, \\[4pt]
+   \dH{p_y}{5} &= {}^4o_y\,{}^4p_x - {}^4o_x\,{}^4p_y \\
+      &= \bigl(-s_5 s_6 + \frac{1}{2} c_5 c_6\bigr) \frac{\sqrt{3}}{2} d_6 s_5 + \bigl(-c_5 s_6 - \frac{1}{2} s_5 c_6\bigr) \frac{\sqrt{3}}{2} d_6 c_5 = -\frac{\sqrt{3}}{2} d_6 s_6, \\[4pt]
+   \dH{p_z}{5} &= {}^4a_y\,{}^4p_x - {}^4a_x\,{}^4p_y
+      = -\frac{\sqrt{3}}{2} c_5 \frac{\sqrt{3}}{2} d_6 s_5 + \frac{\sqrt{3}}{2} s_5 \frac{\sqrt{3}}{2} d_6 c_5 = 0, \\[4pt]
+   \dH{\Phi_x}{5} &= {}^4n_z = \frac{\sqrt{3}}{2} s_6, \qquad
+   \dH{\Phi_y}{5} = {}^4o_z = \frac{\sqrt{3}}{2} c_6, \qquad
+   \dH{\Phi_z}{5} = {}^4a_z = \frac{1}{2}
+\end{aligned}
+\label{eq:dJH5}
+\end{equation}
+\begin{equation}
+   \Rightarrow\ \mathbf{J}^H(:,\,5) = \begin{bmatrix}
+      \frac{\sqrt{3}}{2} d_6 c_6 &
+      -\frac{\sqrt{3}}{2} d_6 s_6 &
+      0 &
+      \frac{\sqrt{3}}{2} s_6 &
+      \frac{\sqrt{3}}{2} c_6 &
+      \frac{1}{2}
+   \end{bmatrix}^T.
+   \label{eq:JH5}
+\end{equation}
+
+\paragraph{Cột 4 (khớp 4, $i = 3$):} Từ ${}^3\mathbf{T}_6$ ở~\eqref{eq:T36_J}. Thay~\eqref{eq:rw_J} và~\eqref{eq:u_J} vào, các số hạng chứa $\theta_4$ triệt tiêu. Đặt
+\begin{equation}
+\begin{aligned}
+   g_1 &= u_{1y} w_x - u_{1x} w_y = \frac{\sqrt{3}}{4} \big[d_6 - (2 d_5 + d_6) c_5\big], \\[4pt]
+   g_2 &= u_{2y} w_x - u_{2x} w_y = \frac{\sqrt{3}}{4} (d_5 + 2 d_6) s_5,
+\end{aligned}
+\label{eq:g12}
+\end{equation}
+thu được:
+\begin{equation}
+\begin{aligned}
+   \dH{p_x}{4} &= {}^3n_y\,{}^3p_x - {}^3n_x\,{}^3p_y = r^{(w)}_{21} w_x - r^{(w)}_{11} w_y = g_1 c_6 + g_2 s_6, \\[4pt]
+   \dH{p_y}{4} &= {}^3o_y\,{}^3p_x - {}^3o_x\,{}^3p_y = r^{(w)}_{22} w_x - r^{(w)}_{12} w_y = -g_1 s_6 + g_2 c_6, \\[4pt]
+   \dH{p_z}{4} &= {}^3a_y\,{}^3p_x - {}^3a_x\,{}^3p_y = r^{(w)}_{23} w_x - r^{(w)}_{13} w_y = -\frac{3}{4} d_5 s_5, \\[4pt]
+   \dH{\Phi_x}{4} &= {}^3n_z = r^{(w)}_{31} = -\frac{\sqrt{3}}{2} s_5 c_6 + \frac{\sqrt{3}}{4} (1 - c_5) s_6, \\[4pt]
+   \dH{\Phi_y}{4} &= {}^3o_z = r^{(w)}_{32} = \frac{\sqrt{3}}{2} s_5 s_6 + \frac{\sqrt{3}}{4} (1 - c_5) c_6, \\[4pt]
+   \dH{\Phi_z}{4} &= {}^3a_z = r^{(w)}_{33} = \frac{1}{4} (1 + 3 c_5)
+\end{aligned}
+\label{eq:dJH4}
+\end{equation}
+\begin{equation}
+   \Rightarrow\ \mathbf{J}^H(:,\,4) = \begin{bmatrix}
+      g_1 c_6 + g_2 s_6 \\[3pt]
+      -g_1 s_6 + g_2 c_6 \\[3pt]
+      -\frac{3}{4} d_5 s_5 \\[3pt]
+      -\frac{\sqrt{3}}{2} s_5 c_6 + \frac{\sqrt{3}}{4} (1 - c_5) s_6 \\[3pt]
+      \frac{\sqrt{3}}{2} s_5 s_6 + \frac{\sqrt{3}}{4} (1 - c_5) c_6 \\[3pt]
+      \frac{1}{4} (1 + 3 c_5)
+   \end{bmatrix}.
+   \label{eq:JH4}
+\end{equation}
+
+\paragraph{Cột 3 (khớp 3, $i = 2$):} Từ ${}^2\mathbf{T}_6$ ở~\eqref{eq:T26}, áp dụng $s_3^2 + c_3^2 = 1$ và ký hiệu ba kết quả đầu là $v_1, v_2, v_3$:
+\begin{equation}
+\begin{aligned}
+   \dH{p_x}{3} &= {}^2n_y\,{}^2p_x - {}^2n_x\,{}^2p_y \\
+      &= \big(s_3 r^{(w)}_{11} - c_3 r^{(w)}_{31}\big) (c_3 w_x + s_3 w_z) - \big(c_3 r^{(w)}_{11} + s_3 r^{(w)}_{31}\big) (s_3 w_x - c_3 w_z) \\
+      &= r^{(w)}_{11} w_z - r^{(w)}_{31} w_x = v_1, \\[4pt]
+   \dH{p_y}{3} &= {}^2o_y\,{}^2p_x - {}^2o_x\,{}^2p_y \\
+      &= \big(s_3 r^{(w)}_{12} - c_3 r^{(w)}_{32}\big) (c_3 w_x + s_3 w_z) - \big(c_3 r^{(w)}_{12} + s_3 r^{(w)}_{32}\big) (s_3 w_x - c_3 w_z) \\
+      &= r^{(w)}_{12} w_z - r^{(w)}_{32} w_x = v_2, \\[4pt]
+   \dH{p_z}{3} &= {}^2a_y\,{}^2p_x - {}^2a_x\,{}^2p_y \\
+      &= \big(s_3 r^{(w)}_{13} - c_3 r^{(w)}_{33}\big) (c_3 w_x + s_3 w_z) - \big(c_3 r^{(w)}_{13} + s_3 r^{(w)}_{33}\big) (s_3 w_x - c_3 w_z) \\
+      &= r^{(w)}_{13} w_z - r^{(w)}_{33} w_x = v_3, \\[4pt]
+   \dH{\Phi_x}{3} &= {}^2n_z = r^{(w)}_{21}, \qquad
+   \dH{\Phi_y}{3} = {}^2o_z = r^{(w)}_{22}, \qquad
+   \dH{\Phi_z}{3} = {}^2a_z = r^{(w)}_{23}
+\end{aligned}
+\label{eq:dJH3}
+\end{equation}
+\begin{equation}
+   \Rightarrow\ \mathbf{J}^H(:,\,3) = \begin{bmatrix}
       r^{(w)}_{11} w_z - r^{(w)}_{31} w_x \\[3pt]
       r^{(w)}_{12} w_z - r^{(w)}_{32} w_x \\[3pt]
       r^{(w)}_{13} w_z - r^{(w)}_{33} w_x \\[3pt]
@@ -142,23 +316,29 @@ Khi thay vào~\eqref{eq:cot_JH}, các số hạng chứa $\theta_3$ triệt tiê
    \label{eq:JH3}
 \end{equation}
 
-\paragraph{5. Khớp 2 ($i = 1$):} Trục $z_1$ song song với trục $z_2$, nên khi nhân ${}^1\mathbf{T}_6 = {}^1\mathbf{T}_2\,{}^2\mathbf{T}_6$, hai góc $\theta_2$ và $\theta_3$ cộng lại:
+\paragraph{Cột 2 (khớp 2, $i = 1$):} Từ ${}^1\mathbf{T}_6$ ở~\eqref{eq:T16}, với $m_1, m_2, m_3, \rho$ ở~\eqref{eq:m_rho}:
 \begin{equation}
-   \setlength{\arraycolsep}{3pt}
-   {}^1\mathbf{T}_6 = \begin{bmatrix}
-      c_{23} r^{(w)}_{11} + s_{23} r^{(w)}_{31} & c_{23} r^{(w)}_{12} + s_{23} r^{(w)}_{32} & c_{23} r^{(w)}_{13} + s_{23} r^{(w)}_{33} & a_2 c_2 + c_{23} w_x + s_{23} w_z \\[3pt]
-      s_{23} r^{(w)}_{11} - c_{23} r^{(w)}_{31} & s_{23} r^{(w)}_{12} - c_{23} r^{(w)}_{32} & s_{23} r^{(w)}_{13} - c_{23} r^{(w)}_{33} & a_2 s_2 + s_{23} w_x - c_{23} w_z \\[3pt]
-      r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\[3pt]
-      0 & 0 & 0 & 1
-   \end{bmatrix}.
-   \label{eq:T16}
+\begin{aligned}
+   \dH{p_x}{2} &= {}^1n_y\,{}^1p_x - {}^1n_x\,{}^1p_y
+      = \big(s_{23} r^{(w)}_{11} - c_{23} r^{(w)}_{31}\big) \rho - m_1 (a_2 s_2 + s_{23} w_x - c_{23} w_z) \\
+      &= r^{(w)}_{11} w_z - r^{(w)}_{31} w_x + a_2 \big(s_3 r^{(w)}_{11} - c_3 r^{(w)}_{31}\big), \\[4pt]
+   \dH{p_y}{2} &= {}^1o_y\,{}^1p_x - {}^1o_x\,{}^1p_y
+      = \big(s_{23} r^{(w)}_{12} - c_{23} r^{(w)}_{32}\big) \rho - m_2 (a_2 s_2 + s_{23} w_x - c_{23} w_z) \\
+      &= r^{(w)}_{12} w_z - r^{(w)}_{32} w_x + a_2 \big(s_3 r^{(w)}_{12} - c_3 r^{(w)}_{32}\big), \\[4pt]
+   \dH{p_z}{2} &= {}^1a_y\,{}^1p_x - {}^1a_x\,{}^1p_y
+      = \big(s_{23} r^{(w)}_{13} - c_{23} r^{(w)}_{33}\big) \rho - m_3 (a_2 s_2 + s_{23} w_x - c_{23} w_z) \\
+      &= r^{(w)}_{13} w_z - r^{(w)}_{33} w_x + a_2 \big(s_3 r^{(w)}_{13} - c_3 r^{(w)}_{33}\big), \\[4pt]
+   \dH{\Phi_x}{2} &= {}^1n_z = r^{(w)}_{21}, \qquad
+   \dH{\Phi_y}{2} = {}^1o_z = r^{(w)}_{22}, \qquad
+   \dH{\Phi_z}{2} = {}^1a_z = r^{(w)}_{23}
+\end{aligned}
+\label{eq:dJH2}
 \end{equation}
-Cột 2 bằng cột 3 cộng thêm phần do chiều dài cánh tay dưới $a_2$ gây ra:
 \begin{equation}
-   \mathbf{J}_{H,2} = \begin{bmatrix}
-      r^{(w)}_{11} w_z - r^{(w)}_{31} w_x + a_2 (s_3 r^{(w)}_{11} - c_3 r^{(w)}_{31}) \\[3pt]
-      r^{(w)}_{12} w_z - r^{(w)}_{32} w_x + a_2 (s_3 r^{(w)}_{12} - c_3 r^{(w)}_{32}) \\[3pt]
-      r^{(w)}_{13} w_z - r^{(w)}_{33} w_x + a_2 (s_3 r^{(w)}_{13} - c_3 r^{(w)}_{33}) \\[3pt]
+   \Rightarrow\ \mathbf{J}^H(:,\,2) = \begin{bmatrix}
+      r^{(w)}_{11} w_z - r^{(w)}_{31} w_x + a_2 \big(s_3 r^{(w)}_{11} - c_3 r^{(w)}_{31}\big) \\[3pt]
+      r^{(w)}_{12} w_z - r^{(w)}_{32} w_x + a_2 \big(s_3 r^{(w)}_{12} - c_3 r^{(w)}_{32}\big) \\[3pt]
+      r^{(w)}_{13} w_z - r^{(w)}_{33} w_x + a_2 \big(s_3 r^{(w)}_{13} - c_3 r^{(w)}_{33}\big) \\[3pt]
       r^{(w)}_{21} \\[3pt]
       r^{(w)}_{22} \\[3pt]
       r^{(w)}_{23}
@@ -166,19 +346,26 @@ Cột 2 bằng cột 3 cộng thêm phần do chiều dài cánh tay dưới $a_
    \label{eq:JH2}
 \end{equation}
 
-\paragraph{6. Khớp 1 ($i = 0$):} Ma trận ${}^0\mathbf{T}_6$ đã có ở~\eqref{eq:T06_tong_hop}--\eqref{eq:pE_chinh_thuc}. Đặt
+\paragraph{Cột 1 (khớp 1, $i = 0$):} Từ ${}^0\mathbf{T}_6$ ở~\eqref{eq:T06_J}, áp dụng $s_1^2 + c_1^2 = 1$:
 \begin{equation}
 \begin{aligned}
-   m_1 &= c_{23} r^{(w)}_{11} + s_{23} r^{(w)}_{31}, \\
-   m_2 &= c_{23} r^{(w)}_{12} + s_{23} r^{(w)}_{32}, \\
-   m_3 &= c_{23} r^{(w)}_{13} + s_{23} r^{(w)}_{33}, \\
-   \rho &= a_2 c_2 + c_{23} w_x + s_{23} w_z,
+   \dH{p_x}{1} &= {}^0n_y\,{}^0p_x - {}^0n_x\,{}^0p_y \\
+      &= \big(s_1 m_1 - c_1 r^{(w)}_{21}\big) (c_1 \rho + s_1 w_y) - \big(c_1 m_1 + s_1 r^{(w)}_{21}\big) (s_1 \rho - c_1 w_y)
+      = m_1 w_y - r^{(w)}_{21} \rho, \\[4pt]
+   \dH{p_y}{1} &= {}^0o_y\,{}^0p_x - {}^0o_x\,{}^0p_y \\
+      &= \big(s_1 m_2 - c_1 r^{(w)}_{22}\big) (c_1 \rho + s_1 w_y) - \big(c_1 m_2 + s_1 r^{(w)}_{22}\big) (s_1 \rho - c_1 w_y)
+      = m_2 w_y - r^{(w)}_{22} \rho, \\[4pt]
+   \dH{p_z}{1} &= {}^0a_y\,{}^0p_x - {}^0a_x\,{}^0p_y \\
+      &= \big(s_1 m_3 - c_1 r^{(w)}_{23}\big) (c_1 \rho + s_1 w_y) - \big(c_1 m_3 + s_1 r^{(w)}_{23}\big) (s_1 \rho - c_1 w_y)
+      = m_3 w_y - r^{(w)}_{23} \rho, \\[4pt]
+   \dH{\Phi_x}{1} &= {}^0n_z = r_{31}, \qquad
+   \dH{\Phi_y}{1} = {}^0o_z = r_{32}, \qquad
+   \dH{\Phi_z}{1} = {}^0a_z = r_{33}
 \end{aligned}
-\label{eq:m_rho}
+\label{eq:dJH1}
 \end{equation}
-trong đó $\rho$ là hình chiếu của đoạn $O_0E$ lên phương nằm ngang trong mặt phẳng của hai cánh tay, bằng biểu thức trong ngoặc vuông của~\eqref{eq:pE_chinh_thuc}. Khi đó $x_E = c_1 \rho + s_1 w_y$, $y_E = s_1 \rho - c_1 w_y$ và các số hạng chứa $\theta_1$ triệt tiêu:
 \begin{equation}
-   \mathbf{J}_{H,1} = \begin{bmatrix}
+   \Rightarrow\ \mathbf{J}^H(:,\,1) = \begin{bmatrix}
       m_1 w_y - r^{(w)}_{21} \rho \\[3pt]
       m_2 w_y - r^{(w)}_{22} \rho \\[3pt]
       m_3 w_y - r^{(w)}_{23} \rho \\[3pt]
@@ -189,18 +376,53 @@ trong đó $\rho$ là hình chiếu của đoạn $O_0E$ lên phương nằm nga
    \label{eq:JH1}
 \end{equation}
 
-\subsection{Tổng hợp ma trận \texorpdfstring{$\mathbf{J}_H$}{JH} và quy chiếu về ma trận Jacoby \texorpdfstring{$\mathbf{J}$}{J}}
-
-\paragraph{Ma trận $\mathbf{J}_H$:} Ghép sáu cột~\eqref{eq:JH1}, \eqref{eq:JH2}, \eqref{eq:JH3}, \eqref{eq:JH4}, \eqref{eq:JH5} và~\eqref{eq:JH6}:
+\paragraph{Ma trận $\mathbf{J}^H$:} Ghép sáu cột trên, với $v_k = r^{(w)}_{1k} w_z - r^{(w)}_{3k} w_x$ ($k = 1, 2, 3$) và ${}^2n_y, {}^2o_y, {}^2a_y$ là các phần tử hàng thứ hai của ${}^2\mathbf{T}_6$ ở~\eqref{eq:T26}:
 \begin{equation}
-   \mathbf{J}_H = \begin{bmatrix}
-      \mathbf{J}_{H,1} & \mathbf{J}_{H,2} & \mathbf{J}_{H,3} & \mathbf{J}_{H,4} & \mathbf{J}_{H,5} & \mathbf{J}_{H,6}
+   \setlength{\arraycolsep}{5pt}
+   \mathbf{J}^H = \frac{\partial\,{}^H\mathbf{X}}{\partial\mathbf{Q}} = \begin{bmatrix}
+      m_1 w_y - r^{(w)}_{21} \rho & v_1 + a_2\,{}^2n_y & v_1 & g_1 c_6 + g_2 s_6 & \frac{\sqrt{3}}{2} d_6 c_6 & 0 \\[4pt]
+      m_2 w_y - r^{(w)}_{22} \rho & v_2 + a_2\,{}^2o_y & v_2 & -g_1 s_6 + g_2 c_6 & -\frac{\sqrt{3}}{2} d_6 s_6 & 0 \\[4pt]
+      m_3 w_y - r^{(w)}_{23} \rho & v_3 + a_2\,{}^2a_y & v_3 & -\frac{3}{4} d_5 s_5 & 0 & 0 \\[4pt]
+      r_{31} & r^{(w)}_{21} & r^{(w)}_{21} & r^{(w)}_{31} & \frac{\sqrt{3}}{2} s_6 & 0 \\[4pt]
+      r_{32} & r^{(w)}_{22} & r^{(w)}_{22} & r^{(w)}_{32} & \frac{\sqrt{3}}{2} c_6 & 0 \\[4pt]
+      r_{33} & r^{(w)}_{23} & r^{(w)}_{23} & r^{(w)}_{33} & \frac{1}{2} & 1
    \end{bmatrix}.
    \label{eq:JH_ghep}
 \end{equation}
-Ma trận $\mathbf{J}_H$ không phụ thuộc $\theta_1$, vì khi cả robot quay quanh trục S thì vị trí tương đối giữa các trục khớp và mặt bích không đổi.
 
-\paragraph{Ma trận $\mathbf{J}$:} Nhân $\mathbf{J}_H$ với ma trận hướng theo~\eqref{eq:J_tu_JH}. Mỗi cột của $\mathbf{J}_H$ khi đó trở về hai vectơ $\mathbf{z}_i \times (\mathbf{p}_E - \mathbf{p}_{O_i})$ và $\mathbf{z}_i$ biểu diễn trong hệ $\{0\}$. Điểm $E$ nằm trên trục T nên $\mathbf{p}_E$ không phụ thuộc $\theta_6$, các trục $z_0, \dots, z_5$ cũng vậy, do đó các số hạng chứa $\theta_6$ triệt tiêu. Đặt
+\subsection{Bước 3: Xác định ma trận Jacoby \texorpdfstring{$\mathbf{J}$}{J}}
+
+Từ ${}^0\mathbf{T}_6$ ở~\eqref{eq:T06_J} lấy ra ma trận hướng ${}^0\mathbf{R}_6$, rồi nhân với $\mathbf{J}^H$:
+\begin{equation}
+   {}^0\mathbf{T}_6 = \left[\begin{array}{ccc|c}
+      & {}^0\mathbf{R}_6 & & {}^0\mathbf{p}_6 \\ \hline
+      0 & 0 & 0 & 1
+   \end{array}\right]
+   \ \Rightarrow\
+   \mathbf{J} = \begin{bmatrix}
+      {}^0\mathbf{R}_6 & \mathbf{0} \\
+      \mathbf{0} & {}^0\mathbf{R}_6
+   \end{bmatrix} \mathbf{J}^H = \begin{bmatrix}
+      r_{11} & r_{12} & r_{13} & & & \\
+      r_{21} & r_{22} & r_{23} & & \mathbf{0} & \\
+      r_{31} & r_{32} & r_{33} & & & \\
+      & & & r_{11} & r_{12} & r_{13} \\
+      & \mathbf{0} & & r_{21} & r_{22} & r_{23} \\
+      & & & r_{31} & r_{32} & r_{33}
+   \end{bmatrix} \mathbf{J}^H.
+   \label{eq:J_tu_JH}
+\end{equation}
+
+Lấy phần tử hàng 1, cột 1 làm ví dụ, với $r_{1k} = c_1 m_k + s_1 r^{(w)}_{2k}$ theo~\eqref{eq:T06_J}:
+\begin{equation}
+\begin{aligned}
+   J_{11} &= \sum_{k=1}^{3} r_{1k} \big(m_k w_y - r^{(w)}_{2k} \rho\big)
+      = w_y \sum_{k=1}^{3} r_{1k} m_k - \rho \sum_{k=1}^{3} r_{1k} r^{(w)}_{2k} \\
+      &= c_1 w_y - s_1 \rho = -y_E,
+\end{aligned}
+\label{eq:J11}
+\end{equation}
+vì $(m_1, m_2, m_3)$ và $\big(r^{(w)}_{21}, r^{(w)}_{22}, r^{(w)}_{23}\big)$ là hai hàng của ma trận quay ${}^1\mathbf{R}_6$ nên có độ dài bằng $1$ và vuông góc với nhau. Các phần tử khác được khai triển và rút gọn tương tự. Đặt
 \begin{equation}
 \begin{aligned}
    h_2 &= z_E - d_1, \\
@@ -208,7 +430,7 @@ Ma trận $\mathbf{J}_H$ không phụ thuộc $\theta_1$, vì khi cả robot qua
 \end{aligned}
 \label{eq:h23}
 \end{equation}
-là độ cao của điểm $E$ so với trục L và trục U, ma trận Jacoby có dạng:
+ma trận Jacoby của robot là:
 \begin{equation}
    \mathbf{J} = \begin{bmatrix}
       -y_E & -c_1 h_2 & -c_1 h_3       & J_{14}      & J_{15} & 0 \\
@@ -220,7 +442,7 @@ là độ cao của điểm $E$ so với trục L và trục U, ma trận Jacoby
    \end{bmatrix},
    \label{eq:J_cuoi}
 \end{equation}
-với $r_{13}, r_{23}, r_{33}$ cho bởi~\eqref{eq:approach_vec} và các phần tử còn lại của cột 4, cột 5 là:
+với $x_E, y_E, z_E, r_{13}, r_{23}, r_{33}$ lấy từ~\eqref{eq:T06_J} và các phần tử còn lại của cột 4, cột 5 là:
 \begin{equation}
 \begin{aligned}
    J_{14} &= -c_1 c_{23} w_y + s_1 w_x, \\[8pt]
@@ -234,23 +456,12 @@ với $r_{13}, r_{23}, r_{33}$ cho bởi~\eqref{eq:approach_vec} và các phần
 \end{aligned}
 \label{eq:J_phan_tu}
 \end{equation}
-Cột 6 có ba phần tử đầu bằng $0$ vì điểm $E$ nằm trên trục T. Cột 1 cho thấy trục S chỉ làm điểm $E$ chuyển động trong mặt phẳng nằm ngang.
 
-\paragraph{Định thức và tư thế kỳ dị:} Ma trận hướng ${}^0\mathbf{R}_6$ có định thức bằng $1$, nên từ~\eqref{eq:J_tu_JH} suy ra $\det \mathbf{J} = \det \mathbf{J}_H$. Vì $\mathbf{J}_H$ không phụ thuộc $\theta_1$ và $\mathbf{J}$ không phụ thuộc $\theta_6$, định thức chỉ phụ thuộc bốn góc $\theta_2, \theta_3, \theta_4, \theta_5$. Gọi $\rho_P = a_2 c_2 + d_4 s_{23}$ là hình chiếu của đoạn $O_0P$ lên phương nằm ngang trong mặt phẳng của hai cánh tay, khai triển định thức và rút gọn được:
-\begin{equation}
-   \det\mathbf{J} = -\frac{3}{8} a_2 \Big\{ s_5 \big[ (2 d_4 c_3 + \sqrt{3} d_5 s_3 s_4) \rho_P + d_5 c_3 (d_4 s_{23} + a_2 c_2 s_4^2) \big] - 2 a_2 d_5 c_2 c_3 s_4 c_4 c_5 \Big\}.
-   \label{eq:det_J}
-\end{equation}
-Robot ở tư thế kỳ dị khi $\det\mathbf{J} = 0$. Nếu $d_5 = 0$ (cổ tay cầu), \eqref{eq:det_J} trở thành $-\frac{3}{4} a_2 d_4 s_5 c_3 \rho_P$ và có ba điều kiện kỳ dị độc lập: $s_5 = 0$, $c_3 = 0$, $\rho_P = 0$. Với MPX2600, $d_5 \neq 0$ nên từng điều kiện này không còn đủ. Ví dụ khi $\theta_5 = 0$, trục R và trục T song song nhưng lệch nhau $98{,}7\ \text{mm}$, định thức còn lại
-\begin{equation}
-   \det\mathbf{J}\,\big|_{\theta_5 = 0} = \frac{3}{4} a_2^2 d_5 c_2 c_3 s_4 c_4
-   \label{eq:det_J_0}
-\end{equation}
-và chỉ bằng $0$ khi $c_2 c_3 s_4 c_4 = 0$. Tư thế tham chiếu $\boldsymbol{\theta}_0$ có $s_5 = c_2 = c_4 = 0$ nên là một tư thế kỳ dị.
+\subsection{Ví dụ số và kiểm chứng}
 
-\paragraph{Ví dụ số và kiểm chứng:} Tại tư thế tổng quát $\boldsymbol{\theta} = [30^\circ,\ 60^\circ,\ 45^\circ,\ 30^\circ,\ 60^\circ,\ 45^\circ]^T$ đã dùng ở Bảng~\ref{tab:kiem_chung_dk}, với ba hàng đầu tính bằng m/rad và ba hàng sau không có thứ nguyên:
+Tại tư thế tổng quát $\boldsymbol{\theta} = [30^\circ,\ 60^\circ,\ 45^\circ,\ 30^\circ,\ 60^\circ,\ 45^\circ]^T$ đã dùng ở Bảng~\ref{tab:kiem_chung_dk}, với ba hàng đầu tính bằng m/rad và ba hàng sau không có thứ nguyên:
 \begin{align}
-   \mathbf{J}_H &= \begin{bmatrix}
+   \mathbf{J}^H &= \begin{bmatrix}
       -1{,}3514 & -0{,}5026 & -0{,}4713 & 0{,}0794 & 0{,}0753 & 0 \\
       0{,}2254 & -1{,}8346 & -0{,}8368 & 0{,}1115 & -0{,}0753 & 0 \\
       -0{,}8231 & 0{,}5437 & 0{,}6030 & -0{,}0740 & 0 & 0 \\
@@ -269,15 +480,13 @@ và chỉ bằng $0$ khi $c_2 c_3 s_4 c_4 = 0$. Tư thế tham chiếu $\boldsym
    \end{bmatrix}.
    \label{eq:J_so}
 \end{align}
-Tại tư thế này $\det\mathbf{J} = \det\mathbf{J}_H \approx -0{,}7285\ \text{m}^3$.
-
 Biểu thức rút gọn~\eqref{eq:J_cuoi} và tích~\eqref{eq:J_tu_JH} được so sánh tại $1\,000$ tư thế ngẫu nhiên trong giới hạn khớp (Bảng~\ref{tab:gioi_han_bien_khop}), sai lệch lớn nhất nhỏ hơn $10^{-12}$. Phép so sánh với đạo hàm số của động học thuận trình bày ở Mục~\ref{sec:kiem_chung_jacoby}.
 
 \section{Chương trình MATLAB tính toán ma trận Jacoby}
 
 \subsection{Cấu trúc chương trình}
 
-Chương trình nhận sáu góc khớp do người dùng nhập, tính $\mathbf{J}_H$, $\mathbf{J}$ theo ba bước ở Mục~3.1 và tính $\det\mathbf{J}$ để nhận biết tư thế kỳ dị. Các tệp cho trong Bảng~\ref{tab:tep_jacoby}. Thông số robot và động học thuận dùng lại các tệp của Chương~2.
+Chương trình nhận sáu góc khớp do người dùng nhập, tính $\mathbf{J}^H$ (biến \texttt{JH}) và $\mathbf{J}$ theo ba bước ở Mục~3.1. Chương trình cũng tính $\det\mathbf{J}$ bằng số để cảnh báo tư thế kỳ dị, là tư thế có $\det\mathbf{J} = 0$. Các tệp cho trong Bảng~\ref{tab:tep_jacoby}. Thông số robot và động học thuận dùng lại các tệp của Chương~2.
 
 \begin{table}[!htb]
    \centering
@@ -291,9 +500,9 @@ Chương trình nhận sáu góc khớp do người dùng nhập, tính $\mathbf
       rows = {ht=0.68cm}
    }
       Tệp & Chức năng \\
-      \texttt{chuong\_trinh\_jacoby.m} & Chương trình chính: nhập dữ liệu, kiểm tra giới hạn khớp, hiển thị $\mathbf{J}_H$, $\mathbf{J}$, $\det\mathbf{J}$ \\
-      \texttt{ma\_tran\_jacoby.m} & Tính $\mathbf{J}_H$ và $\mathbf{J}$ từ các ma trận ${}^i\mathbf{T}_6$ \\
-      \texttt{jacoby\_giai\_tich.m} & Tính $\mathbf{J}_H$ và $\det\mathbf{J}$ theo các công thức rút gọn, dùng để đối chiếu \\
+      \texttt{chuong\_trinh\_jacoby.m} & Chương trình chính: nhập dữ liệu, kiểm tra giới hạn khớp, hiển thị $\mathbf{J}^H$, $\mathbf{J}$, $\det\mathbf{J}$ \\
+      \texttt{ma\_tran\_jacoby.m} & Tính $\mathbf{J}^H$ và $\mathbf{J}$ từ các ma trận ${}^i\mathbf{T}_6$ \\
+      \texttt{jacoby\_giai\_tich.m} & Tính $\mathbf{J}^H$ theo các công thức rút gọn ở Bước 2, dùng để đối chiếu \\
       \texttt{kiem\_tra\_jacoby.m} & Kiểm chứng chương trình \\
       \texttt{thong\_so\_mpx2600.m}, \texttt{dong\_hoc\_thuan.m} & Thông số D--H, giới hạn khớp và động học thuận (Chương~2) \\
    \end{tblr}
@@ -302,23 +511,23 @@ Chương trình nhận sáu góc khớp do người dùng nhập, tính $\mathbf
 Hàm \texttt{ma\_tran\_jacoby} thực hiện một vòng lặp với $i$ giảm từ $5$ về $0$:
 \begin{enumerate}
    \item Tính ${}^i\mathbf{T}_{i+1}$ từ hàng $i+1$ của Bảng~\ref{tab:dh_mpx2600} rồi nhân bên trái vào ${}^{i+1}\mathbf{T}_6$ để được ${}^i\mathbf{T}_6$.
-   \item Lấy bốn cột $\mathbf{n}, \mathbf{o}, \mathbf{a}, \mathbf{p}$ của ${}^i\mathbf{T}_6$ và tính cột $i+1$ của $\mathbf{J}_H$ theo~\eqref{eq:cot_JH}.
+   \item Lấy bốn cột $\mathbf{n}, \mathbf{o}, \mathbf{a}, \mathbf{p}$ của ${}^i\mathbf{T}_6$ và tính cột $i+1$ của $\mathbf{J}^H$ theo~\eqref{eq:cot_JH}.
    \item Khi vòng lặp kết thúc, ma trận đang có là ${}^0\mathbf{T}_6$. Lấy ${}^0\mathbf{R}_6$ và tính $\mathbf{J}$ theo~\eqref{eq:J_tu_JH}.
 \end{enumerate}
 
 \subsection{Mã nguồn phần tính toán}
 
-Đoạn mã~\ref{lst:ma_tran_jacoby} tính ma trận Jacoby bằng số theo ba bước trên. Đoạn mã~\ref{lst:jacoby_giai_tich} tính trực tiếp từ các công thức \eqref{eq:JH6}, \eqref{eq:JH5}, \eqref{eq:JH4}, \eqref{eq:JH3}, \eqref{eq:JH2}, \eqref{eq:JH1} và \eqref{eq:det_J}.
+Đoạn mã~\ref{lst:ma_tran_jacoby} tính ma trận Jacoby bằng số theo ba bước trên. Đoạn mã~\ref{lst:jacoby_giai_tich} tính trực tiếp từ các công thức \eqref{eq:JH6}, \eqref{eq:JH5}, \eqref{eq:JH4}, \eqref{eq:JH3}, \eqref{eq:JH2} và \eqref{eq:JH1}.
 
 % Hai doan ma dat canh nhau, khong tach trang
 \begin{figure}[p]
    \singlespacing
    \begin{minipage}[t]{0.49\textwidth}
       \centering
-      \captionof{lstlisting}{Hàm tính ma trận Jacoby thông qua $\mathbf{J}_H$ (\texttt{ma\_tran\_jacoby.m})}
+      \captionof{lstlisting}{Hàm tính ma trận Jacoby thông qua $\mathbf{J}^H$ (\texttt{ma\_tran\_jacoby.m})}
       \label{lst:ma_tran_jacoby}
       \begin{lrbox}{\hopma}
-      \begin{minipage}[t][20.1cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      \begin{minipage}[t][18cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
 \begin{lstlisting}[style=haicot]
 function [J, JH, T06] = ma_tran_jacoby(theta, p)
 %MA_TRAN_JACOBY  Ma tran Jacoby thong qua J_H
@@ -376,14 +585,14 @@ end
    \end{minipage}\hfill
    \begin{minipage}[t]{0.49\textwidth}
       \centering
-      \captionof{lstlisting}{Công thức rút gọn của $\mathbf{J}_H$ và $\det\mathbf{J}$ (\texttt{jacoby\_giai\_tich.m})}
+      \captionof{lstlisting}{Công thức rút gọn của $\mathbf{J}^H$ (\texttt{jacoby\_giai\_tich.m})}
       \label{lst:jacoby_giai_tich}
       \begin{lrbox}{\hopma}
-      \begin{minipage}[t][20.1cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      \begin{minipage}[t][18cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
 \begin{lstlisting}[style=haicot]
-function [JH, detJ] = jacoby_giai_tich(q, p)
-%JACOBY_GIAI_TICH  J_H va det(J) theo cong thuc
-%  rut gon cua bao cao (khong nhan ma tran D-H)
+function JH = jacoby_giai_tich(q, p)
+%JACOBY_GIAI_TICH  J_H theo cong thuc rut gon
+%  cua bao cao (khong nhan ma tran D-H)
 %  q: 6 goc khop (rad), p: thong so (m, rad)
 
 c2 = cos(q(2));  c3 = cos(q(3));
@@ -433,13 +642,6 @@ J5 = [h*p.d6*c6; -h*p.d6*s6; 0;
       h*s6; h*c6; 1/2];
 J6 = [0; 0; 0; 0; 0; 1];
 JH = [J1, J2, J3, J4, J5, J6];
-
-% Dinh thuc
-rP = p.a2*c2 + p.d4*s23;
-b1 = (2*p.d4*c3 + sqrt(3)*p.d5*s3*s4)*rP;
-b2 = p.d5*c3*(p.d4*s23 + p.a2*c2*s4^2);
-b3 = 2*p.a2*p.d5*c2*c3*s4*c4*c5;
-detJ = -3/8*p.a2*(s5*(b1 + b2) - b3);
 end
 \end{lstlisting}
       \end{minipage}
@@ -477,12 +679,12 @@ det(J) = -0.728504 m^3: khong ky di
 \end{lstlisting}
 \end{minipage}
 
-Với tư thế tham chiếu $\boldsymbol{\theta}_0 = [0^\circ,\ 90^\circ,\ 0^\circ,\ 90^\circ,\ 0^\circ,\ 0^\circ]^T$, chương trình báo tư thế kỳ dị và hạng của $\mathbf{J}$ bằng $5$, đúng với nhận xét rút ra từ~\eqref{eq:det_J_0}. Với $\boldsymbol{\theta} = [30^\circ,\ 60^\circ,\ 45^\circ,\ 30^\circ,\ 0^\circ,\ 45^\circ]^T$, chương trình cho $\det\mathbf{J} = 0{,}013086\ \text{m}^3$: tư thế này có $\theta_5 = 0$ nhưng không kỳ dị.
+Với tư thế tham chiếu $\boldsymbol{\theta}_0$, chương trình báo tư thế kỳ dị và hạng của $\mathbf{J}$ bằng $5$.
 
 \subsection{Kiểm chứng chương trình}
 \label{sec:kiem_chung_jacoby}
 
-Tệp \texttt{kiem\_tra\_jacoby.m} tạo $1\,000$ tư thế ngẫu nhiên trong giới hạn khớp và thực hiện các phép so sánh trong Bảng~\ref{tab:kiem_chung_jacoby}. Đạo hàm số được tính từ hàm \texttt{dong\_hoc\_thuan} bằng sai phân trung tâm với bước $10^{-5}\ \text{rad}$, không dùng đến $\mathbf{J}_H$, nên là một cách tính độc lập.
+Tệp \texttt{kiem\_tra\_jacoby.m} tạo $1\,000$ tư thế ngẫu nhiên trong giới hạn khớp và thực hiện các phép so sánh trong Bảng~\ref{tab:kiem_chung_jacoby}. Đạo hàm số được tính từ hàm \texttt{dong\_hoc\_thuan} bằng sai phân trung tâm với bước $10^{-5}\ \text{rad}$, không dùng đến $\mathbf{J}^H$, nên là một cách tính độc lập.
 
 \begin{table}[!htb]
    \centering
@@ -496,11 +698,10 @@ Tệp \texttt{kiem\_tra\_jacoby.m} tạo $1\,000$ tư thế ngẫu nhiên trong 
       rows = {ht=0.68cm}
    }
       Phép so sánh & Sai lệch lớn nhất \\
-      $\mathbf{J}_H$ tính từ ${}^i\mathbf{T}_6$ và $\mathbf{J}_H$ theo công thức rút gọn & $< 10^{-14}$ \\
+      $\mathbf{J}^H$ tính từ ${}^i\mathbf{T}_6$ và $\mathbf{J}^H$ theo công thức rút gọn & $< 10^{-14}$ \\
       $\mathbf{J}$ và đạo hàm số của động học thuận & $< 10^{-9}$ \\
-      $\det\mathbf{J}$ và công thức rút gọn~\eqref{eq:det_J} & $< 10^{-14}\ \text{m}^3$ \\
-      $\det\mathbf{J}$ và $\det\mathbf{J}_H$ & $< 10^{-14}\ \text{m}^3$ \\
+      $\det\mathbf{J}$ và $\det\mathbf{J}^H$ & $< 10^{-14}\ \text{m}^3$ \\
    \end{tblr}
 \end{table}
 
-Sai lệch ở ba phép so sánh công thức chỉ ở mức sai số làm tròn của máy tính. Sai lệch so với đạo hàm số lớn hơn vì phép sai phân có sai số riêng.
+Sai lệch ở hai phép so sánh công thức chỉ ở mức sai số làm tròn của máy tính. Sai lệch so với đạo hàm số lớn hơn vì phép sai phân có sai số riêng.

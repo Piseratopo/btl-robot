@@ -1,6 +1,6 @@
-function [JH, detJ] = jacoby_giai_tich(q, p)
-%JACOBY_GIAI_TICH  J_H va det(J) theo cong thuc
-%  rut gon cua bao cao (khong nhan ma tran D-H)
+function JH = jacoby_giai_tich(q, p)
+%JACOBY_GIAI_TICH  J_H theo cong thuc rut gon
+%  cua bao cao (khong nhan ma tran D-H)
 %  q: 6 goc khop (rad), p: thong so (m, rad)
 
 c2 = cos(q(2));  c3 = cos(q(3));
@@ -50,11 +50,4 @@ J5 = [h*p.d6*c6; -h*p.d6*s6; 0;
       h*s6; h*c6; 1/2];
 J6 = [0; 0; 0; 0; 0; 1];
 JH = [J1, J2, J3, J4, J5, J6];
-
-% Dinh thuc
-rP = p.a2*c2 + p.d4*s23;
-b1 = (2*p.d4*c3 + sqrt(3)*p.d5*s3*s4)*rP;
-b2 = p.d5*c3*(p.d4*s23 + p.a2*c2*s4^2);
-b3 = 2*p.a2*p.d5*c2*c3*s4*c4*c5;
-detJ = -3/8*p.a2*(s5*(b1 + b2) - b3);
 end

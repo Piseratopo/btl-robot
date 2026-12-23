@@ -15,6 +15,7 @@
 \contentsline {figure}{\numberline {2.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sơ đồ động học và đặt hệ tọa độ Denavit--Hartenberg chuẩn cho robot Yaskawa MPX2600}}{16}{figure.caption.20}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Robot ở tư thế $\boldsymbol {\theta } = [30, 60, 45, 30, 60, 45]^\circ $ do chương trình vẽ; trục $x$, $y$, $z$ của hệ $\{0\}$ và $\{6\}$ có màu đỏ, xanh lục, xanh lam}}{24}{figure.caption.32}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các ma trận ${}^i\mathbf {T}_6$ trong chuỗi biến đổi từ hệ $\{0\}$ đến hệ $\{6\}$}}{27}{figure.caption.36}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -50,8 +50,8 @@ Nguồn: Table 5-1 (trang 61) & Table 6-1 (trang 75) trong [c309fa.pdf](file:///
 ## 4. Bộ kích thước hình học chuẩn cho mô hình D--H & Lắp ghép
 
 - **Tham số D--H hình học chính (đơn vị `mm`):**
-  - $L_0 = 600$ : Từ mặt đế lắp robot ($O_0$) đến trục khớp L
-  - $L_1 = 1000$ : Từ trục khớp L đến trục khớp U (cánh tay dưới)
+  - $d_1 = 600$ : Từ mặt đế lắp robot ($O_0$) đến trục khớp L
+  - $a_2 = 1000$ : Từ trục khớp L đến trục khớp U (cánh tay dưới)
   - $a_3 = 0$ : Độ lệch giữa trục U và đường tâm trục R (hai trục cắt nhau)
   - $d_4 = 1000$ : Từ trục khớp U đến điểm P ($O_4$, giao điểm trục R và trục B) dọc cánh tay trên
   - $\alpha_{\text{wrist}} = \pm 60^\circ$ : Góc nghiêng giữa trục R và trục B, và giữa trục B và trục T
@@ -87,7 +87,7 @@ Nguồn: Table 5-1 (trang 61) & Table 6-1 (trang 75) trong [c309fa.pdf](file:///
 - [x] Cập nhật thông tin MPX2600 trong `báo cáo/main.tex`, dọn sạch khung `chapter1.tex`--`chapter6.tex`, `kiem_tra_dk.m`, `kiem_tra_jacoby.m`.
 - [x] Trích xuất bộ hình ảnh chuẩn của MPX2600 vào `báo cáo/figures/`.
 - [x] **Chương 1 (`chapter1.tex`):** Viết lại phần giới thiệu, ứng dụng, cấu trúc chống nổ, kết cấu cơ khí, thông số 6 trục (bao gồm tốc độ từng trục), tủ DX200-FM và tìm clip hoạt động MPX2600.
-- [ ] **Chương 2 (`chapter2.tex` + `kiem_tra_dk.m`):** Đặt hệ trục D--H thống nhất chiều dương với Fig. 5-1, tính ma trận biến đổi thuần nhất ($a_3 = 0$, $d_4 = 1000$, cổ tay nghiêng $\pm 60^\circ$ với $d_5 \approx 114$, $d_6 = 123$), viết và kiểm chứng code MATLAB động học thuận.
+- [x] **Chương 2 (`chapter2.tex` + `chuong_trinh_dk.m`, `dong_hoc_thuan.m`, `thong_so_mpx2600.m`, `kiem_tra_dk.m`):** Đặt hệ trục D--H thống nhất chiều dương với Fig. 5-1, tính ma trận biến đổi thuần nhất ($a_3 = 0$, $d_4 = 1000$, cổ tay nghiêng $\pm 60^\circ$ với $d_5 \approx 114$, $d_6 = 123$), viết và kiểm chứng code MATLAB động học thuận.
 - [ ] **Chương 3 (`chapter3.tex` + `kiem_tra_jacoby.m`):** Tính ma trận Jacoby thông qua $\mathbf{J}_H$, rút gọn biểu thức giải tích cho MPX2600, viết và kiểm chứng code MATLAB (`J_geo`, vi phân số, `det(J)`).
 - [ ] **Chương 4 (`chapter4.tex` + script kiểm chứng IK):** Giải động học đảo cho cổ tay rỗng 3 trục nghiêng không cầu ($d_5 \neq 0$; tách giải số hoặc lặp Newton--Raphson / khử $q_4, q_5, q_6$ từ cổ tay nghiêng rồi giải định vị $(q_1, q_2, q_3)$), lọc nghiệm theo giới hạn khớp MPX2600.
 - [ ] **Chương 5 (`chapter5.tex`):** Thiết kế quỹ đạo chuyển động đa thức bậc 3 cho 6 khớp, kiểm tra ràng buộc góc & vận tốc tối đa ($120, 120, 125, 360^\circ/\text{s}$), vẽ đồ thị trên MATLAB.

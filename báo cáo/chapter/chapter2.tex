@@ -45,201 +45,194 @@ Từ bản vẽ kích thước cơ bản và hình chiếu cổ tay của MPX260
    \centering
    \resizebox{\textwidth}{!}{%
    \begin{tikzpicture}[
-      >=Stealth,
-      font=\footnotesize,
-      link/.style={line width=2.2pt, draw=black!80},
-      axisX/.style={->, line width=0.95pt, draw=red!78!black},
-      axisY/.style={->, line width=0.95pt, draw=green!50!black},
-      axisZ/.style={->, line width=1.05pt, draw=blue!80!black},
-      dim/.style={<->, thin, draw=black!65},
-      ext/.style={thin, dashed, draw=black!45},
-      joint/.style={circle, draw=black!85, fill=white, inner sep=2.2pt, line width=0.9pt},
-      rotarrow/.style={->, line width=0.8pt, draw=orange!80!black}
-   ]
-      % ==================== PANEL (a): TOAN BO TAY MAY ====================
-      \begin{scope}[shift={(0,0)}]
-         % Mat de
-         \fill[gray!18] (-1.0,-0.32) rectangle (1.0,0);
-         \draw[thick] (-1.2,0) -- (1.2,0);
-         \foreach \x in {-1.0,-0.75,...,1.0} {
-            \draw[thin, gray!70] (\x,0) -- (\x-0.15,-0.22);
-         }
-
-         % Toa do cac khop
+         font=\footnotesize,
+         >={Latex[length=2.7mm, width=1.7mm]},
+         vien/.style={draw=black!55, line width=0.5pt},
+         tam/.style={dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt, line width=0.4pt, draw=black!55},
+         axisX/.style={->, line width=1pt, draw=red!80!black},
+         axisY/.style={->, line width=1pt, draw=green!50!black},
+         axisZ/.style={->, line width=1pt, draw=blue!80!black},
+         tx/.style={text=red!80!black, inner sep=1.5pt},
+         ty/.style={text=green!45!black, inner sep=1.5pt},
+         tz/.style={text=blue!80!black, inner sep=1.5pt},
+         tq/.style={text=orange!80!black, inner sep=1.5pt},
+         rotarrow/.style={-{Latex[length=2.4mm, width=1.6mm, bend]}, line width=1pt, draw=orange!90!black},
+         rotback/.style={line width=0.6pt, draw=orange!70, densely dashed},
+         goc/.style={-{Latex[length=1.9mm, width=1.2mm, bend]}, line width=0.6pt, draw=blue!65!black},
+         dim/.style={<->, >={Latex[length=1.7mm, width=0.9mm]}, line width=0.4pt, draw=black!70},
+         ext/.style={line width=0.3pt, draw=black!40},
+         kt/.style={fill=white, inner sep=1.5pt, text=black!85},
+         ra/.pic={\draw[#1, fill=white, line width=1pt] (0,0) circle (0.125); \fill[#1] (0,0) circle (0.045);},
+         vao/.pic={\draw[#1, fill=white, line width=1pt] (0,0) circle (0.125);
+                   \draw[#1, line width=0.8pt] (-0.085,-0.085) -- (0.085,0.085) (-0.085,0.085) -- (0.085,-0.085);}
+      ]
+      % ============ (a) TOAN BO TAY MAY, ti le 3,6 cm = 1000 mm ============
+      \begin{scope}
          \coordinate (O0) at (0,0);
-         \coordinate (O1) at (0,1.8);
-         \coordinate (O2) at (0,4.8);
-         \coordinate (O4) at (3.2,4.8);
-         \coordinate (O5) at (3.62,4.07);
-         \coordinate (O6) at (4.45,4.07);
+         \coordinate (O1) at (0,2.160);
+         \coordinate (O2) at (0,5.760);
+         \coordinate (O4) at (3.600,5.760);
+         \coordinate (O5) at (3.805,5.405);
+         \coordinate (O6) at (4.248,5.405);
 
-         % Cac khau co khi
-         \draw[link] (O0) -- (O1) -- (O2) -- (O4);
-         \draw[link, draw=blue!35!black] (O4) -- (O5) -- (O6);
+         % Duong giong va kich thuoc
+         \draw[ext] (-0.9,0) -- (-1.75,0) (O1) -- (-1.75,2.160) (O2) -- (-1.75,5.760);
+         \draw[ext] (O2) -- (0,7.55) (O4) -- (3.600,7.55) (O6) -- (4.248,7.55);
+         \draw[dim] (-1.6,0) -- (-1.6,2.160) node[midway, sloped, above, inner sep=2pt] {$d_1 = 600$};
+         \draw[dim] (-1.6,2.160) -- (-1.6,5.760) node[midway, sloped, above, inner sep=2pt] {$a_2 = 1\,000$};
+         \draw[dim] (0,7.40) -- (3.600,7.40) node[midway, above, inner sep=2pt] {$d_4 = 1\,000$};
+         \draw[dim] (3.600,7.40) -- (4.248,7.40) node[midway, above, inner sep=2pt] {$180$};
 
-         % Khop 1 (S)
-         \draw[fill=gray!25, thick] (-0.28,0.12) rectangle (0.28,0.72);
-         \node[left, font=\footnotesize] at (-0.34,0.42) {Khớp $1$ (S)};
+         % Nen va de
+         \foreach \x in {-0.95,-0.75,...,0.96} {\draw[line width=0.3pt, black!50] (\x,0) -- (\x-0.14,-0.16);}
+         \draw[line width=0.9pt] (-1.1,0) -- (1.1,0);
+         \draw[vien, fill=black!22] (-0.72,0) -- (0.72,0) -- (0.60,0.40) -- (-0.60,0.40) -- cycle;
+         % Khau 1 (than quay)
+         \draw[vien, fill=blue!10] (-0.52,0.44) -- (0.52,0.44) -- (0.52,2.160) arc[start angle=0, end angle=180, radius=0.52] -- cycle;
+         % Khau 3 (canh tay tren) va co tay
+         \draw[vien, fill=green!10!white] (-0.55,5.52) rectangle (2.45,6.00);
+         \draw[draw=black!55, line width=9.4pt, line join=round] (2.45,5.760) -- (O4) -- (O5) -- (4.18,5.405);
+         \draw[draw=violet!12, line width=8.4pt, line join=round] (2.45,5.760) -- (O4) -- (O5) -- (4.18,5.405);
+         \draw[draw=yellow!22, line width=8.4pt, line join=round] (3.702,5.583) -- (O5) -- (4.05,5.405);
+         \draw[draw=black!10, line width=8.4pt] (4.05,5.405) -- (4.18,5.405);
+         \draw[line width=1.8pt, draw=black!75] (4.225,5.18) -- (4.225,5.63);
+         % Khau 2 (canh tay duoi)
+         \draw[vien, fill=orange!14] (-0.27,2.160) -- (-0.27,5.760) arc[start angle=180, end angle=0, radius=0.27] -- (0.27,2.160) arc[start angle=0, end angle=-180, radius=0.27] -- cycle;
+         \draw[vien, fill=white] (O1) circle (0.21) (O2) circle (0.21);
+         % Duong tam
+         \draw[tam] (0,0) -- (0,2.0) (0.25,5.760) -- (O4) -- (O5) -- (O6);
 
          % He {0}
-         \draw[axisZ] (O0) -- ++(0,1.12) node[right, blue!80!black] {$z_0$};
-         \draw[axisX] (O0) -- ++(1.15,0) node[right, red!78!black] {$x_0$};
-         \draw[green!50!black, fill=white, line width=0.8pt] (0.28,0.28) circle (3.2pt);
-         \draw[green!50!black, line width=0.7pt] (0.28-0.075,0.28-0.075) -- (0.28+0.075,0.28+0.075);
-         \draw[green!50!black, line width=0.7pt] (0.28-0.075,0.28+0.075) -- (0.28+0.075,0.28-0.075);
-         \node[right, green!50!black, font=\footnotesize] at (0.36,0.28) {$y_0$};
-         \node[below left] at (O0) {$O_0$};
-         % Mui ten theta1
-         \draw[rotarrow] (-0.42,0.92) arc[start angle=205, end angle=345, x radius=0.45, y radius=0.14];
-         \node[right, orange!80!black, font=\footnotesize] at (0.48,0.88) {$\theta_1$};
+         \draw[axisZ] (O0) -- ++(0,1.10) node[tz, right=1pt] {$z_0$};
+         \draw[axisX] (O0) -- ++(1.45,0) node[tx, right] {$x_0$};
+         \pic at (O0) {vao={green!50!black}};
+         \node[ty, below right] at (0.05,-0.10) {$y_0$};
+         \node[below left] at (-0.05,-0.10) {$O_0$};
+         % theta1
+         \draw[rotback, shift={(0,1.52)}] (190:0.72 and 0.17) arc[start angle=190, end angle=-38, x radius=0.72, y radius=0.17];
+         \draw[rotarrow, shift={(0,1.52)}] (190:0.72 and 0.17) arc[start angle=190, end angle=322, x radius=0.72, y radius=0.17];
+         \node[tq, right] at (0.76,1.50) {$\theta_1$ (S)};
 
-         % He {1} tai O1 (L-axis) - z1 di ra khoi giay (circle-dot)
-         \node[joint] at (O1) {};
-         \draw[axisX] (O1) -- ++(1.05,0) node[right, red!78!black] {$x_1$};
-         \draw[blue!80!black, fill=white, line width=0.9pt] (O1) circle (4.5pt);
-         \fill[blue!80!black] (O1) circle (1.8pt);
-         \node[above left, blue!80!black] at ($(O1)+(-0.06,0.10)$) {$z_1$};
-         \node[below left] at ($(O1)+(-0.10,-0.04)$) {$O_1$ (L)};
-         % Mui ten theta2 (nguoc chieu kim dong ho quanh z1 ra trang)
-         \draw[rotarrow] ($(O1)+(0.68,0.14)$) arc[start angle=12, end angle=78, radius=0.68];
-         \node[above right, orange!80!black, font=\footnotesize] at ($(O1)+(0.46,0.46)$) {$\theta_2$};
+         % He {1}
+         \draw[axisX] (O1) -- ++(1.35,0) node[tx, right] {$x_1$};
+         \pic at (O1) {ra={blue!80!black}};
+         \node[left] at (-0.52,2.38) {$O_1$};
+         \node[tz, left] at (-0.52,1.96) {$z_1$};
+         \draw[rotarrow] ($(O1)+(8:0.95)$) arc[start angle=8, end angle=68, radius=0.95];
+         \node[tq] at ($(O1)+(40:1.42)$) {$\theta_2$ (L)};
 
-         % He {2} va {3} tai O2 = O3 (U-axis & R-axis) - z2 ra trang, z3 huong phai (+x0)
-         \node[joint] at (O2) {};
-         \draw[axisX] (O2) -- ++(0,0.98) node[left, red!78!black] {$x_2 \equiv x_3$};
-         \draw[axisZ] (O2) -- ++(1.18,0) node[above=2pt, blue!80!black] {$z_3$};
-         \draw[blue!80!black, fill=white, line width=0.9pt] (O2) circle (4.5pt);
-         \fill[blue!80!black] (O2) circle (1.8pt);
-         \node[below left, blue!80!black] at ($(O2)+(-0.10,-0.12)$) {$z_2$};
-         \node[below right] at ($(O2)+(0.08,-0.18)$) {$O_2 \equiv O_3$ (U)};
-         % Mui ten theta3 (nguoc chieu kim dong ho quanh z2 ra trang)
-         \draw[rotarrow] ($(O2)+(0.68,0.14)$) arc[start angle=12, end angle=78, radius=0.68];
-         \node[above right, orange!80!black, font=\footnotesize] at ($(O2)+(0.44,0.56)$) {$\theta_3$};
-         % Mui ten theta4 quanh z3
-         \draw[rotarrow] (2.30,5.15) arc[start angle=100, end angle=-100, x radius=0.14, y radius=0.35];
-         \node[above, orange!80!black, font=\footnotesize] at (2.30,5.16) {$\theta_4$};
+         % He {2}, {3}
+         \draw[axisX] (O2) -- ++(0,1.25) node[tx, left=1pt] {$x_2 \equiv x_3$};
+         \draw[axisZ] (O2) -- ++(1.45,0) node[tz, above=5pt] {$z_3$};
+         \pic at (O2) {ra={blue!80!black}};
+         \node[anchor=east] at (-0.60,5.96) {$O_2 \equiv O_3$};
+         \node[tz, anchor=east] at (-0.60,5.55) {$z_2$};
+         \draw[rotarrow] ($(O2)+(18:0.95)$) arc[start angle=18, end angle=76, radius=0.95];
+         \node[tq] at ($(O2)+(46:1.40)$) {$\theta_3$ (U)};
+         % theta4
+         \draw[rotback, shift={(2.82,5.760)}] (100:0.11 and 0.36) arc[start angle=100, end angle=302, x radius=0.11, y radius=0.36];
+         \draw[rotarrow, shift={(2.82,5.760)}] (100:0.11 and 0.36) arc[start angle=100, end angle=-58, x radius=0.11, y radius=0.36];
+         \node[tq, below] at (2.62,5.32) {$\theta_4$ (R)};
 
-         % Diem P (O4), O5, O6 tren hinh tong the
-         \fill[black] (O4) circle (2.2pt);
-         \node[above right] at ($(O4)+(0.02,0.02)$) {$O_4$ (P)};
-         \fill[black] (O5) circle (1.8pt);
-         \node[below left, font=\footnotesize] at ($(O5)+(-0.02,-0.02)$) {$O_5$};
-         % Mat bich O6
-         \draw[line width=1.6pt, draw=black!85] ($(O6)+(0,-0.25)$) -- ($(O6)+(0,0.25)$);
-         \draw[axisZ] (O6) -- ++(0.68,0) node[right, blue!80!black] {$z_6$};
-         \node[below, font=\footnotesize] at ($(O6)+(0.05,-0.26)$) {$O_6\ (E)$};
-
-         % Khung phong to co tay
-         \draw[dashed, rounded corners=3pt, draw=blue!55!black, line width=0.75pt]
-            (2.70,3.26) rectangle (5.76,5.38);
-         \node[below, blue!55!black, font=\footnotesize\itshape] at (4.23,3.22) {Phóng to ở hình (b)};
-
-         % Duong kich thuoc
-         \draw[ext] (O0) -- (-2.75,0);
-         \draw[ext] (O1) -- (-2.75,1.8);
-         \draw[ext] (O2) -- (-2.75,4.8);
-         \draw[dim] (-2.62,0) -- (-2.62,1.8) node[midway, left, font=\footnotesize] {$d_1 = 600$};
-         \draw[dim] (-2.62,1.8) -- (-2.62,4.8) node[midway, left, font=\footnotesize] {$a_2 = 1\,000$};
-
-         \draw[ext] (0,5.85) -- (0,6.48);
-         \draw[ext] (O4) -- (3.2,6.48);
-         \draw[ext] (O6) -- (4.45,6.48);
-         \draw[dim] (0,6.34) -- (3.2,6.34) node[midway, above, font=\footnotesize] {$d_4 = 1\,000$};
-         \draw[dim] (3.2,6.34) -- (4.45,6.34) node[midway, above, font=\footnotesize] {$180$};
-
-         % Chu thich quy uoc chieu vuong goc trang giay
-         \node[anchor=north, align=center, font=\footnotesize] at (1.20,-0.62)
-            {(a) Sơ đồ tổng thể ở tư thế tham chiếu\\(đơn vị: mm; $\otimes$: vào trang, $\odot$: ra trang)};
+         % Vung phong to
+         \draw[densely dashed, line width=0.6pt, draw=blue!55!black] (3.93,5.58) circle (0.72);
+         \node[text=blue!55!black, align=center] at (3.93,4.60) {xem hình (b)};
+         \node[align=center] at (1.35,-0.95) {(a) Toàn bộ tay máy ở tư thế tham chiếu};
       \end{scope}
 
-      % ==================== PANEL (b): PHONG TO CO TAY NGHIENG 60 DEG ====================
-      \begin{scope}[shift={(7.55,0.45)}]
-         \draw[rounded corners=4pt, draw=blue!45!black, fill=blue!2, thin] (-1.30,-0.65) rectangle (7.75,5.65);
+      % ============ (b) CO TAY, ti le 2,9 cm = 100 mm ============
+      \begin{scope}[shift={(7.75,6.05)}]
+         \coordinate (P) at (0,0);
+         \coordinate (B5) at (1.652,-2.862);
+         \coordinate (E6) at (5.220,-2.862);
+         \coordinate (M5) at (0.826,-1.431);
+         \coordinate (M6) at (3.750,-2.862);
 
-         % Cac diem co tay (ty le phong to)
-         \coordinate (P)  at (0.75,4.60);
-         \coordinate (B5) at (2.40,1.74); % dx = 1.65 (~56.98), dz = -2.86 (~-98.7), goc -60 deg
-         \coordinate (E6) at (5.96,1.74); % dx = 3.56 (~123.02)
+         % Duong giong
+         \draw[ext] (P) -- (0,-5.05) (B5) -- (1.652,-5.05) (E6) -- (5.220,-5.05);
+         \draw[ext] (0.6,0) -- (6.55,0) (E6) -- (6.55,-2.862);
+
+         % Cac khau: 3 (canh tay tren), 4, 5, 6
+         \draw[draw=black!55, line width=29pt] (-1.75,0) -- (-0.95,0);
+         \draw[draw=green!10!white, line width=28pt] (-1.75,0) -- (-0.95,0);
+         \draw[draw=black!55, line width=29pt, line join=round] (-0.95,0) -- (P) -- (M5);
+         \draw[draw=violet!12, line width=28pt, line join=round] (-0.95,0) -- (P) -- (M5);
+         \draw[draw=black!55, line width=29pt, line join=round] (M5) -- (B5) -- (M6);
+         \draw[draw=yellow!22, line width=28pt, line join=round] (M5) -- (B5) -- (M6);
+         \draw[draw=black!55, line width=29pt] (M6) -- (5.06,-2.862);
+         \draw[draw=black!10, line width=28pt] (M6) -- (5.06,-2.862);
+         \draw[vien] (-0.95,-0.51) -- (-0.95,0.51) (3.750,-3.372) -- (3.750,-2.352);
+         \draw[vien, shift={(M5)}, rotate=-60] (0,-0.51) -- (0,0.51);
+         \draw[vien, fill=black!45] (5.06,-3.62) rectangle (5.220,-2.10);
 
          % Duong tam R, B, T
-         \draw[dash dot, gray!75] (-0.95,4.60) -- (3.85,4.60);
-         \draw[dash dot, gray!75] ($(P)+(-0.45,0.78)$) -- ($(B5)+(0.70,-1.21)$);
-         \draw[dash dot, gray!75] (B5) -- (6.90,1.74);
+         \draw[tam] (-2.0,0) -- (3.0,0);
+         \draw[tam] (-0.55,0.953) -- (2.55,-4.417);
+         \draw[tam] (1.0,-2.862) -- (6.3,-2.862);
+         \node[anchor=south, inner sep=1pt, black!70] at (2.95,0.03) {trục R};
+         \node[anchor=south, inner sep=1pt, black!70] at (-0.62,0.95) {trục B};
 
-         % Khau co tay
-         \draw[link] (-0.95,4.60) -- (P);
-         \draw[link, draw=blue!35!black] (P) -- (B5) -- (E6);
-         % Nhan chieu dai d5 song song doan nghieng
-         \path (P) -- (B5) node[pos=0.62, sloped, below=3pt, font=\footnotesize, blue!35!black] {$d_5 \approx 113{,}97$};
+         % Kich thuoc
+         \draw[ext] (P) -- (-1.126,-0.650) (B5) -- (0.526,-3.512);
+         \draw[dim] (-1.039,-0.600) -- (0.613,-3.462) node[midway, sloped, below=1.5pt, fill=white, inner sep=1pt] {$d_5 \approx 113{,}97$};
+         \draw[dim] (0,-4.90) -- (1.652,-4.90) node[midway, below, inner sep=2pt] {$56{,}98$};
+         \draw[dim] (1.652,-4.90) -- (5.220,-4.90) node[midway, below, inner sep=2pt] {$d_6 \approx 123{,}02$};
+         \draw[dim] (6.45,-2.862) -- (6.45,0) node[midway, sloped, below, inner sep=2pt] {$98{,}7$};
 
-         % Mat bich truc T
-         \draw[fill=gray!25, draw=black!75] ($(E6)+(-0.18,-0.42)$) rectangle ($(E6)+(0,0.42)$);
-         \draw[line width=2.2pt, draw=black!85] ($(E6)+(0,-0.50)$) -- ($(E6)+(0,0.50)$);
+         % He {4}
+         \draw[axisZ] (P) -- ++(1.55,0) node[tz, above=1pt] {$z_3$};
+         \draw[axisZ] (P) -- ++(-60:1.42) node[tz, left=2pt] {$z_4$};
+         \pic at (P) {ra={red!80!black}};
+         \node[tx] at (-0.34,0.22) {$x_4$};
+         \node[anchor=south west, inner sep=1pt] at (-0.02,0.56) {$O_4 \equiv P$};
+         \draw[goc] (0.92,0) arc[start angle=0, end angle=-59, radius=0.92];
+         \node[text=blue!65!black, right, inner sep=1pt] at (0.98,-0.50) {$\alpha_4 = -60^\circ$};
+         % theta5
+         \draw[rotback, shift={(1.026,-1.777)}, rotate=-60] (100:0.20 and 0.72) arc[start angle=100, end angle=302, x radius=0.20, y radius=0.72];
+         \draw[rotarrow, shift={(1.026,-1.777)}, rotate=-60] (100:0.20 and 0.72) arc[start angle=100, end angle=-58, x radius=0.20, y radius=0.72];
+         \node[tq, right] at (1.72,-1.40) {$\theta_5$ (B)};
 
-         % He {4} tai P (O4): z3 huong phai, z4 huong xuong-phai (-60 deg), x4 ra trang (circle-dot)
-         \fill[black] (P) circle (2.4pt);
-         \node[above left] at ($(P)+(-0.10,0.12)$) {$O_4$ (P)};
-         \draw[axisZ] (P) -- ++(1.55,0) node[above, blue!80!black] {$z_3$};
-         \draw[axisZ] (P) -- ++(0.98,-1.70) node[right=2pt, blue!80!black] {$z_4$};
-         % x4 ra trang (circle-dot)
-         \draw[red!78!black, fill=white, line width=0.85pt] (P) circle (4.2pt);
-         \fill[red!78!black] (P) circle (1.7pt);
-         \node[below left, red!78!black] at ($(P)+(-0.22,-0.04)$) {$x_4$};
-         % Goc alpha4 = -60 deg tu z3 sang z4 (quay cung chieu kim dong ho quanh x4 ra trang)
-         \draw[->, thin, blue!70!black] ($(P)+(0.80,0)$) arc[start angle=0, end angle=-58, radius=0.80];
-         \node[blue!70!black, font=\footnotesize] at ($(P)+(1.62,-0.46)$) {$\alpha_4 = -60^\circ$};
-         % Mui ten theta5 quanh z4 (quy tac ban tay phai: nua vong phia nguoi doc di sang trai)
-         \draw[rotarrow, <-] ($(P)+(0.42,-1.22)$) arc[start angle=205, end angle=35, x radius=0.28, y radius=0.13];
-         \node[right, orange!80!black, font=\footnotesize] at ($(P)+(0.94,-1.12)$) {$\theta_5$};
+         % He {5}
+         \draw[axisZ] (B5) -- ++(1.45,0) node[tz, above=1pt] {$z_5$};
+         \pic at (B5) {ra={red!80!black}};
+         \node[tx] at (1.27,-2.62) {$x_5$};
+         \node[anchor=south west, inner sep=1pt] at (1.98,-2.30) {$O_5$};
+         \draw[goc] ($(B5)+(-60:0.92)$) arc[start angle=-60, end angle=-1, radius=0.92];
+         \node[text=blue!65!black, right, inner sep=1pt] at (2.32,-3.78) {$\alpha_5 = +60^\circ$};
+         % theta6
+         \draw[rotback, shift={(4.10,-2.862)}] (100:0.20 and 0.72) arc[start angle=100, end angle=302, x radius=0.20, y radius=0.72];
+         \draw[rotarrow, shift={(4.10,-2.862)}] (100:0.20 and 0.72) arc[start angle=100, end angle=-58, x radius=0.20, y radius=0.72];
+         \node[tq, above] at (4.10,-2.12) {$\theta_6$ (T)};
 
-         % He {5} tai O5 (giao B-T): z4 tiep tuc xuong-phai, z5 huong phai, x5 ra trang (circle-dot)
-         \fill[black] (B5) circle (2.4pt);
-         \node[above right] at ($(B5)+(0.02,0.34)$) {$O_5$ (B--T)};
-         \draw[axisZ] (B5) -- ++(1.75,0) node[above, blue!80!black] {$z_5$};
-         % x5 ra trang (circle-dot)
-         \draw[red!78!black, fill=white, line width=0.85pt] (B5) circle (4.2pt);
-         \fill[red!78!black] (B5) circle (1.7pt);
-         \node[below left, red!78!black] at ($(B5)+(-0.08,-0.12)$) {$x_5$};
-         % Goc alpha5 = +60 deg tu z4 sang z5 (nguoc chieu kim dong ho quanh x5 ra trang)
-         \draw[->, thin, blue!70!black] ($(B5)+(0.38,-0.66)$) arc[start angle=-60, end angle=-2, radius=0.76];
-         \node[blue!70!black, font=\footnotesize] at ($(B5)+(1.50,-0.76)$) {$\alpha_5 = +60^\circ$};
-         % Mui ten theta6 quanh z5
-         \draw[rotarrow] (4.55,2.06) arc[start angle=100, end angle=-100, x radius=0.13, y radius=0.32];
-         \node[above, orange!80!black, font=\footnotesize] at (4.55,2.08) {$\theta_6$};
+         % He {6}
+         \draw[axisZ] (E6) -- ++(1.00,0) node[tz, pos=0.66, above=1pt] {$z_6\,(\mathbf{a})$};
+         \draw[axisY] (E6) -- ++(0,-1.35) node[ty, right=1pt] {$y_6\,(\mathbf{o})$};
+         \pic at (E6) {ra={red!80!black}};
+         \node[tx, right] at (5.30,-3.10) {$x_6\,(\mathbf{n})$};
+         \node[anchor=south, inner sep=1pt] at (5.22,-2.05) {$O_6 \equiv E$};
 
-         % He {6} tai O6 (mat bich dung cu E): z6 huong phai, y6 huong xuong (-z0), x6 ra trang
-         \fill[black] (E6) circle (2.2pt);
-         \draw[axisZ] (E6) -- ++(0.80,0) node[below=3pt, blue!80!black] {$z_6\,(\mathbf{a})$};
-         \draw[axisY] (E6) -- ++(0,-0.98) node[right, green!50!black] {$y_6\,(\mathbf{o})$};
-         \draw[red!78!black, fill=white, line width=0.85pt] (E6) circle (4.0pt);
-         \fill[red!78!black] (E6) circle (1.6pt);
-         \node[above left, red!78!black] at ($(E6)+(-0.20,0.02)$) {$x_6\,(\mathbf{n})$};
-         \node[above] at ($(E6)+(0,0.50)$) {$O_6\ (E)$};
-
-         % Do lech dung 98.7
-         \draw[ext] (3.85,4.60) -- (7.02,4.60);
-         \draw[ext] (6.90,1.74) -- (7.02,1.74);
-         \draw[dim] (6.80,4.60) -- (6.80,1.74) node[midway, right, font=\footnotesize] {$98{,}7$};
-
-         % Chieu ngang 56.98 va d6 = 123.02
-         \draw[ext] (P) -- (0.75,0.02);
-         \draw[ext] (B5) -- (2.40,0.02);
-         \draw[ext] (E6) -- (5.96,0.02);
-         \draw[dim] (0.75,0.16) -- (2.40,0.16) node[midway, below, font=\footnotesize] {$56{,}98$};
-         \draw[dim] (2.40,0.16) -- (5.96,0.16) node[midway, below, font=\footnotesize] {$d_6 \approx 123{,}02$};
-
-         \node[anchor=center, font=\footnotesize] at (3.22,-0.98)
-            {(b) Chi tiết cổ tay rỗng nghiêng $60^\circ$ (hệ $\{4\}$, $\{5\}$, $\{6\}$)};
+         % Chu giai
+         \begin{scope}[shift={(-1.55,-5.98)}]
+            \draw[axisX] (0,0) -- (0.5,0) node[right, black] {trục $x$};
+            \draw[axisY] (1.65,0) -- (2.15,0) node[right, black] {trục $y$};
+            \draw[axisZ] (3.30,0) -- (3.80,0) node[right, black] {trục $z$};
+            \draw[->, line width=1pt, draw=orange!90!black] (4.95,0) -- (5.45,0) node[right, black] {chiều dương $\theta_i$};
+            \pic at (0.25,-0.48) {ra={black!75}};
+            \node[right] at (0.5,-0.48) {hướng ra khỏi trang};
+            \pic at (5.20,-0.48) {vao={black!75}};
+            \node[right] at (5.45,-0.48) {hướng vào trang};
+         \end{scope}
+         \node[align=center] at (2.35,-7.00) {(b) Cổ tay rỗng, trục B nghiêng $60^\circ$ so với trục R và T};
       \end{scope}
    \end{tikzpicture}%
    }
-   \caption{Sơ đồ động học và đặt hệ tọa độ Denavit--Hartenberg chuẩn cho robot Yaskawa MPX2600}
+   \caption[Sơ đồ động học và đặt hệ tọa độ Denavit--Hartenberg chuẩn cho robot Yaskawa MPX2600]{Sơ đồ động học và đặt hệ tọa độ Denavit--Hartenberg chuẩn cho robot Yaskawa MPX2600 (kích thước tính bằng mm; mỗi khâu một màu)}
    \label{fig:he_toa_do_dh}
 \end{figure}
 
 Từ các hệ tọa độ đã thiết lập trên Hình~\ref{fig:he_toa_do_dh}, bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600 được tổng hợp trong Bảng~\ref{tab:dh_mpx2600}.
 
-\begin{table}[H]
+\begin{table}[!htb]
    \centering
    \caption{Bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600}
    \label{tab:dh_mpx2600}

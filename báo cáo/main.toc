@@ -19,7 +19,7 @@
 \contentsline {chapter}{\numberline {2}Động học thuận vị trí và chương trình MATLAB}{14}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Phương trình động học thuận vị trí}{14}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Đặt hệ tọa độ và bảng thông số Denavit--Hartenberg}{14}{subsection.2.1.1}%
-\contentsline {paragraph}{Quan hệ với góc của hãng và giới hạn biến khớp:}{17}{paragraph*.22}%
+\contentsline {paragraph}{Quan hệ với góc của hãng và giới hạn biến khớp:}{16}{paragraph*.22}%
 \contentsline {subsection}{\numberline {2.1.2}Các ma trận biến đổi thuần nhất thành phần}{17}{subsection.2.1.2}%
 \contentsline {paragraph}{Cụm cánh tay cơ bản (${}^0\mathbf {T}_3 = {}^0\mathbf {T}_1\,{}^1\mathbf {T}_2\,{}^2\mathbf {T}_3$):}{18}{paragraph*.24}%
 \contentsline {paragraph}{Cụm cổ tay rỗng nghiêng (${}^3\mathbf {T}_6 = {}^3\mathbf {T}_4\,{}^4\mathbf {T}_5\,{}^5\mathbf {T}_6$):}{18}{paragraph*.25}%

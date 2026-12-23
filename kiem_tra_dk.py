@@ -126,13 +126,17 @@ kt("kgf·m sang N·m", all(abs(k*9.80665-n) <= .05 for k, n in ((9.5, 93.2), (6.
 print("\n8) Hình 2.1: chiều mũi tên quay (nửa vòng phía người đọc, -y0) theo quy tắc bàn tay phải")
 T = chuoi(TH0); hinh = TEX.split(r"\label{fig:he_toa_do_dh}")[0].splitlines(); dem = 0
 for k, d in enumerate(hinh):
-    m = re.search(r"\\draw\[rotarrow(, <-)?\].*arc\[start angle=(-?\d+), end angle=(-?\d+), x radius=([\d.]+), y radius=([\d.]+)\]", d)
+    m = re.search(r"\\draw\[rotarrow, shift=\{.*?\}(?:, rotate=(-?\d+))?\].*arc\[start angle=(-?\d+), end angle=(-?\d+), x radius=([\d.]+), y radius=([\d.]+)\]", d)
     if not m: continue
-    i = int(re.search(r"\\theta_(\d)", hinh[k+1])[1]); g0, g1, a, b = map(float, m.groups()[1:]); dem += 1
-    v = np.array([a*(c(g1*DEG) - c(g0*DEG)), b*(s(g1*DEG) - s(g0*DEG))])*(-1 if m[1] else 1)  # gốc -> ngọn trên giấy
+    i = int(re.search(r"\\theta_(\d)", hinh[k+1])[1]); x = float(m[1] or 0)*DEG; g0, g1, a, b = map(float, m.groups()[1:]); dem += 1
+    v = np.array([[c(x), -s(x)], [s(x), c(x)]]) @ [a*(c(g1*DEG) - c(g0*DEG)), b*(s(g1*DEG) - s(g0*DEG))]  # gốc -> ngọn trên giấy
     w = np.cross(T[i-1][:3, 2], [0, -1, 0])[[0, 2]]
-    kt(f"mũi tên θ{i}", v @ w > 0, f"vẽ ({v[0]:+.2f}; {v[1]:+.2f}), phải đi theo ({w[0]:+.2f}; {w[1]:+.2f})")
+    kt(f"mũi tên θ{i}", v @ w > .9*np.linalg.norm(v), f"vẽ ({v[0]:+.2f}; {v[1]:+.2f}), phải đi theo ({w[0]:+.2f}; {w[1]:+.2f})")
 kt("đủ mũi tên θ1, θ4, θ5, θ6", dem == 4)
+td = {k: np.array([float(x), float(y)]) for k, x, y in re.findall(r"\\coordinate \((\w+)\)\s+at \((-?[\d.]+),(-?[\d.]+)\);", "\n".join(hinh))}
+goc = [T[i][[0, 2], 3] for i in range(7)]
+kt("hình (a) đúng tỉ lệ 3,6 cm/m", all(np.allclose(td[f"O{i}"], 3.6*goc[i], atol=1e-3) for i in (0, 1, 2, 4, 5, 6)))
+kt("hình (b) đúng tỉ lệ 29 cm/m", all(np.allclose(td[k], 29*(goc[i] - goc[4]), atol=1e-3) for k, i in (("P", 4), ("B5", 5), ("E6", 6))))
 def E_d5(t, d5):
     T = np.eye(4)
     for th, d, a, al in zip(t, (D1, 0, 0, D4, d5, D6), (0, A2, 0, 0, 0, 0), (np.pi/2, 0, np.pi/2, AL4, AL5, 0)): T = T @ dh(th, d, a, al)

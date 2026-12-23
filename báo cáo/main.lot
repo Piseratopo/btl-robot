@@ -6,7 +6,7 @@
 \contentsline {table}{\numberline {1.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Phạm vi chuyển động, tốc độ tối đa và tải cho phép của các trục MPX2600 \cite [tr.~61]{yaskawa_manual}}}{11}{table.caption.17}%
 \contentsline {table}{\numberline {1.6}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Thông số chính của tủ điều khiển DX200-FM \cite [tr.~2]{yaskawa_ds885}}}{12}{table.caption.19}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600}}{16}{table.caption.21}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bảng thông số Denavit--Hartenberg chuẩn của robot Yaskawa MPX2600}}{17}{table.caption.21}%
 \contentsline {table}{\numberline {2.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Giới hạn các biến khớp D--H, đổi từ phạm vi chuyển động của hãng \cite [tr.~61, 62, 64]{yaskawa_manual}}}{17}{table.caption.23}%
 \contentsline {table}{\numberline {2.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kiểm chứng phương trình động học thuận tại các tư thế đặc trưng của MPX2600}}{21}{table.caption.29}%
 \contentsline {table}{\numberline {2.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động học thuận}}{22}{table.caption.30}%

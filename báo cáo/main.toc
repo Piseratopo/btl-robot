@@ -61,15 +61,36 @@
 \contentsline {subsection}{\numberline {3.2.3}Kết quả chạy chương trình}{37}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Kiểm chứng chương trình}{39}{subsection.3.2.4}%
 \contentsline {chapter}{\numberline {4}Động học đảo vị trí}{40}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Tách bài toán vị trí và định hướng (cổ tay rỗng 3 trục nghiêng)}{40}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Giải các góc khớp định vị $(q_1, q_2, q_3)$}{40}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Giải các góc khớp định hướng cổ tay $(q_4, q_5, q_6)$}{40}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Tổng hợp nghiệm và xét giới hạn khớp của MPX2600}{40}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{41}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Cơ sở lý thuyết quy hoạch quỹ đạo đa thức bậc 3}{41}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc vận tốc khớp MPX2600}{41}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{41}{section.5.3}%
-\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{42}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{42}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{42}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{42}{section.6.3}%
+\contentsline {section}{\numberline {4.1}Các khái niệm cơ bản}{40}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Nhiệm vụ của bài toán động học đảo vị trí}{40}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Các dạng động học đảo giải tích cơ sở}{41}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Phương pháp phân ly biến}{41}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}Giải bài toán động học đảo cho robot MPX2600}{42}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Chọn cách phân ly biến}{42}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Vị trí điểm P và trục $z_4$ theo $\theta _6$}{42}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Tìm $\theta _1$}{43}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Tìm $\theta _3$ và $\theta _2$}{44}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Phương trình xác định $\theta _6$}{44}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Tìm $\theta _4$ và $\theta _5$}{45}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.7}Tổng hợp nghiệm và chọn nghiệm theo giới hạn khớp}{46}{subsection.4.2.7}%
+\contentsline {paragraph}{Các nhánh nghiệm:}{46}{paragraph*.54}%
+\contentsline {paragraph}{Trường hợp riêng:}{46}{paragraph*.55}%
+\contentsline {paragraph}{Giới hạn khớp:}{46}{paragraph*.56}%
+\contentsline {paragraph}{Chọn nghiệm:}{47}{paragraph*.57}%
+\contentsline {section}{\numberline {4.3}Ví dụ số}{47}{section.4.3}%
+\contentsline {paragraph}{Tìm $\theta _6$:}{47}{paragraph*.58}%
+\contentsline {paragraph}{Tính các góc còn lại với nghiệm $\theta _6 = 45^\circ $, $c_3 \geq 0$:}{48}{paragraph*.60}%
+\contentsline {paragraph}{Tập nghiệm:}{48}{paragraph*.61}%
+\contentsline {section}{\numberline {4.4}Chương trình MATLAB tính toán động học đảo}{48}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Cấu trúc chương trình}{48}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Mã nguồn phần tính toán}{49}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Kết quả chạy chương trình}{49}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Kiểm chứng chương trình}{51}{subsection.4.4.4}%
+\contentsline {chapter}{\numberline {5}Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}{52}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Cơ sở lý thuyết quy hoạch quỹ đạo đa thức bậc 3}{52}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc vận tốc khớp MPX2600}{52}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{52}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{53}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{53}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{53}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{53}{section.6.3}%

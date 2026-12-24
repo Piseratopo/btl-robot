@@ -1,8 +1,10 @@
 function chuong_trinh_jacoby(theta_do)
-%CHUONG_TRINH_JACOBY  Nhap goc khop, tinh va hien thi J_H, J, det(J) cua robot MPX2600.
+%CHUONG_TRINH_JACOBY  Nhap goc khop, tinh va hien thi J_H, J cua robot MPX2600.
 %   chuong_trinh_jacoby                      nhap goc tu ban phim, tinh nhieu lan
 %   chuong_trinh_jacoby([30 60 45 30 60 45]) tinh mot tu the (do)
 
+% thong_so_mpx2600.m va dong_hoc_thuan.m nam o thu muc chuong2
+addpath(fullfile(fileparts(fileparts(mfilename('fullpath'))), 'chuong2'));
 p = thong_so_mpx2600();
 if nargin > 0
     if ~hop_le(theta_do)
@@ -58,14 +60,7 @@ fprintf('\nMa tran J_H, he {6} (hang 1-3: m/rad, hang 4-6: khong thu nguyen):\n'
 in_ma_tran(JH);
 fprintf('\nMa tran Jacoby J, he {0} (hang 1-3: m/rad, hang 4-6: khong thu nguyen):\n');
 in_ma_tran(J);
-
-% 3) Dinh thuc: bang 0 thi robot o tu the ky di
-D = det(J);
-if abs(D) < 1e-9
-    fprintf('\ndet(J) = 0 (|det| < 1e-9 m^3): TU THE KY DI, hang cua J = %d\n\n', rank(J, 1e-9));
-else
-    fprintf('\ndet(J) = %.6f m^3: khong ky di\n\n', D);
-end
+fprintf('\n');
 end
 
 function in_ma_tran(M)

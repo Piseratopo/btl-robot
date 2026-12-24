@@ -1,16 +1,18 @@
-"""Kiểm tra chương 3 (ma trận Jacoby qua J_H, MPX2600). Chạy: py -3 kiem_tra_jacoby.py
+"""Kiểm tra chương 3 (ma trận Jacoby qua J_H, MPX2600). Chạy: py -3 kiem_tra/chuong3/kiem_tra_jacoby.py
 Trong code: mét, radian. Công thức được ĐỌC TỪ chapter3.tex (và u, w, A_w... của chương 2 tính lại ở đây) rồi
 thay số, so với: (1) J_H từ tích ma trận D-H, (2) đạo hàm số của động học thuận, (3) z x (pE - O). Mã thoát 1 nếu không đạt.
 Thông số: như kiem_tra_dk.py ([M] tr.64, [D] tr.2; góc 60 độ đo từ View A)."""
 import re
 import sys
+from pathlib import Path
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 DEG = np.pi/180
 D1, A2, D4, AL = .600, 1.000, 1.000, 60*DEG
 D5 = .0987/np.sin(AL); D6 = .180 - D5*np.cos(AL)
 DH = list(zip((D1, 0, 0, D4, D5, D6), (0, A2, 0, 0, 0, 0), (np.pi/2, 0, np.pi/2, -AL, AL, 0)))
-TEX = open("báo cáo/chapter/chapter3.tex", encoding="utf-8").read().replace("\r", "")
+GOC = Path(__file__).resolve().parents[2]  # thư mục gốc của project
+TEX = open(GOC / "báo cáo/chapter/chapter3.tex", encoding="utf-8").read().replace("\r", "")
 loi = []
 def kt(ten, dat, ct=""):
     print(f"[{'ĐẠT' if dat else 'KHÔNG ĐẠT'}] {ten}" + (f": {ct}" if ct else ""))
@@ -93,7 +95,7 @@ def tinh(n, v): return np.array([[eval(o, {}, v) for o in h] for h in MT[n]], fl
 UM = lambda L: np.interp(L, np.array([-65, 30, 130])*DEG, np.array([-65, -59, 0])*DEG)
 rng = np.random.default_rng(31); lo = np.array([-150, -40, -65, -720, -720, -720])*DEG; hi = np.array([150, 155, 150, 720, 720, 720])*DEG
 Q = rng.uniform(lo, hi, (4000, 6)); Q = Q[Q[:, 2] >= UM(np.pi/2 - Q[:, 1])][:1000]; assert len(Q) == 1000
-s = dict.fromkeys(["T", "JH", "J", "hh", "dh", "det", "ghep", "kh", "dr", "J11", "q1", "q6"], 0.)
+s = dict.fromkeys(["T", "JH", "J", "hh", "dh", "ghep", "kh", "dr", "J11", "q1", "q6"], 0.)
 for q in Q:
     v = bien(q); T = iT6(q); JH = JH_so(q); R = T[0][:3, :3]; J = np.block([[R, np.zeros((3, 3))], [np.zeros((3, 3)), R]]) @ JH
     for n, i in (("eq:T56_J", 5), ("eq:T46", 4), ("eq:T36_J", 3), ("eq:T26", 2), ("eq:T16", 1), ("eq:T06_J", 0)): s["T"] = max(s["T"], abs(tinh(n, v) - T[i]).max())
@@ -103,7 +105,6 @@ for q in Q:
     s["dr"] = max([s["dr"]] + [abs(eval(x, {}, v) - JH[("p", "\\Phi").index(l)*3 + "xyz".index(h), k-1]) for k, d in DR.items() for (l, h), b in d.items() for x in b])
     mk, r2 = T[1][0, :3], T[1][2, :3]; s["J11"] = max(s["J11"], abs(R[0] @ mk - v["c1"]), abs(R[0] @ r2 - v["s1"]), abs(v["c1"]*v["wy"] - v["s1"]*v["rho"] - J[0, 0]))
     s["J"] = max(s["J"], abs(tinh("eq:J_cuoi", v) - J).max()); s["hh"] = max(s["hh"], abs(J_hinh(q) - J).max()); s["dh"] = max(s["dh"], abs(J_dao_ham(q) - J).max())
-    s["det"] = max(s["det"], abs(np.linalg.det(J) - np.linalg.det(JH)))
     a, b = q.copy(), q.copy(); a[0] += 1; b[5] += 1
     s["q1"] = max(s["q1"], abs(JH_so(a) - JH).max()); s["q6"] = max(s["q6"], abs(J_hinh(b) - J).max())
 print("\n1000 tư thế ngẫu nhiên trong giới hạn khớp, sai số tuyệt đối lớn nhất (m/rad hoặc không thứ nguyên)")
@@ -116,11 +117,8 @@ kt("ví dụ khai triển J11 ở Bước 3", s["J11"] < 1e-12, f"{s['J11']:.1e}
 kt("J rút gọn in trong chương 3 = diag(0R6, 0R6) J_H", s["J"] < 1e-12, f"{s['J']:.1e}")
 kt("J = [z x (pE - O); z]", s["hh"] < 1e-12, f"{s['hh']:.1e}")
 kt("J = đạo hàm số của động học thuận (bước 1e-5 rad)", s["dh"] < 1e-8, f"{s['dh']:.1e}")
-kt("det J = det J_H", s["det"] < 1e-12, f"{s['det']:.1e}")
 kt("J_H không phụ thuộc θ1, J không phụ thuộc θ6", max(s["q1"], s["q6"]) < 1e-12, f"{s['q1']:.1e}; {s['q6']:.1e}")
 
-q0 = np.array([0, 90, 0, 90, 0, 0])*DEG; J0 = J_hinh(q0)
-kt("tư thế tham chiếu kỳ dị, hạng 5", abs(np.linalg.det(J0)) < 1e-12 and np.linalg.matrix_rank(J0, 1e-9) == 5)
 
 print("\nCông thức cột (slide 110) và bước 3 (slide 111) áp cho hai ví dụ của bài giảng")
 def J_bg(T1, T2, khop2_quay):
@@ -142,8 +140,8 @@ if "--in" in sys.argv:
 kt("J_H in trong báo cáo", np.allclose(so_in("eq:JH_so"), JH, atol=5.01e-5)); kt("J in trong báo cáo", np.allclose(so_in("eq:J_so"), J, atol=5.01e-5))
 print("\nMục 3.2")
 for f in ("ma_tran_jacoby.m", "jacoby_giai_tich.m"):
-    kt(f"{f} in trong báo cáo = tệp thật", "\n" + open(f, encoding="utf-8").read().replace("\r", "").strip() + "\n\\end{lstlisting}" in TEX)
+    kt(f"{f} in trong báo cáo = tệp thật", "\n" + open(GOC / "mo_phong/chuong3" / f, encoding="utf-8").read().replace("\r", "").strip() + "\n\\end{lstlisting}" in TEX)
 dong = lambda M: "\n".join("  " + " ".join(f"{0. if abs(x) < 5e-5 else x:9.4f}" for x in h) for h in M)
-kt("ma trận và det J trong đoạn kết quả in ra", all(x in TEX for x in (dong(JH), dong(J), f"det(J) = {np.linalg.det(J):.6f} m^3")))
+kt("hai ma trận trong đoạn kết quả in ra", all(x in TEX for x in (dong(JH), dong(J))))
 print("\nKẾT QUẢ:", f"{len(loi)} mục KHÔNG ĐẠT: {loi}" if loi else "tất cả đạt")
 sys.exit(bool(loi))

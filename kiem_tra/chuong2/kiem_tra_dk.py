@@ -1,8 +1,9 @@
-"""Kiểm tra động học thuận Chương 2 (MPX2600). Chạy: py -3 kiem_tra_dk.py
+"""Kiểm tra động học thuận Chương 2 (MPX2600). Chạy: py -3 kiem_tra/chuong2/kiem_tra_dk.py
 Trong code: mét, radian. Chỉ đổi sang mm, độ khi in. Mã thoát 1 nếu có mục KHÔNG ĐẠT.
 Nguồn: [M] = báo cáo/c309fa.pdf (trang PDF), [D] = báo cáo/mpx2600.pdf (trang PDF)."""
 import re
 import sys
+from pathlib import Path
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 MM, DEG = 1e-3, np.pi / 180
@@ -23,7 +24,8 @@ def Umin(L):  # đo từ nét vẽ [M] tr.64 Fig. 5-3 (kiem_tra_ban_ve.py), KHÔ
     return np.interp(L, np.array([-65, 30, 130])*DEG, np.array([-65, -59, 0])*DEG)
 TH0 = np.array([0, 90, 0, 90, 0, 0]) * DEG  # chapter2.tex, "Ghi chú về tư thế tham chiếu"
 
-TEX = open("báo cáo/chapter/chapter2.tex", encoding="utf-8").read()
+GOC = Path(__file__).resolve().parents[2]  # thư mục gốc của project
+TEX = open(GOC / "báo cáo/chapter/chapter2.tex", encoding="utf-8").read()
 
 loi = []
 def kt(ten, dat, ct=""):
@@ -148,7 +150,7 @@ for k in (3, 4):
 
 print("\n9) Mục 2.2: đoạn mã và kết quả in trong báo cáo")
 for f in ("thong_so_mpx2600.m", "dong_hoc_thuan.m"):
-    kt(f"{f} trong báo cáo giống file thật", open(f, encoding="utf-8").read().strip() in TEX.replace("\r", ""))
+    kt(f"{f} trong báo cáo giống file thật", open(GOC / "mo_phong/chuong2" / f, encoding="utf-8").read().strip() in TEX.replace("\r", ""))
 m = re.search(r"theta \(do\) = (.+)\n", TEX); kq = TEX[m.end():].split(r"\end{lstlisting}")[0]
 T = chuoi(np.array([float(x) for x in m[1].split()])*DEG); nums = lambda x: [float(v) for v in re.findall(r"-?\d+\.\d+|-?\d+", x)]
 M = np.array([nums(d) for d in kq.split("Ma tran 0T6")[1].splitlines()[1:5]]); G = T[6].copy(); G[:3, 3] /= MM

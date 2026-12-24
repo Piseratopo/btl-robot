@@ -5,7 +5,7 @@ Trả lời bằng tiếng Việt. Đề bài bắt buộc chương trình MATLA
 ## Quy ước đã chốt (chương 2 là chuẩn, do thành viên khác viết; không tự đổi)
 - D-H chuẩn: `Rot_z(θ)·Trans_z(d)·Trans_x(a)·Rot_x(α)`. Bảng D-H ở `chapter2.tex` (`tab:dh_mpx2600`); α4 = −60°, α5 = +60°.
 - Biến khớp là θ1…θ6, chiều dương theo quy tắc bàn tay phải quanh z_{i−1}. Tư thế tham chiếu (bản vẽ hãng): θ0 = [0, 90, 0, 90, 0, 0]°.
-- Ký hiệu kích thước: d1, a2, d4, d5, d6. Không dùng L0, L1 (chú thích chương 4 còn ký hiệu cũ, phải đổi khi sửa tới).
+- Ký hiệu kích thước: d1, a2, d4, d5, d6. Không dùng L0, L1.
 - Đổi sang góc của hãng: L = 90° − θ2, U = θ3 ([M] tr.64 Fig. 5-3); S = θ1 (đọc từ mũi tên [M] tr.62 Fig. 5-1). Dấu và điểm 0 của R, B, T: CHƯA CÓ NGUỒN, chương 2 không nêu; cần dùng thì hỏi.
 - Giới hạn: θ1 ±150°, θ2 từ −40° đến 155°, θ3 từ Umin(L) đến 150°; R, B, T ±720°.
 - Umin(L) nối thẳng qua (L; U) = (−65°; −65°), (30°; −59°), (130°; 0°). Ba đỉnh suy từ tọa độ in trên Fig. 5-3; đoạn thẳng giữa các đỉnh là xấp xỉ, lệch nét vẽ tối đa 0,27°. Bảng của hãng chỉ ghi −65°.
@@ -13,7 +13,7 @@ Trả lời bằng tiếng Việt. Đề bài bắt buộc chương trình MATLA
 ## Nguồn số liệu
 - [M] `báo cáo/c309fa.pdf` (HW1484370), [D] `báo cáo/mpx2600.pdf` (DS-885). Số trang luôn là trang của file PDF, không phải số in ở chân trang.
 - 600, 1000, 1000, 180 mm: [M] tr.64 Fig. 5-3. 98,7 mm: [D] tr.2 View A. Giới hạn khớp, tốc độ, mô men: [M] tr.61 Table 5-1.
-- Góc nghiêng 60° của trục B không được hãng ghi số; đo nét vector ở View A được 60,0° (`kiem_tra_ban_ve.py`). d5 và d6 suy từ góc này.
+- Góc nghiêng 60° của trục B không được hãng ghi số; đo nét vector ở View A được 60,0° (`kiem_tra/chuong2/kiem_tra_ban_ve.py`). d5 và d6 suy từ góc này.
 - Khối lượng, trọng tâm, quán tính từng khâu: CHƯA CÓ NGUỒN (hãng chỉ cho tổng 485 kg).
 - Số của MPXL2600 (141,5; 165; 2100; 3844 mm; 520 kg) là của robot cũ, không dùng.
 
@@ -21,7 +21,7 @@ Trả lời bằng tiếng Việt. Đề bài bắt buộc chương trình MATLA
 1. Không tính nhẩm. Mọi con số trong báo cáo hoặc câu trả lời phải lấy từ code đã chạy thật. Lưu script trong project để chạy lại được.
 2. Mỗi thông số đầu vào ghi nguồn: tên tài liệu, số trang hoặc hình. Không tìm thấy thì ghi "CHƯA CÓ NGUỒN" và hỏi, không đoán.
 3. Ghi rõ quy ước D-H, chiều dương của khớp và offset. Không đổi quy ước giữa các chương.
-4. Trong code dùng mét và radian, chỉ đổi sang mm và độ khi hiển thị. Luôn ghi đơn vị. (Thông số dùng chung lấy từ `thong_so_mpx2600.m`.)
+4. Trong code dùng mét và radian, chỉ đổi sang mm và độ khi hiển thị. Luôn ghi đơn vị. (Thông số dùng chung lấy từ `mo_phong/chuong2/thong_so_mpx2600.m`.)
 5. Kiểm tra bắt buộc:
    - Động học thuận: so tư thế gốc với bản vẽ của hãng.
    - Động học ngược: thế nghiệm vào động học thuận ở ít nhất 100 tư thế ngẫu nhiên trong giới hạn khớp, nêu sai số lớn nhất; xét đủ các nhánh nghiệm và điểm kỳ dị. Cổ tay không cầu (d5 ≠ 0), không tách vị trí và hướng như cổ tay cầu.
@@ -31,4 +31,6 @@ Trả lời bằng tiếng Việt. Đề bài bắt buộc chương trình MATLA
 7. Khi sửa một thông số, tìm và cập nhật mọi chương, bảng, hình (cả số trong TikZ) phụ thuộc vào nó.
 8. Cuối mỗi lần tính, báo: script đã chạy, kết quả kiểm tra, giả định, phần chưa kiểm chứng.
 
-Chương 2 in nguyên văn `thong_so_mpx2600.m` và `dong_hoc_thuan.m`, chương 3 in nguyên văn `ma_tran_jacoby.m` và `jacoby_giai_tich.m`: sửa file `.m` thì chép lại vào file `.tex`. Sau khi sửa chương 2, hai file này hoặc thông số hình học, chạy `py -3 kiem_tra_dk.py`; sau khi sửa chương 1, chạy `py -3 kiem_tra_chuong1.py`; sau khi sửa chương 3 hoặc thông số hình học, chạy `py -3 kiem_tra_jacoby.py` (mã thoát 1 là không đạt).
+File MATLAB nằm ở `mo_phong/chuongN/`, script kiểm tra Python ở `kiem_tra/chuongN/` (N là số chương). `thong_so_mpx2600.m` và `dong_hoc_thuan.m` dùng chung, để ở `mo_phong/chuong2/`; chương trình chính và file kiểm tra của chương sau tự `addpath` thư mục này.
+
+Chương 2 in nguyên văn `thong_so_mpx2600.m` và `dong_hoc_thuan.m`, chương 3 in nguyên văn `ma_tran_jacoby.m` và `jacoby_giai_tich.m`, chương 4 in nguyên văn `khop_theo_theta6.m` và `dong_hoc_nguoc.m`: sửa file `.m` thì chép lại vào file `.tex`. Sau khi sửa chương 2, hai file này hoặc thông số hình học, chạy `py -3 kiem_tra/chuong2/kiem_tra_dk.py`; sau khi sửa chương 1, chạy `py -3 kiem_tra/chuong1/kiem_tra_chuong1.py`; sau khi sửa chương 3 hoặc thông số hình học, chạy `py -3 kiem_tra/chuong3/kiem_tra_jacoby.py`; sau khi sửa chương 4 hoặc thông số hình học, chạy `py -3 kiem_tra/chuong4/kiem_tra_dao.py` (khoảng 30 s). Mã thoát 1 là không đạt.

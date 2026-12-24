@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.3)  23 DEC 2026 22:57
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.3)  24 DEC 2026 00:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1189,21 +1189,21 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ] (main.toc [1
 
-])
+] [2])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [2] (main.lot)
+ [3] (main.lot)
 \tf@lot=\write6
 \openout6 = `main.lot'.
 
- [3
+ [4
 
 ] (main.lof)
 \tf@lof=\write7
 \openout7 = `main.lof'.
 
- [4
+ [5
 
 ]
 \openout2 = `chapter/chapter1.aux'.
@@ -1278,69 +1278,30 @@ Chương 3.
 
 
 
-] [27] [28] [29] [30] [31] [32] [33] [34] [35]
-Underfull \hbox (badness 2359) in paragraph at lines 588--588
+] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36]
+Underfull \hbox (badness 2359) in paragraph at lines 589--589
 []\TU/TimesNewRoman(0)/b/n/12 Đoạn mã 3.2: |\TU/TimesNewRoman(0)/m/n/12 Công th
 ức rút gọn của $[][]$
  []
 
-[36] [37] [38]) [39]
+[37] [38]) [39]
 \openout2 = `chapter/chapter4.aux'.
 
  (chapter/chapter4.tex
 Chương 4.
+[40
 
-Overfull \hbox (13.70581pt too wide) in paragraph at lines 3--3
-|[]\TU/TimesNewRoman(0)/b/n/17.28 Tách bài toán vị trí và định hướng (cổ tay rỗ
-ng 3 trục nghiêng)| 
+
+
+
+] [41] [42] [43] [44] [45] [46] [47] [48]
+Underfull \hbox (badness 3118) in paragraph at lines 456--456
+[]\TU/TimesNewRoman(0)/b/n/12 Đoạn mã 4.1: |\TU/TimesNewRoman(0)/m/n/12 Các góc
+ $\OML/cmm/m/it/12 ^^R[]; [] ; ^^R[]$ \TU/TimesNewRoman(0)/m/n/12 theo $\OML/cm
+m/m/it/12 ^^R[]$
  []
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 6.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 6.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 6.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 6.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 6.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 9.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 9.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 9.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 9.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 9.
-
-) [40
-
-
-
-
-]
+[49] [50]) [51]
 \openout2 = `chapter/chapter5.aux'.
 
  (chapter/chapter5.tex
@@ -1351,7 +1312,7 @@ Overfull \hbox (22.52861pt too wide) in paragraph at lines 6--6
 c khớp MPX2600| 
  []
 
-) [41
+) [52
 
 
 
@@ -1361,12 +1322,12 @@ c khớp MPX2600|
 
  (chapter/chapter6.tex
 Chương 6.
-) [42
+) [53
 
 
 
 
-] [43
+] [54
 
 
 
@@ -1378,15 +1339,15 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AE7018AD78221F7EE027A47FDD33C5CB;14385.
+(rerunfilecheck)             Checksum: 7651D2960F1A319EFD0CACC676F11882;17057.
  ) 
 Here is how much of TeX's memory you used:
- 33339 strings out of 402511
- 683384 string characters out of 5435978
- 1822446 words of memory out of 5000000
- 61997 multiletter control sequences out of 15000+600000
+ 33840 strings out of 402511
+ 692795 string characters out of 5435978
+ 2084540 words of memory out of 5000000
+ 62498 multiletter control sequences out of 15000+600000
  645702 words of font info for 146 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  92i,14n,106p,872b,2014s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (48 pages).
+Output written on main.pdf (60 pages).

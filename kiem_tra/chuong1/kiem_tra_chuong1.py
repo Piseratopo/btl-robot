@@ -1,4 +1,4 @@
-"""Kiểm chứng số liệu chương 1 với tài liệu hãng. Chạy: py -3 kiem_tra_chuong1.py
+"""Kiểm chứng số liệu chương 1 với tài liệu hãng. Chạy: py -3 kiem_tra/chuong1/kiem_tra_chuong1.py
 
 [M] báo cáo/c309fa.pdf (HW1484370), [D] báo cáo/mpx2600.pdf (DS-885).
 Số trang là trang của file PDF. Tính toán dùng mét và radian, chỉ đổi khi in ra.
@@ -13,7 +13,7 @@ import numpy as np
 import pymupdf
 
 sys.stdout.reconfigure(encoding="utf-8")
-GOC = Path(__file__).resolve().parent / "báo cáo"
+GOC = Path(__file__).resolve().parents[2] / "báo cáo"
 loi = []
 
 

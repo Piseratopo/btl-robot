@@ -1,9 +1,9 @@
-"""Đo nét vector trên bản vẽ của hãng. Chạy: py -3 kiem_tra_ban_ve.py (cần pymupdf, numpy)
+"""Đo nét vector trên bản vẽ của hãng. Chạy: py -3 kiem_tra/chuong2/kiem_tra_ban_ve.py (cần pymupdf, numpy)
 Dùng cho hai điều hãng không ghi bằng số: góc nghiêng trục B, và giới hạn dưới của U theo L."""
 import math, pathlib, sys
 import numpy as np, pymupdf
 sys.stdout.reconfigure(encoding="utf-8")
-G = pathlib.Path(__file__).resolve().parent / "báo cáo"
+G = pathlib.Path(__file__).resolve().parents[2] / "báo cáo"
 
 p = pymupdf.open(G / "mpx2600.pdf")[1]; r = p.search_for("98.7")[0]
 for g in p.get_drawings():

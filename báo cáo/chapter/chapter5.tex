@@ -1,10 +1,622 @@
 \chapter{Thiết kế quỹ đạo chuyển động bậc 3 cho các khớp}
 
 \section{Cơ sở lý thuyết quy hoạch quỹ đạo đa thức bậc 3}
-% Đa thức bậc 3 q_i(t) = a0 + a1*t + a2*t^2 + a3*t^3 và điều kiện biên vị trí - vận tốc
 
-\section{Thiết kế quỹ đạo và kiểm tra ràng buộc vận tốc khớp MPX2600}
-% Chọn điểm đầu - cuối, thời gian T, kiểm tra giới hạn góc và vận tốc tối đa từng trục (120, 120, 125, 360 deg/s)
+\subsection{Các khái niệm cơ bản}
+
+\paragraph{Quỹ đạo:} Quỹ đạo là tập các giá trị vị trí, tốc độ và gia tốc của mỗi bậc tự do theo thời gian \cite[slide~116]{bai_giang_robot}. Trong không gian khớp, quỹ đạo của robot MPX2600 gồm ba vectơ
+\begin{equation}
+\begin{aligned}
+   \mathbf{Q}(t) &= \begin{bmatrix} \theta_1(t) & \theta_2(t) & \cdots & \theta_6(t) \end{bmatrix}^T, \\
+   \dot{\mathbf{Q}}(t) &= \begin{bmatrix} \dot\theta_1(t) & \dot\theta_2(t) & \cdots & \dot\theta_6(t) \end{bmatrix}^T, \\
+   \ddot{\mathbf{Q}}(t) &= \begin{bmatrix} \ddot\theta_1(t) & \ddot\theta_2(t) & \cdots & \ddot\theta_6(t) \end{bmatrix}^T.
+\end{aligned}
+\label{eq:qd_dinh_nghia}
+\end{equation}
+Các hàm này là tín hiệu đặt cho bộ điều khiển của từng khớp \cite[slide~117]{bai_giang_robot}.
+
+\paragraph{Chuyển động điểm tới điểm (point-to-point):} Robot đi từ vị trí đầu A tới vị trí cuối B trong thời gian $t_f$, không yêu cầu bám theo một đường định trước giữa hai điểm \cite[slide~118]{bai_giang_robot}. Nếu A và B được cho bằng vị trí, hướng của mặt bích thì dùng động học đảo ở Chương~4 để tìm các góc khớp tương ứng. Sau đó quỹ đạo được thiết kế riêng cho từng khớp. Với cách làm này, đường đi của mặt bích trong không gian nói chung không phải là đường thẳng.
+
+\subsection{Quỹ đạo bậc 3 giữa hai điểm}
+
+Xét một khớp quay từ góc đầu $\theta_0$ đến góc cuối $\theta_f$ trong thời gian $t_f$. Trong chương này, $\theta_0$ là góc đầu của khớp đang xét (không phải tư thế tham chiếu $\boldsymbol{\theta}_0$), còn $a_0, a_1, a_2, a_3$ là các hệ số của đa thức (không phải độ dài trong bảng D--H). Quỹ đạo có dạng \cite[slide~120]{bai_giang_robot}, gia tốc có được khi lấy đạo hàm tốc độ:
+\begin{equation}
+\begin{aligned}
+   \theta(t) &= a_0 + a_1 t + a_2 t^2 + a_3 t^3, \\
+   \dot\theta(t) &= a_1 + 2 a_2 t + 3 a_3 t^2, \\
+   \ddot\theta(t) &= 2 a_2 + 6 a_3 t, \qquad 0 \leq t \leq t_f.
+\end{aligned}
+\label{eq:qd_bac3}
+\end{equation}
+
+\paragraph{Điều kiện biên:} Bốn hệ số được xác định từ bốn điều kiện về vị trí và tốc độ ở hai đầu:
+\begin{equation}
+   \theta(0) = \theta_0, \qquad \theta(t_f) = \theta_f, \qquad
+   \dot\theta(0) = \dot\theta_0, \qquad \dot\theta(t_f) = \dot\theta_f.
+   \label{eq:qd_bien}
+\end{equation}
+Thay~\eqref{eq:qd_bac3} vào~\eqref{eq:qd_bien}:
+\begin{equation}
+   \left\{
+   \begin{aligned}
+      a_0 &= \theta_0 \\
+      a_1 &= \dot\theta_0 \\
+      a_0 + a_1 t_f + a_2 t_f^2 + a_3 t_f^3 &= \theta_f \\
+      a_1 + 2 a_2 t_f + 3 a_3 t_f^2 &= \dot\theta_f
+   \end{aligned}
+   \right.
+   \label{eq:qd_he}
+\end{equation}
+
+\paragraph{Xác định các hệ số:} Thay $a_0, a_1$ vào hai phương trình cuối, còn lại hệ hai ẩn $a_2, a_3$:
+\begin{equation}
+   \left\{
+   \begin{aligned}
+      a_2 t_f^2 + a_3 t_f^3 &= \theta_f - \theta_0 - \dot\theta_0 t_f \\
+      2 a_2 t_f + 3 a_3 t_f^2 &= \dot\theta_f - \dot\theta_0
+   \end{aligned}
+   \right.
+   \label{eq:qd_he2}
+\end{equation}
+Nhân phương trình đầu với $3/t_f$ rồi trừ phương trình sau để khử $a_3$, được $a_2$. Nhân phương trình đầu với $2/t_f$ rồi trừ phương trình sau để khử $a_2$, được $a_3$. Kết quả:
+\begin{equation}
+\begin{aligned}
+   a_0 &= \theta_0, \\
+   a_1 &= \dot\theta_0, \\
+   a_2 &= \frac{3}{t_f^2} (\theta_f - \theta_0) - \frac{2}{t_f} \dot\theta_0 - \frac{1}{t_f} \dot\theta_f, \\
+   a_3 &= -\frac{2}{t_f^3} (\theta_f - \theta_0) + \frac{1}{t_f^2} (\dot\theta_f + \dot\theta_0).
+\end{aligned}
+\label{eq:qd_he_so}
+\end{equation}
+
+\subsection{Trường hợp khớp dừng ở hai đầu}
+
+Khi robot đứng yên trước và sau chuyển động thì $\dot\theta_0 = \dot\theta_f = 0$. Đặt $\Delta\theta = \theta_f - \theta_0$, từ~\eqref{eq:qd_he_so} có $a_1 = 0$, $a_2 = 3\Delta\theta/t_f^2$, $a_3 = -2\Delta\theta/t_f^3$, do đó:
+\begin{equation}
+\begin{aligned}
+   \theta(t) &= \theta_0 + \Delta\theta \left( 3\frac{t^2}{t_f^2} - 2\frac{t^3}{t_f^3} \right), \\
+   \dot\theta(t) &= \frac{6 \Delta\theta}{t_f^3} t (t_f - t), \\
+   \ddot\theta(t) &= \frac{6 \Delta\theta}{t_f^3} (t_f - 2 t).
+\end{aligned}
+\label{eq:qd_nghi}
+\end{equation}
+
+\paragraph{Vị trí:} Khi $\Delta\theta \neq 0$, trong khoảng $0 < t < t_f$ tốc độ luôn cùng dấu với $\Delta\theta$. Góc khớp đi một chiều từ $\theta_0$ đến $\theta_f$, không vượt ra ngoài hai giá trị này.
+
+\paragraph{Tốc độ lớn nhất:} Cho $\ddot\theta = 0$ được $t = t_f/2$, tại đó
+\begin{equation}
+   |\dot\theta|_{\max} = \frac{3 |\Delta\theta|}{2 t_f}.
+   \label{eq:qd_vmax}
+\end{equation}
+
+\paragraph{Gia tốc lớn nhất:} Gia tốc là hàm bậc nhất của $t$ nên có độ lớn lớn nhất ở hai đầu:
+\begin{equation}
+   |\ddot\theta|_{\max} = \frac{6 |\Delta\theta|}{t_f^2}.
+   \label{eq:qd_amax}
+\end{equation}
+Khi $\Delta\theta \neq 0$, gia tốc khác $0$ ngay tại $t = 0$ và $t = t_f$, nghĩa là thay đổi đột ngột khi khớp bắt đầu chuyển động và khi dừng. Đây là hạn chế của quỹ đạo bậc 3.
+
+\paragraph{Ví dụ \cite[slide~121]{bai_giang_robot}:} Một khớp đang đứng yên ở $15^\circ$ quay đến $75^\circ$ trong $3\ \text{s}$ rồi dừng. Theo~\eqref{eq:qd_he_so}:
+\begin{equation}
+\begin{aligned}
+   a_0 &= 15^\circ, \qquad a_1 = 0, \\
+   a_2 &= \frac{3}{3^2} (75^\circ - 15^\circ) = 20^\circ/\text{s}^2, \\
+   a_3 &= -\frac{2}{3^3} (75^\circ - 15^\circ) \approx -4{,}44^\circ/\text{s}^3.
+\end{aligned}
+\label{eq:qd_vi_du_a}
+\end{equation}
+Quỹ đạo của khớp, tính bằng độ và giây, là
+\begin{equation}
+\begin{aligned}
+   \theta(t) &\approx 15 + 20 t^2 - 4{,}44 t^3, \\
+   \dot\theta(t) &\approx 40 t - 13{,}33 t^2, \\
+   \ddot\theta(t) &\approx 40 - 26{,}67 t.
+\end{aligned}
+\label{eq:qd_vi_du}
+\end{equation}
+Hình~\ref{fig:qd_vi_du} vẽ ba hàm này. Tốc độ lớn nhất là $30^\circ/\text{s}$ tại $t = 1{,}5\ \text{s}$, gia tốc lớn nhất là $40^\circ/\text{s}^2$ ở hai đầu, đúng với~\eqref{eq:qd_vmax} và~\eqref{eq:qd_amax}.
+
+\begin{figure}[H]
+   \centering
+   \begin{tikzpicture}[x=13mm, y=0.44444mm, line width=0.7pt]
+      \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=15] (3,90);
+      \draw (0,0) rectangle (3,90);
+      \foreach \x in {0,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+      \foreach \y in {0,15,30,45,60,75,90} \node[left, font=\small] at (0,\y) {$\y$};
+      \node[below, font=\small, yshift=-5mm] at (1.5,0) {$t$ (s)};
+      \node[above, font=\small] at (1.5,90) {Góc khớp (độ)};
+      \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,15.000) (0.15,15.435) (0.30,16.680) (0.45,18.645) (0.60,21.240) (0.75,24.375) (0.90,27.960) (1.05,31.905) (1.20,36.120) (1.35,40.515) (1.50,45.000) (1.65,49.485) (1.80,53.880) (1.95,58.095) (2.10,62.040) (2.25,65.625) (2.40,68.760) (2.55,71.355) (2.70,73.320) (2.85,74.565) (3.00,75.000)};
+   \end{tikzpicture}\hfill
+   \begin{tikzpicture}[x=13mm, y=1.11111mm, line width=0.7pt]
+      \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=6] (3,36);
+      \draw (0,0) rectangle (3,36);
+      \foreach \x in {0,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+      \foreach \y in {0,6,12,18,24,30,36} \node[left, font=\small] at (0,\y) {$\y$};
+      \node[below, font=\small, yshift=-5mm] at (1.5,0) {$t$ (s)};
+      \node[above, font=\small] at (1.5,36) {Tốc độ (độ/s)};
+      \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,0.000) (0.15,5.700) (0.30,10.800) (0.45,15.300) (0.60,19.200) (0.75,22.500) (0.90,25.200) (1.05,27.300) (1.20,28.800) (1.35,29.700) (1.50,30.000) (1.65,29.700) (1.80,28.800) (1.95,27.300) (2.10,25.200) (2.25,22.500) (2.40,19.200) (2.55,15.300) (2.70,10.800) (2.85,5.700) (3.00,0.000)};
+   \end{tikzpicture}\hfill
+   \begin{tikzpicture}[x=13mm, y=0.44444mm, line width=0.7pt]
+      \draw[gray!40, line width=0.4pt] (0,-45) grid[xstep=0.5, ystep=15] (3,45);
+      \draw (0,-45) rectangle (3,45);
+      \draw (0,0) -- (3,0);
+      \foreach \x in {0,1,2,3} \node[below, font=\small] at (\x,-45) {$\x$};
+      \foreach \y in {-45,-30,-15,0,15,30,45} \node[left, font=\small] at (0,\y) {$\y$};
+      \node[below, font=\small, yshift=-5mm] at (1.5,-45) {$t$ (s)};
+      \node[above, font=\small] at (1.5,45) {Gia tốc (độ/s$^2$)};
+      \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,40.000) (0.15,36.000) (0.30,32.000) (0.45,28.000) (0.60,24.000) (0.75,20.000) (0.90,16.000) (1.05,12.000) (1.20,8.000) (1.35,4.000) (1.50,0.000) (1.65,-4.000) (1.80,-8.000) (1.95,-12.000) (2.10,-16.000) (2.25,-20.000) (2.40,-24.000) (2.55,-28.000) (2.70,-32.000) (2.85,-36.000) (3.00,-40.000)};
+   \end{tikzpicture}
+   \caption{Góc khớp, tốc độ và gia tốc của quỹ đạo bậc 3 từ $15^\circ$ đến $75^\circ$ trong $3\ \text{s}$}
+   \label{fig:qd_vi_du}
+\end{figure}
+
+\subsection{Áp dụng cho sáu khớp của robot}
+
+Với robot sáu khớp, mỗi khớp $i$ có góc đầu $\theta_{i0}$, góc cuối $\theta_{if}$ và $\Delta\theta_i = \theta_{if} - \theta_{i0}$. Các khớp dùng chung thời gian $t_f$ để cùng bắt đầu và cùng dừng. Khi các khớp đứng yên ở hai đầu, theo~\eqref{eq:qd_nghi}:
+\begin{equation}
+   \theta_i(t) = \theta_{i0} + \Delta\theta_i \left( 3\frac{t^2}{t_f^2} - 2\frac{t^3}{t_f^3} \right), \qquad i = 1, 2, \dots, 6.
+   \label{eq:qd_6khop}
+\end{equation}
+
+Tốc độ lớn nhất của khớp $i$ không được vượt tốc độ cho phép $\dot\theta_{i,cp}$ trong Bảng~\ref{tab:pham_vi} (các khớp $1$ đến $6$ ứng với các trục S, L, U, R, B, T). Từ~\eqref{eq:qd_vmax} suy ra điều kiện của thời gian chuyển động:
+\begin{equation}
+   \frac{3 |\Delta\theta_i|}{2 t_f} \leq \dot\theta_{i,cp} \ \ \forall i
+   \quad\Rightarrow\quad
+   t_f \geq t_{f,\min} = \max_{i = 1, \dots, 6} \frac{3 |\Delta\theta_i|}{2 \dot\theta_{i,cp}}.
+   \label{eq:qd_tf_min}
+\end{equation}
+Khớp cho giá trị lớn nhất trong~\eqref{eq:qd_tf_min} quyết định thời gian của cả robot. Các khớp còn lại không vượt tốc độ cho phép của chúng. Điều kiện này chỉ xét tốc độ của từng khớp. Theo hãng, tốc độ tối đa thực tế còn phụ thuộc kiểu chuyển động và tải ở cổ tay \cite[tr.~61]{yaskawa_manual}.
+
+\subsection{Quỹ đạo bậc 3 đi qua một điểm trung gian}
+
+Khi cần tránh vật cản, có thể cho quỹ đạo đi qua một điểm trung gian \cite[slide~118]{bai_giang_robot}. Ở đây khớp đi qua đúng góc trung gian $\theta_v$ mà không dừng lại. Ghép hai đường bậc 3, mỗi đường có thời gian tính lại từ $t = 0$ \cite[slide~127]{bai_giang_robot}:
+\begin{equation}
+\begin{aligned}
+   \text{đoạn 1:}\quad \theta(t) &= a_{10} + a_{11} t + a_{12} t^2 + a_{13} t^3, \qquad 0 \leq t \leq t_{f1}, \\
+   \text{đoạn 2:}\quad \theta(t) &= a_{20} + a_{21} t + a_{22} t^2 + a_{23} t^3, \qquad 0 \leq t \leq t_{f2}.
+\end{aligned}
+\label{eq:qd_tg_dang}
+\end{equation}
+Khớp đứng yên ở hai đầu, tốc độ và gia tốc liên tục tại điểm trung gian. Tám hệ số được xác định từ tám điều kiện \cite[slide~128]{bai_giang_robot}:
+\begin{equation}
+\begin{aligned}
+   \text{vị trí:}\quad & a_{10} = \theta_0, \qquad a_{10} + a_{11} t_{f1} + a_{12} t_{f1}^2 + a_{13} t_{f1}^3 = \theta_v, \\
+   & a_{20} = \theta_v, \qquad a_{20} + a_{21} t_{f2} + a_{22} t_{f2}^2 + a_{23} t_{f2}^3 = \theta_f, \\
+   \text{tốc độ ở hai đầu:}\quad & a_{11} = 0, \qquad a_{21} + 2 a_{22} t_{f2} + 3 a_{23} t_{f2}^2 = 0, \\
+   \text{tốc độ tại } \theta_v\text{:}\quad & a_{11} + 2 a_{12} t_{f1} + 3 a_{13} t_{f1}^2 = a_{21}, \\
+   \text{gia tốc tại } \theta_v\text{:}\quad & 2 a_{12} + 6 a_{13} t_{f1} = 2 a_{22}.
+\end{aligned}
+\label{eq:qd_tg_he}
+\end{equation}
+Khi chọn hai đoạn có thời gian bằng nhau, $t_{f1} = t_{f2} = t_f$ (cả chuyển động kéo dài $2 t_f$), nghiệm của hệ là \cite[slide~129]{bai_giang_robot}
+\begin{equation}
+\begin{aligned}
+   a_{10} &= \theta_0, & a_{20} &= \theta_v, \\
+   a_{11} &= 0, & a_{21} &= \frac{3 (\theta_f - \theta_0)}{4 t_f}, \\
+   a_{12} &= \frac{12 \theta_v - 3 \theta_f - 9 \theta_0}{4 t_f^2}, & a_{22} &= \frac{-12 \theta_v + 6 (\theta_f + \theta_0)}{4 t_f^2}, \\
+   a_{13} &= \frac{-8 \theta_v + 3 \theta_f + 5 \theta_0}{4 t_f^3}, & a_{23} &= \frac{8 \theta_v - 5 \theta_f - 3 \theta_0}{4 t_f^3}.
+\end{aligned}
+\label{eq:qd_tg_he_so}
+\end{equation}
+
+Tốc độ tại $\theta_v$ nói chung khác $0$ nên không dùng được~\eqref{eq:qd_vmax} và~\eqref{eq:qd_tf_min}. Góc khớp cũng có thể vượt ra ngoài khoảng giữa $\theta_0$ và $\theta_f$. Vì vậy, với quỹ đạo qua điểm trung gian, phải tìm giá trị lớn nhất, nhỏ nhất của góc và tốc độ trên từng đoạn rồi mới so với giới hạn khớp. Riêng cận dưới của $\theta_3$ phụ thuộc $\theta_2$ (Bảng~\ref{tab:gioi_han_bien_khop}) nên phải kiểm tra tại từng thời điểm. Với robot sáu khớp, các khớp phải dùng chung $t_{f1}, t_{f2}$ để cùng đi qua điểm trung gian.
+
+\section{Thiết kế quỹ đạo và kiểm tra ràng buộc tốc độ khớp}
+
+\subsection{Chọn điểm đầu và điểm cuối}
+
+Robot đi từ điểm A đến điểm B rồi dừng. Điểm A là tư thế tham chiếu $\boldsymbol{\theta}_0$ của hãng. Điểm B là vị trí, hướng đã dùng trong ví dụ số của Chương~4. Vị trí (mm) và hướng (độ) của mặt bích tại hai điểm là
+\begin{equation}
+\begin{aligned}
+   \mathbf{X}_A &= \begin{bmatrix} 1180 & 0 & 1501{,}3 & -90 & 0 & -90 \end{bmatrix}^T, \\
+   \mathbf{X}_B &= \begin{bmatrix} 1454{,}986 & 661{,}436 & 1776{,}139 & -37{,}5338 & 30{,}3119 & -77{,}2018 \end{bmatrix}^T.
+\end{aligned}
+\label{eq:qd_XA_XB}
+\end{equation}
+Hai điểm được đổi sang góc khớp bằng động học đảo ở Chương~4. Tại A, chọn nghiệm trùng với tư thế tham chiếu. Tại B có năm nghiệm nằm trong giới hạn khớp (Bảng~\ref{tab:ik_nghiem}), chọn nghiệm gần tư thế tại A nhất để các khớp phải quay ít:
+\begin{equation}
+\begin{aligned}
+   \mathbf{Q}_A &= \begin{bmatrix} 0^\circ & 90^\circ & 0^\circ & 90^\circ & 0^\circ & 0^\circ \end{bmatrix}^T, \\
+   \mathbf{Q}_B &= \begin{bmatrix} 30^\circ & 60^\circ & 45^\circ & 30^\circ & 60^\circ & 45^\circ \end{bmatrix}^T.
+\end{aligned}
+\label{eq:qd_QA_QB}
+\end{equation}
+
+\subsection{Chọn thời gian chuyển động}
+
+Thời gian nhỏ nhất của từng khớp tính theo~\eqref{eq:qd_tf_min} với tốc độ cho phép trong Bảng~\ref{tab:pham_vi}, kết quả cho trong Bảng~\ref{tab:qd_tf}.
+
+\begin{table}[H]
+   \centering
+   \caption{Thời gian chuyển động nhỏ nhất của từng khớp}
+   \label{tab:qd_tf}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,1.4cm] *{5}{X[c,m]}},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Khớp $i$ & $\theta_{i0}$ ($^\circ$) & $\theta_{if}$ ($^\circ$) & $\Delta\theta_i$ ($^\circ$) & $\dot\theta_{i,cp}$ ($^\circ$/s) & $\dfrac{3|\Delta\theta_i|}{2\dot\theta_{i,cp}}$ (s) \\
+      1 & $0$ & $30$ & $30$ & $120$ & $0{,}375$ \\
+      2 & $90$ & $60$ & $-30$ & $120$ & $0{,}375$ \\
+      3 & $0$ & $45$ & $45$ & $125$ & $0{,}540$ \\
+      4 & $90$ & $30$ & $-60$ & $360$ & $0{,}250$ \\
+      5 & $0$ & $60$ & $60$ & $360$ & $0{,}250$ \\
+      6 & $0$ & $45$ & $45$ & $360$ & $0{,}188$ \\
+   \end{tblr}
+\end{table}
+
+Khớp 3 (trục U) cần nhiều thời gian nhất nên $t_{f,\min} = 0{,}54\ \text{s}$. Nếu chạy với thời gian này, gia tốc lớn nhất của khớp 3 theo~\eqref{eq:qd_amax} là $926^\circ/\text{s}^2$, của khớp 4 và khớp 5 là $1235^\circ/\text{s}^2$. Tài liệu của hãng không cho giới hạn gia tốc của từng khớp nên không kiểm tra được giá trị này có phù hợp hay không. Vì vậy báo cáo chọn thời gian dài hơn:
+\begin{equation}
+   t_f = 2\ \text{s} > t_{f,\min} = 0{,}54\ \text{s}.
+   \label{eq:qd_tf_chon}
+\end{equation}
+Theo~\eqref{eq:qd_vmax} và~\eqref{eq:qd_amax}, tốc độ tỉ lệ nghịch với $t_f$ còn gia tốc tỉ lệ nghịch với $t_f^2$, nên tăng $t_f$ làm giảm gia tốc nhanh hơn. Với $t_f = 2\ \text{s}$, gia tốc lớn nhất của khớp 3 còn $67{,}5^\circ/\text{s}^2$, của khớp 4 và khớp 5 còn $90^\circ/\text{s}^2$.
+
+\subsection{Phương trình quỹ đạo của các khớp}
+
+Thay $t_f = 2\ \text{s}$ và $\Delta\theta_i$ vào~\eqref{eq:qd_6khop}, với $\theta_i$ tính bằng độ, $t$ tính bằng giây và $0 \leq t \leq 2$:
+\begin{equation}
+\begin{aligned}
+   \theta_1(t) &= 22{,}5 t^2 - 7{,}5 t^3, & \theta_4(t) &= 90 - 45 t^2 + 15 t^3, \\
+   \theta_2(t) &= 90 - 22{,}5 t^2 + 7{,}5 t^3, & \theta_5(t) &= 45 t^2 - 15 t^3, \\
+   \theta_3(t) &= 33{,}75 t^2 - 11{,}25 t^3, & \theta_6(t) &= 33{,}75 t^2 - 11{,}25 t^3.
+\end{aligned}
+\label{eq:qd_sau_ham}
+\end{equation}
+Đạo hàm theo thời gian được tốc độ và gia tốc, ví dụ với khớp 3: $\dot\theta_3(t) = 67{,}5 t - 33{,}75 t^2$ và $\ddot\theta_3(t) = 67{,}5 - 67{,}5 t$.
+
+\subsection{Kiểm tra ràng buộc}
+\label{sec:qd_rang_buoc}
+
+\paragraph{Tốc độ:} Bảng~\ref{tab:qd_toc_do} so tốc độ lớn nhất của từng khớp, đạt tại $t = 1\ \text{s}$, với tốc độ cho phép. Tất cả các khớp đều đạt, khớp 3 có tỉ lệ cao nhất là $27\%$.
+
+\begin{table}[H]
+   \centering
+   \caption{Tốc độ và gia tốc lớn nhất của các khớp với $t_f = 2\ \text{s}$}
+   \label{tab:qd_toc_do}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,1.4cm] *{4}{X[c,m]} Q[c,m,1.8cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Khớp $i$ & $|\dot\theta_i|_{\max}$ ($^\circ$/s) & $\dot\theta_{i,cp}$ ($^\circ$/s) & Tỉ lệ (\%) & $|\ddot\theta_i|_{\max}$ ($^\circ$/s$^2$) & Tốc độ \\
+      1 & $22{,}5$ & $120$ & $18{,}75$ & $45$ & đạt \\
+      2 & $22{,}5$ & $120$ & $18{,}75$ & $45$ & đạt \\
+      3 & $33{,}75$ & $125$ & $27{,}00$ & $67{,}5$ & đạt \\
+      4 & $45$ & $360$ & $12{,}50$ & $90$ & đạt \\
+      5 & $45$ & $360$ & $12{,}50$ & $90$ & đạt \\
+      6 & $33{,}75$ & $360$ & $9{,}38$ & $67{,}5$ & đạt \\
+   \end{tblr}
+\end{table}
+
+\paragraph{Tốc độ dài:} Hãng còn cho tốc độ dài tối đa $2{,}0\ \text{m/s}$ (Bảng~\ref{tab:thong_so}) nhưng không ghi rõ tính cho điểm nào. Báo cáo tính cho tâm mặt bích $E$ bằng ma trận Jacoby ở Chương~3. Với $t_f = 2\ \text{s}$, tốc độ lớn nhất của $E$ là $0{,}60\ \text{m/s}$, đạt yêu cầu. Nếu chạy với $t_{f,\min} = 0{,}54\ \text{s}$, tốc độ này là $2{,}23\ \text{m/s}$, vượt mức $2{,}0\ \text{m/s}$ dù từng khớp vẫn đạt.
+
+\paragraph{Góc khớp:} Mỗi góc chỉ thay đổi giữa giá trị đầu và giá trị cuối. Với các giới hạn cố định trong Bảng~\ref{tab:gioi_han_bien_khop}, chỉ cần kiểm tra hai đầu. Riêng cận dưới của $\theta_3$ thay đổi theo $\theta_2$, nên phải xét cả quỹ đạo:
+\begin{equation}
+   \theta_3(t) \geq U_{\min}\big(L(t)\big), \qquad L(t) = 90^\circ - \theta_2(t), \qquad 0 \leq t \leq t_f.
+   \label{eq:qd_gioi_han_U}
+\end{equation}
+Theo~\eqref{eq:qd_6khop}, các khớp có chung một hàm thời gian nên điểm $(L;\ U)$ di chuyển trên đoạn thẳng nối hai đầu. Đường $U_{\min}(L)$ gồm hai đoạn thẳng có độ dốc tăng dần, từ $6/95$ lên $59/100$, nên là hàm lồi và miền cho phép nằm phía trên nó là miền lồi. Do đó, khi hai đầu nằm trong giới hạn thì mọi điểm của quỹ đạo cũng nằm trong giới hạn. Ở đây, tại A có $\theta_3 = 0^\circ$ so với $U_{\min}(0^\circ) = -60{,}9^\circ$, tại B có $\theta_3 = 45^\circ$ so với $U_{\min}(30^\circ) = -59^\circ$. Các góc còn lại đều nằm trong giới hạn, vậy quỹ đạo đạt yêu cầu.
 
 \section{Mô phỏng và đồ thị kết quả trên MATLAB}
-% Đồ thị góc khớp, vận tốc góc, gia tốc góc và quỹ đạo điểm đầu công tác trong không gian 3D
+
+\subsection{Cấu trúc chương trình}
+
+Chương trình nhận hai điểm A, B và thời gian $t_f$ do người dùng nhập. Hai điểm có thể cho bằng sáu góc khớp hoặc bằng vị trí, hướng của mặt bích. Các tệp cho trong Bảng~\ref{tab:tep_qd}. Thông số robot, động học thuận, ma trận Jacoby và động học đảo dùng lại các tệp của Chương~2, 3 và 4.
+
+\begin{table}[H]
+   \centering
+   \caption{Các tệp của chương trình thiết kế quỹ đạo}
+   \label{tab:tep_qd}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[l,m,5.4cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.68cm}
+   }
+      Tệp & Chức năng \\
+      \texttt{chuong\_trinh\_quy\_dao.m} & Chương trình chính: nhập dữ liệu, hiển thị kết quả \\
+      \texttt{quy\_dao\_bac3.m} & Tính hệ số, góc, tốc độ, gia tốc của quỹ đạo bậc 3 \\
+      \texttt{rang\_buoc\_quy\_dao.m} & Tính thời gian nhỏ nhất, kiểm tra tốc độ và góc khớp \\
+      \texttt{ve\_quy\_dao.m} & Vẽ đồ thị của sáu khớp và đường đi của mặt bích \\
+      \texttt{kiem\_tra\_quy\_dao.m} & Kiểm chứng chương trình \\
+   \end{tblr}
+\end{table}
+
+Chương trình chính thực hiện các bước sau:
+\begin{enumerate}
+   \item Nếu A, B cho bằng vị trí, hướng thì giải động học đảo. Tại A chọn nghiệm gần tư thế tham chiếu nhất, tại B chọn nghiệm gần tư thế tại A nhất.
+   \item Tính $t_{f,\min}$, so $t_f$ với giá trị này và so các góc với giới hạn khớp. Nếu không đạt, chương trình vẫn tính nhưng có cảnh báo.
+   \item Tính $\theta_i(t), \dot\theta_i(t), \ddot\theta_i(t)$ tại 201 thời điểm cách đều.
+   \item Tính vị trí và tốc độ dài của mặt bích tại các thời điểm đó, so với $2{,}0\ \text{m/s}$ (vượt thì có cảnh báo), hiển thị kết quả và vẽ đồ thị.
+\end{enumerate}
+
+\subsection{Mã nguồn phần tính toán}
+
+Đoạn mã~\ref{lst:quy_dao_bac3} tính quỹ đạo theo~\eqref{eq:qd_bac3} và~\eqref{eq:qd_he_so} cho các khớp cùng lúc. Đoạn mã~\ref{lst:rang_buoc} kiểm tra ràng buộc theo~\eqref{eq:qd_vmax}, \eqref{eq:qd_amax}, \eqref{eq:qd_tf_min} và giới hạn góc ở Mục~\ref{sec:qd_rang_buoc}.
+
+% Hai doan ma dat canh nhau, khong tach trang
+\begin{figure}[!htb]
+   \singlespacing
+   \begin{minipage}[t]{0.49\textwidth}
+      \captionsetup{justification=raggedright, singlelinecheck=false}
+      \captionof{lstlisting}{Quỹ đạo bậc 3 giữa hai điểm (\texttt{quy\_dao\_bac3.m})}
+      \label{lst:quy_dao_bac3}
+      \begin{lrbox}{\hopma}
+      \begin{minipage}[t][12.4cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\begin{lstlisting}[style=haicot]
+function [q, dq, ddq, a] = ...
+    quy_dao_bac3(t, q0, qf, tf, w0, wf)
+%QUY_DAO_BAC3  Quy dao bac 3 giua hai diem
+%  Dau vao:
+%    t      : cac thoi diem (s), 0 <= t <= tf
+%    q0, qf : goc dau, goc cuoi, 1xn (rad)
+%    tf     : thoi gian chuyen dong (s)
+%    w0, wf : toc do dau, cuoi, 1xn (rad/s),
+%             bo trong thi bang 0
+%  Dau ra (moi hang mot thoi diem):
+%    q, dq, ddq : goc (rad), toc do (rad/s),
+%                 gia toc (rad/s^2)
+%    a : 4xn, cac hang la a0, a1, a2, a3
+
+if nargin < 5 || isempty(w0), w0 = 0*q0; end
+if nargin < 6 || isempty(wf), wf = 0*q0; end
+if ~(isfinite(tf) && tf > 0)
+    error('Thoi gian tf phai duong.');
+end
+
+% He so tu bon dieu kien bien
+D = qf - q0;
+a = [q0;
+     w0;
+     3*D/tf^2 - 2*w0/tf - wf/tf;
+     -2*D/tf^3 + (wf + w0)/tf^2];
+
+% Gia tri tai cac thoi diem t
+t = t(:);
+k1 = ones(size(t));
+k0 = zeros(size(t));
+q   = [k1,  t,   t.^2,  t.^3]*a;
+dq  = [k0, k1,    2*t, 3*t.^2]*a;
+ddq = [k0, k0,   2*k1,    6*t]*a;
+end
+\end{lstlisting}
+      \end{minipage}
+      \end{lrbox}
+      \fbox{\usebox{\hopma}}
+   \end{minipage}\hfill
+   \begin{minipage}[t]{0.49\textwidth}
+      \captionsetup{justification=raggedright, singlelinecheck=false}
+      \captionof{lstlisting}{Kiểm tra ràng buộc (\texttt{rang\_buoc\_quy\_dao.m})}
+      \label{lst:rang_buoc}
+      \begin{lrbox}{\hopma}
+      \begin{minipage}[t][12.4cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\begin{lstlisting}[style=haicot]
+function r = rang_buoc_quy_dao(q0, qf, tf, p)
+%RANG_BUOC_QUY_DAO  Gioi han goc va toc do cua
+%  quy dao bac 3 dung o hai dau
+%  Dau vao:
+%    q0, qf : goc dau, goc cuoi, 1x6 (rad)
+%    tf     : thoi gian chuyen dong (s)
+%    p      : thong so, tu thong_so_mpx2600
+%  Dau ra: r.w_cp   toc do cho phep (rad/s)
+%          r.t_i    thoi gian nho nhat cua khop
+%          r.tf_min thoi gian nho nhat (s)
+%          r.w_max  toc do lon nhat (rad/s)
+%          r.g_max  gia toc lon nhat (rad/s^2)
+%          r.goc, r.toc_do  true neu dat
+
+% Toc do cho phep: [M] tr.61, Table 5-1
+r.w_cp = [120, 120, 125, ...
+    360, 360, 360]*pi/180;
+
+D = abs(qf - q0);
+r.t_i = 3*D./(2*r.w_cp);
+r.tf_min = max(r.t_i);
+r.w_max = 3*D/(2*tf);
+r.g_max = 6*D/tf^2;
+
+% Hai dau nam trong gioi han thi ca quy dao
+% nam trong gioi han
+s = 1e-6;
+r.goc = true(1, 6);
+for q = [q0; qf].'
+    q = q.';
+    r.goc = r.goc & q <= p.theta_max + s ...
+        & q >= p.theta_min(q) - s;
+end
+r.toc_do = r.w_max <= r.w_cp*(1 + 1e-9);
+end
+\end{lstlisting}
+      \end{minipage}
+      \end{lrbox}
+      \fbox{\usebox{\hopma}}
+   \end{minipage}
+\vspace{-8mm}
+\end{figure}
+
+\subsection{Kết quả chạy chương trình}
+
+Đoạn mã~\ref{lst:ket_qua_qd} là nội dung hiển thị khi nhập $\mathbf{X}_A$, $\mathbf{X}_B$ ở~\eqref{eq:qd_XA_XB} và $t_f = 2\ \text{s}$. Các hệ số, tốc độ và gia tốc trùng với~\eqref{eq:qd_sau_ham} và Bảng~\ref{tab:qd_toc_do}.
+
+\noindent\begin{minipage}{\textwidth}\singlespacing
+\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_quy\_dao.m} (chạy trên GNU Octave 11.3)}, label={lst:ket_qua_qd}, basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true]
+Khop  Goc dau  Goc cuoi     Delta   t_min (s)  Gioi han goc
+  1      0.00     30.00     30.00      0.375   dat
+  2     90.00     60.00    -30.00      0.375   dat
+  3      0.00     45.00     45.00      0.540   dat
+  4     90.00     30.00    -60.00      0.250   dat
+  5      0.00     60.00     60.00      0.250   dat
+  6      0.00     45.00     45.00      0.188   dat
+Thoi gian nho nhat: 0.540 s, thoi gian chon: tf = 2.000 s
+
+theta(t) = a0 + a2*t^2 + a3*t^3 (do, s); toc do (do/s), gia toc (do/s^2)
+Khop       a0        a2        a3   Toc do max  Cho phep    Ti le  Gia toc max
+  1      0.00     22.50     -7.50        22.50       120   18.75%        45.00
+  2     90.00    -22.50      7.50        22.50       120   18.75%        45.00
+  3      0.00     33.75    -11.25        33.75       125   27.00%        67.50
+  4     90.00    -45.00     15.00        45.00       360   12.50%        90.00
+  5      0.00     45.00    -15.00        45.00       360   12.50%        90.00
+  6      0.00     33.75    -11.25        33.75       360    9.38%        67.50
+
+ t (s)   theta1   theta2   theta3   theta4   theta5   theta6    xE (mm)  yE (mm)  zE (mm)
+ 0.000     0.00    90.00     0.00    90.00     0.00     0.00     1180.0      0.0   1501.3
+ 0.400     3.12    86.88     4.68    83.76     6.24     4.68     1235.5     45.0   1533.5
+ 0.800    10.56    79.44    15.84    68.88    21.12    15.84     1349.9    177.7   1609.9
+ 1.200    19.44    70.56    29.16    51.12    38.88    29.16     1439.0    379.1   1695.3
+ 1.600    26.88    63.12    40.32    36.24    53.76    40.32     1461.5    574.9   1755.6
+ 2.000    30.00    60.00    45.00    30.00    60.00    45.00     1455.0    661.4   1776.1
+Quang duong cua E: 803.1 mm, khoang cach thang AB: 767.2 mm, toc do lon nhat cua E: 0.60 m/s
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Đồ thị kết quả}
+
+Hình~\ref{fig:qd_sau_khop} là góc, tốc độ và gia tốc của sáu khớp. Các khớp cùng bắt đầu và cùng dừng sau $2\ \text{s}$. Góc khớp thay đổi trơn từ giá trị đầu đến giá trị cuối. Tốc độ là đường bậc 2, bằng $0$ ở hai đầu và lớn nhất tại $t = 1\ \text{s}$. Gia tốc là đường thẳng, đổi dấu tại $t = 1\ \text{s}$ và khác $0$ ở hai đầu. Hình~\ref{fig:qd_sau_khop} và Hình~\ref{fig:qd_duong_di} được vẽ lại từ số liệu của chương trình.
+
+\begin{figure}[!htb]
+   \centering
+   \begin{tikzpicture}[line width=0.7pt]
+      \begin{scope}[shift={(0.0mm,0.0mm)}, x=29mm, y=0.3300mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=20] (2,100);
+         \draw (0,0) rectangle (2,100);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/0, 20/20, 40/40, 60/60, 80/80, 100/100} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,50.0) {Góc (độ)};
+         \draw[blue!75!black, line width=1.1pt] ([yshift=4mm]0.12,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_1$};
+         \draw[orange!90!black, dashed, line width=1.1pt] ([yshift=4mm]0.77,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_2$};
+         \draw[green!45!black, densely dotted, line width=1.1pt] ([yshift=4mm]1.42,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_3$};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,0.000) (0.10,0.217) (0.20,0.840) (0.30,1.823) (0.40,3.120) (0.50,4.688) (0.60,6.480) (0.70,8.453) (0.80,10.560) (0.90,12.758) (1.00,15.000) (1.10,17.242) (1.20,19.440) (1.30,21.547) (1.40,23.520) (1.50,25.312) (1.60,26.880) (1.70,28.177) (1.80,29.160) (1.90,29.782) (2.00,30.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,90.000) (0.10,89.782) (0.20,89.160) (0.30,88.177) (0.40,86.880) (0.50,85.312) (0.60,83.520) (0.70,81.547) (0.80,79.440) (0.90,77.243) (1.00,75.000) (1.10,72.757) (1.20,70.560) (1.30,68.453) (1.40,66.480) (1.50,64.688) (1.60,63.120) (1.70,61.822) (1.80,60.840) (1.90,60.218) (2.00,60.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,0.000) (0.10,0.326) (0.20,1.260) (0.30,2.734) (0.40,4.680) (0.50,7.031) (0.60,9.720) (0.70,12.679) (0.80,15.840) (0.90,19.136) (1.00,22.500) (1.10,25.864) (1.20,29.160) (1.30,32.321) (1.40,35.280) (1.50,37.969) (1.60,40.320) (1.70,42.266) (1.80,43.740) (1.90,44.674) (2.00,45.000)};
+      \end{scope}
+      \begin{scope}[shift={(80.0mm,0.0mm)}, x=29mm, y=0.3300mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=20] (2,100);
+         \draw (0,0) rectangle (2,100);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/0, 20/20, 40/40, 60/60, 80/80, 100/100} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,50.0) {Góc (độ)};
+         \draw[blue!75!black, line width=1.1pt] ([yshift=4mm]0.12,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_4$};
+         \draw[orange!90!black, dashed, line width=1.1pt] ([yshift=4mm]0.77,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_5$};
+         \draw[green!45!black, densely dotted, line width=1.1pt] ([yshift=4mm]1.42,100) -- ++(7mm,0) node[right, black, font=\small] {$\theta_6$};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,90.000) (0.10,89.565) (0.20,88.320) (0.30,86.355) (0.40,83.760) (0.50,80.625) (0.60,77.040) (0.70,73.095) (0.80,68.880) (0.90,64.485) (1.00,60.000) (1.10,55.515) (1.20,51.120) (1.30,46.905) (1.40,42.960) (1.50,39.375) (1.60,36.240) (1.70,33.645) (1.80,31.680) (1.90,30.435) (2.00,30.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,0.000) (0.10,0.435) (0.20,1.680) (0.30,3.645) (0.40,6.240) (0.50,9.375) (0.60,12.960) (0.70,16.905) (0.80,21.120) (0.90,25.515) (1.00,30.000) (1.10,34.485) (1.20,38.880) (1.30,43.095) (1.40,47.040) (1.50,50.625) (1.60,53.760) (1.70,56.355) (1.80,58.320) (1.90,59.565) (2.00,60.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,0.000) (0.10,0.326) (0.20,1.260) (0.30,2.734) (0.40,4.680) (0.50,7.031) (0.60,9.720) (0.70,12.679) (0.80,15.840) (0.90,19.136) (1.00,22.500) (1.10,25.864) (1.20,29.160) (1.30,32.321) (1.40,35.280) (1.50,37.969) (1.60,40.320) (1.70,42.266) (1.80,43.740) (1.90,44.674) (2.00,45.000)};
+      \end{scope}
+      \begin{scope}[shift={(0.0mm,-45.0mm)}, x=29mm, y=0.3300mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=25] (2,100);
+         \draw (0,0) rectangle (2,100);
+         \draw (0,50) -- (2,50);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-50, 25/-25, 50/0, 75/25, 100/50} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,50.0) {Tốc độ (độ/s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,54.275) (0.20,58.100) (0.30,61.475) (0.40,64.400) (0.50,66.875) (0.60,68.900) (0.70,70.475) (0.80,71.600) (0.90,72.275) (1.00,72.500) (1.10,72.275) (1.20,71.600) (1.30,70.475) (1.40,68.900) (1.50,66.875) (1.60,64.400) (1.70,61.475) (1.80,58.100) (1.90,54.275) (2.00,50.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,45.725) (0.20,41.900) (0.30,38.525) (0.40,35.600) (0.50,33.125) (0.60,31.100) (0.70,29.525) (0.80,28.400) (0.90,27.725) (1.00,27.500) (1.10,27.725) (1.20,28.400) (1.30,29.525) (1.40,31.100) (1.50,33.125) (1.60,35.600) (1.70,38.525) (1.80,41.900) (1.90,45.725) (2.00,50.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,56.413) (0.20,62.150) (0.30,67.213) (0.40,71.600) (0.50,75.312) (0.60,78.350) (0.70,80.713) (0.80,82.400) (0.90,83.412) (1.00,83.750) (1.10,83.412) (1.20,82.400) (1.30,80.713) (1.40,78.350) (1.50,75.312) (1.60,71.600) (1.70,67.213) (1.80,62.150) (1.90,56.413) (2.00,50.000)};
+      \end{scope}
+      \begin{scope}[shift={(80.0mm,-45.0mm)}, x=29mm, y=0.3300mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=25] (2,100);
+         \draw (0,0) rectangle (2,100);
+         \draw (0,50) -- (2,50);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-50, 25/-25, 50/0, 75/25, 100/50} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,50.0) {Tốc độ (độ/s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,41.450) (0.20,33.800) (0.30,27.050) (0.40,21.200) (0.50,16.250) (0.60,12.200) (0.70,9.050) (0.80,6.800) (0.90,5.450) (1.00,5.000) (1.10,5.450) (1.20,6.800) (1.30,9.050) (1.40,12.200) (1.50,16.250) (1.60,21.200) (1.70,27.050) (1.80,33.800) (1.90,41.450) (2.00,50.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,58.550) (0.20,66.200) (0.30,72.950) (0.40,78.800) (0.50,83.750) (0.60,87.800) (0.70,90.950) (0.80,93.200) (0.90,94.550) (1.00,95.000) (1.10,94.550) (1.20,93.200) (1.30,90.950) (1.40,87.800) (1.50,83.750) (1.60,78.800) (1.70,72.950) (1.80,66.200) (1.90,58.550) (2.00,50.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,50.000) (0.10,56.413) (0.20,62.150) (0.30,67.213) (0.40,71.600) (0.50,75.312) (0.60,78.350) (0.70,80.713) (0.80,82.400) (0.90,83.412) (1.00,83.750) (1.10,83.412) (1.20,82.400) (1.30,80.713) (1.40,78.350) (1.50,75.312) (1.60,71.600) (1.70,67.213) (1.80,62.150) (1.90,56.413) (2.00,50.000)};
+      \end{scope}
+      \begin{scope}[shift={(0.0mm,-90.0mm)}, x=29mm, y=0.1650mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=50] (2,200);
+         \draw (0,0) rectangle (2,200);
+         \draw (0,100) -- (2,100);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-100, 50/-50, 100/0, 150/50, 200/100} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,100.0) {Gia tốc (độ/s$^2$)};
+         \node[below, font=\small, yshift=-4mm] at (1,0) {$t$ (s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,145.000) (0.10,140.500) (0.20,136.000) (0.30,131.500) (0.40,127.000) (0.50,122.500) (0.60,118.000) (0.70,113.500) (0.80,109.000) (0.90,104.500) (1.00,100.000) (1.10,95.500) (1.20,91.000) (1.30,86.500) (1.40,82.000) (1.50,77.500) (1.60,73.000) (1.70,68.500) (1.80,64.000) (1.90,59.500) (2.00,55.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,55.000) (0.10,59.500) (0.20,64.000) (0.30,68.500) (0.40,73.000) (0.50,77.500) (0.60,82.000) (0.70,86.500) (0.80,91.000) (0.90,95.500) (1.00,100.000) (1.10,104.500) (1.20,109.000) (1.30,113.500) (1.40,118.000) (1.50,122.500) (1.60,127.000) (1.70,131.500) (1.80,136.000) (1.90,140.500) (2.00,145.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,167.500) (0.10,160.750) (0.20,154.000) (0.30,147.250) (0.40,140.500) (0.50,133.750) (0.60,127.000) (0.70,120.250) (0.80,113.500) (0.90,106.750) (1.00,100.000) (1.10,93.250) (1.20,86.500) (1.30,79.750) (1.40,73.000) (1.50,66.250) (1.60,59.500) (1.70,52.750) (1.80,46.000) (1.90,39.250) (2.00,32.500)};
+      \end{scope}
+      \begin{scope}[shift={(80.0mm,-90.0mm)}, x=29mm, y=0.1650mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=50] (2,200);
+         \draw (0,0) rectangle (2,200);
+         \draw (0,100) -- (2,100);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-100, 50/-50, 100/0, 150/50, 200/100} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.42,100.0) {Gia tốc (độ/s$^2$)};
+         \node[below, font=\small, yshift=-4mm] at (1,0) {$t$ (s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,10.000) (0.10,19.000) (0.20,28.000) (0.30,37.000) (0.40,46.000) (0.50,55.000) (0.60,64.000) (0.70,73.000) (0.80,82.000) (0.90,91.000) (1.00,100.000) (1.10,109.000) (1.20,118.000) (1.30,127.000) (1.40,136.000) (1.50,145.000) (1.60,154.000) (1.70,163.000) (1.80,172.000) (1.90,181.000) (2.00,190.000)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,190.000) (0.10,181.000) (0.20,172.000) (0.30,163.000) (0.40,154.000) (0.50,145.000) (0.60,136.000) (0.70,127.000) (0.80,118.000) (0.90,109.000) (1.00,100.000) (1.10,91.000) (1.20,82.000) (1.30,73.000) (1.40,64.000) (1.50,55.000) (1.60,46.000) (1.70,37.000) (1.80,28.000) (1.90,19.000) (2.00,10.000)};
+         \draw[green!45!black, densely dotted, line width=1.1pt] plot coordinates {(0.00,167.500) (0.10,160.750) (0.20,154.000) (0.30,147.250) (0.40,140.500) (0.50,133.750) (0.60,127.000) (0.70,120.250) (0.80,113.500) (0.90,106.750) (1.00,100.000) (1.10,93.250) (1.20,86.500) (1.30,79.750) (1.40,73.000) (1.50,66.250) (1.60,59.500) (1.70,52.750) (1.80,46.000) (1.90,39.250) (2.00,32.500)};
+      \end{scope}
+   \end{tikzpicture}
+   \caption{Góc, tốc độ và gia tốc của sáu khớp khi đi từ A đến B trong $2\ \text{s}$}
+   \label{fig:qd_sau_khop}
+\end{figure}
+
+Hình~\ref{fig:qd_duong_di} vẽ đường đi của tâm mặt bích $E$, tính bằng động học thuận ở Chương~2. Các chấm trên đường đi cách nhau $0{,}2\ \text{s}$: ở hai đầu các chấm gần nhau vì robot chuyển động chậm, ở giữa các chấm cách xa nhau. Đường đi là một đường cong dài $803{,}1\ \text{mm}$, trong khi khoảng cách thẳng từ A đến B là $767{,}2\ \text{mm}$. Đường đi không thẳng nên cách này chỉ dùng để di chuyển giữa hai vị trí khi không có vật cản \cite[slide~118]{bai_giang_robot}; báo cáo chưa kiểm tra va chạm. Khi cần mặt bích đi theo một đường cho trước, ví dụ khi phun sơn, phải chia đường đó thành nhiều điểm và giải động học đảo cho từng điểm.
+
+\begin{figure}[!htb]
+   \centering
+   \begin{tikzpicture}[x=0.046mm, y=0.046mm, line width=0.7pt]
+      \draw[gray!45, line width=0.4pt] (0.0,0.0) -- (573.6,280.2);
+      \draw[gray!45, line width=0.4pt] (409.6,-98.1) -- (983.2,182.1);
+      \draw[gray!45, line width=0.4pt] (819.2,-196.2) -- (1392.7,84.0);
+      \draw[gray!45, line width=0.4pt] (1228.7,-294.3) -- (1802.3,-14.1);
+      \draw[gray!45, line width=0.4pt] (0.0,0.0) -- (1228.7,-294.3);
+      \draw[gray!45, line width=0.4pt] (286.8,140.1) -- (1515.5,-154.2);
+      \draw[gray!45, line width=0.4pt] (573.6,280.2) -- (1802.3,-14.1);
+      \node[below left, font=\footnotesize, inner sep=1pt] at (409.6,-98.1) {$500$};
+      \node[below left, font=\footnotesize, inner sep=1pt] at (819.2,-196.2) {$1\,000$};
+      \node[below left, font=\footnotesize, inner sep=1pt] at (1228.7,-294.3) {$1\,500$};
+      \node[below right, font=\footnotesize, inner sep=1pt] at (1515.5,-154.2) {$500$};
+      \node[below right, font=\footnotesize, inner sep=1pt] at (1802.3,-14.1) {$1\,000$};
+      \draw[-{Stealth[length=6pt]}, line width=0.5pt] (0,0) -- (1515.4,-362.9) node[below, font=\small] {$x_0$};
+      \draw[-{Stealth[length=6pt]}, line width=0.5pt] (0,0) -- (774.3,378.2) node[above, font=\small] {$y_0$};
+      \draw[-{Stealth[length=6pt]}, line width=0.5pt] (0,0) -- (0.0,1879.4) node[left, font=\small] {$z_0$};
+      \draw[gray, line width=0.4pt, densely dashed] (966.6,1179.3) -- (966.6,-231.5);
+      \draw[gray, line width=0.4pt, densely dashed] (1571.2,1568.9) -- (1571.2,-100.1);
+      \draw[gray, line width=0.6pt] plot coordinates {(966.6,-231.5) (971.5,-231.4) (985.7,-231.3) (1008.1,-230.8) (1037.9,-229.7) (1073.9,-227.9) (1115.0,-225.0) (1160.1,-220.8) (1207.7,-215.0) (1256.5,-207.6) (1305.1,-198.5) (1352.1,-187.9) (1396.2,-176.1) (1436.4,-163.4) (1471.9,-150.3) (1502.2,-137.5) (1527.0,-125.6) (1546.2,-115.3) (1560.0,-107.2) (1568.4,-102.0) (1571.2,-100.1)};
+      \draw[gray!65, line width=2.4pt, line join=round, line cap=round] (0.0,0.0) -- (0.0,563.8) -- (0.0,1503.5) -- (0.0,1503.5) -- (819.2,1307.3) -- (865.8,1203.4) -- (966.6,1179.3);
+      \foreach \p in {{(0.0,563.8)}, {(0.0,1503.5)}, {(819.2,1307.3)}, {(865.8,1203.4)}} \filldraw[draw=gray!65, fill=white, line width=0.8pt] \p circle[radius=2pt];
+      \draw[black!80, line width=2.4pt, line join=round, line cap=round] (0.0,0.0) -- (0.0,563.8) -- (498.1,1362.7) -- (498.1,1362.7) -- (1460.3,1577.1) -- (1520.5,1515.0) -- (1571.2,1568.9);
+      \foreach \p in {{(0.0,563.8)}, {(498.1,1362.7)}, {(1460.3,1577.1)}, {(1520.5,1515.0)}} \filldraw[draw=black!80, fill=white, line width=0.8pt] \p circle[radius=2pt];
+      \draw[blue!75!black, dashed, line width=0.9pt] (966.6,1179.3) -- (1571.2,1568.9);
+      \draw[red!80!black, line width=1.3pt] plot coordinates {(966.6,1179.3) (967.9,1179.8) (971.5,1181.4) (977.5,1184.0) (985.7,1187.6) (996.0,1192.2) (1008.1,1197.6) (1022.2,1204.0) (1037.9,1211.3) (1055.1,1219.4) (1073.9,1228.3) (1093.9,1238.0) (1115.0,1248.6) (1137.1,1259.8) (1160.1,1271.8) (1183.6,1284.5) (1207.7,1297.7) (1232.1,1311.6) (1256.5,1325.9) (1281.0,1340.6) (1305.1,1355.6) (1328.9,1370.9) (1352.1,1386.3) (1374.6,1401.7) (1396.2,1417.0) (1416.9,1432.2) (1436.4,1447.1) (1454.8,1461.5) (1471.9,1475.5) (1487.7,1488.8) (1502.2,1501.4) (1515.3,1513.2) (1527.0,1524.1) (1537.3,1534.0) (1546.2,1542.8) (1553.8,1550.5) (1560.0,1556.9) (1564.9,1562.0) (1568.4,1565.8) (1570.5,1568.1) (1571.2,1568.9)};
+      \foreach \p in {{(966.6,1179.3)}, {(985.7,1187.6)}, {(1037.9,1211.3)}, {(1115.0,1248.6)}, {(1207.7,1297.7)}, {(1305.1,1355.6)}, {(1396.2,1417.0)}, {(1471.9,1475.5)}, {(1527.0,1524.1)}, {(1560.0,1556.9)}, {(1571.2,1568.9)}} \fill[red!80!black] \p circle[radius=1.5pt];
+      \node[below, font=\small, yshift=-1mm] at (966.6,1179.3) {A};
+      \node[right, font=\small, xshift=1mm] at (1571.2,1568.9) {B};
+   \end{tikzpicture}
+   \caption{Đường đi của tâm mặt bích $E$ từ A đến B (nét liền đỏ) và đoạn thẳng AB (nét đứt xanh); robot ở tư thế đầu (xám) và tư thế cuối (đen); đường cong xám là hình chiếu của đường đi trên mặt sàn; lưới tính bằng mm}
+   \label{fig:qd_duong_di}
+\end{figure}
+
+\subsection{Kiểm chứng chương trình}
+
+Tệp \texttt{kiem\_tra\_quy\_dao.m} tạo $1\,000$ cặp tư thế ngẫu nhiên trong giới hạn khớp với $t_f$ từ $0{,}5\ \text{s}$ đến $5\ \text{s}$. Bảng~\ref{tab:kiem_chung_qd} cho sai lệch lớn nhất khi chạy trên GNU Octave 11.3. Hai phép kiểm tra đầu dùng tốc độ đầu, cuối bất kỳ; các phép còn lại dùng trường hợp dừng ở hai đầu.
+
+\begin{table}[H]
+   \centering
+   \caption{Sai lệch lớn nhất khi kiểm chứng quỹ đạo bậc 3}
+   \label{tab:kiem_chung_qd}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {X[l,m] Q[c,m,3.0cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.68cm}
+   }
+      Phép kiểm tra & Sai lệch lớn nhất \\
+      Góc (rad) và tốc độ (rad/s) ở hai đầu so với giá trị cho trước & $1{,}0 \cdot 10^{-13}$ \\
+      Tốc độ (rad/s), gia tốc (rad/s$^2$) so với đạo hàm số & $2{,}0 \cdot 10^{-11}$ \\
+      Tốc độ lớn nhất theo~\eqref{eq:qd_vmax} so với giá trị lấy mẫu (rad/s) & $2{,}1 \cdot 10^{-14}$ \\
+      Gia tốc lớn nhất theo~\eqref{eq:qd_amax} so với giá trị lấy mẫu (rad/s$^2$) & $1{,}1 \cdot 10^{-13}$ \\
+      Khi $t_f = t_{f,\min}$: tỉ số tốc độ trên tốc độ cho phép lớn nhất so với $1$ & $6{,}7 \cdot 10^{-16}$ \\
+      Góc vượt giới hạn khớp dọc quỹ đạo, kể cả~\eqref{eq:qd_gioi_han_U} (rad) & $0$ \\
+   \end{tblr}
+\end{table}

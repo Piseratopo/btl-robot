@@ -338,22 +338,12 @@ Thay từng hàng của Bảng~\ref{tab:dh_mpx2600} vào công thức tổng qu�
    \label{eq:T45_T56}
 \end{align}
 
-Để thuận lợi cho việc tổng hợp phương trình động học thuận, thực hiện nhân nhóm hai cụm ma trận ${}^0\mathbf{T}_3$ (cụm cánh tay cơ bản 3 trục S--L--U) và ${}^3\mathbf{T}_6$ (cụm cổ tay rỗng 3 trục nghiêng R--B--T).
+Để thuận lợi cho việc tổng hợp phương trình động học thuận, thực hiện nhân nhóm hai cụm ma trận ${}^0\mathbf{T}_3$ (cụm cánh tay 3 trục S--L--U) và ${}^3\mathbf{T}_6$ (cụm cổ tay R--B--T).
 
-\paragraph{Cụm cánh tay cơ bản (${}^0\mathbf{T}_3 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2\,{}^2\mathbf{T}_3$):}
-Trước hết, nhân ${}^0\mathbf{T}_1$ với ${}^1\mathbf{T}_2$:
+\paragraph{Cụm cánh tay:}
+Áp dụng các đồng nhất thức $c_2 c_3 - s_2 s_3 = c_{23}$, $s_2 c_3 + c_2 s_3 = s_{23}$:
 \begin{equation}
-   {}^0\mathbf{T}_2 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2 = \begin{bmatrix}
-      c_1 c_2 & -c_1 s_2 & s_1  & a_2 c_1 c_2 \\
-      s_1 c_2 & -s_1 s_2 & -c_1 & a_2 s_1 c_2 \\
-      s_2     & c_2      & 0    & d_1 + a_2 s_2 \\
-      0       & 0        & 0    & 1
-   \end{bmatrix}.
-   \label{eq:T02}
-\end{equation}
-Tiếp tục nhân ${}^0\mathbf{T}_2$ với ${}^2\mathbf{T}_3$ và áp dụng các đồng nhất thức $c_2 c_3 - s_2 s_3 = c_{23}$, $s_2 c_3 + c_2 s_3 = s_{23}$:
-\begin{equation}
-   {}^0\mathbf{T}_3 = {}^0\mathbf{T}_2\,{}^2\mathbf{T}_3 = \begin{bmatrix}
+   {}^0\mathbf{T}_3 = {}^0\mathbf{T}_1\,{}^1\mathbf{T}_2\,{}^2\mathbf{T}_3 = \begin{bmatrix}
       c_1 c_{23} & s_1  & c_1 s_{23} & a_2 c_1 c_2 \\
       s_1 c_{23} & -c_1 & s_1 s_{23} & a_2 s_1 c_2 \\
       s_{23}     & 0    & -c_{23}    & d_1 + a_2 s_2 \\
@@ -362,42 +352,9 @@ Tiếp tục nhân ${}^0\mathbf{T}_2$ với ${}^2\mathbf{T}_3$ và áp dụng c�
    \label{eq:T03}
 \end{equation}
 
-\paragraph{Cụm cổ tay rỗng nghiêng (${}^3\mathbf{T}_6 = {}^3\mathbf{T}_4\,{}^4\mathbf{T}_5\,{}^5\mathbf{T}_6$):}
-Nhân ${}^3\mathbf{T}_4$ với ${}^4\mathbf{T}_5$, thu được ma trận ${}^3\mathbf{T}_5$ có dạng:
+\paragraph{Cụm cổ tay (với $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$):}
 \begin{equation}
-   {}^3\mathbf{T}_5 = {}^3\mathbf{T}_4\,{}^4\mathbf{T}_5 = \begin{bmatrix}
-      u_{1x} & u_{2x} & u_{3x} & d_5 s_4 s_{\alpha_4} \\
-      u_{1y} & u_{2y} & u_{3y} & -d_5 c_4 s_{\alpha_4} \\
-      u_{1z} & u_{2z} & u_{3z} & d_4 + d_5 c_{\alpha_4} \\
-      0      & 0      & 0      & 1
-   \end{bmatrix},
-   \label{eq:T35}
-\end{equation}
-trong đó các thành phần của ba vectơ cột đơn vị $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$ (biểu diễn trục $x_5, y_5, z_5$ trong hệ $\{3\}$) là:
-\begin{equation}
-\begin{aligned}
-   \mathbf{u}_1 &= \begin{bmatrix}
-      c_4 c_5 - s_4 s_5 c_{\alpha_4} \\
-      s_4 c_5 + c_4 s_5 c_{\alpha_4} \\
-      s_5 s_{\alpha_4}
-   \end{bmatrix},
-   \qquad
-   \mathbf{u}_2 = \begin{bmatrix}
-      -c_4 s_5 c_{\alpha_5} - s_4 (c_5 c_{\alpha_4} c_{\alpha_5} - s_{\alpha_4} s_{\alpha_5}) \\
-      -s_4 s_5 c_{\alpha_5} + c_4 (c_5 c_{\alpha_4} c_{\alpha_5} - s_{\alpha_4} s_{\alpha_5}) \\
-      c_5 s_{\alpha_4} c_{\alpha_5} + c_{\alpha_4} s_{\alpha_5}
-   \end{bmatrix}, \\[6pt]
-   \mathbf{u}_3 &= \begin{bmatrix}
-      c_4 s_5 s_{\alpha_5} + s_4 (c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}) \\
-      s_4 s_5 s_{\alpha_5} - c_4 (c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}) \\
-      -c_5 s_{\alpha_4} s_{\alpha_5} + c_{\alpha_4} c_{\alpha_5}
-   \end{bmatrix}.
-\end{aligned}
-\label{eq:u123}
-\end{equation}
-Tiếp tục nhân ${}^3\mathbf{T}_5$ với ${}^5\mathbf{T}_6$, ma trận biến đổi của cụm cổ tay được viết gọn như sau:
-\begin{equation}
-   {}^3\mathbf{T}_6 = {}^3\mathbf{T}_5\,{}^5\mathbf{T}_6 = \begin{bmatrix}
+   {}^3\mathbf{T}_6 = {}^3\mathbf{T}_4\,{}^4\mathbf{T}_5\,{}^5\mathbf{T}_6 = \begin{bmatrix}
       r^{(w)}_{11} & r^{(w)}_{12} & r^{(w)}_{13} & w_x \\
       r^{(w)}_{21} & r^{(w)}_{22} & r^{(w)}_{23} & w_y \\
       r^{(w)}_{31} & r^{(w)}_{32} & r^{(w)}_{33} & w_z \\
@@ -405,30 +362,24 @@ Tiếp tục nhân ${}^3\mathbf{T}_5$ với ${}^5\mathbf{T}_6$, ma trận biến
    \end{bmatrix},
    \label{eq:T36}
 \end{equation}
-với ba cột ma trận quay cổ tay ${}^3\mathbf{R}_6 = [\mathbf{r}^{(w)}_1,\ \mathbf{r}^{(w)}_2,\ \mathbf{r}^{(w)}_3]$ thỏa mãn:
+trong đó các phần tử của ma trận quay và vectơ vị trí cổ tay được xác định trực tiếp theo các biến khớp $(\theta_4, \theta_5, \theta_6)$:
 \begin{equation}
-   \mathbf{r}^{(w)}_1 = c_6 \mathbf{u}_1 + s_6 \mathbf{u}_2, \qquad
-   \mathbf{r}^{(w)}_2 = -s_6 \mathbf{u}_1 + c_6 \mathbf{u}_2, \qquad
-   \mathbf{r}^{(w)}_3 = \mathbf{u}_3,
-   \label{eq:R36_cols}
+\begin{aligned}
+   r^{(w)}_{11} &= c_4\left(c_5 c_6 - \frac{1}{2} s_5 s_6\right) - s_4\left(\frac{1}{2} s_5 c_6 + \frac{3 + c_5}{4} s_6\right), \\
+   r^{(w)}_{21} &= s_4\left(c_5 c_6 - \frac{1}{2} s_5 s_6\right) + c_4\left(\frac{1}{2} s_5 c_6 + \frac{3 + c_5}{4} s_6\right), \\
+   r^{(w)}_{31} &= -\frac{\sqrt{3}}{2} s_5 c_6 + \frac{\sqrt{3}}{4}(1 - c_5) s_6, \\[4pt]
+   r^{(w)}_{12} &= -c_4\left(c_5 s_6 + \frac{1}{2} s_5 c_6\right) + s_4\left(\frac{1}{2} s_5 s_6 - \frac{3 + c_5}{4} c_6\right), \\
+   r^{(w)}_{22} &= -s_4\left(c_5 s_6 + \frac{1}{2} s_5 c_6\right) - c_4\left(\frac{1}{2} s_5 s_6 - \frac{3 + c_5}{4} c_6\right), \\
+   r^{(w)}_{32} &= \frac{\sqrt{3}}{2} s_5 s_6 + \frac{\sqrt{3}}{4}(1 - c_5) c_6, \\[4pt]
+   r^{(w)}_{13} &= \frac{\sqrt{3}}{2} c_4 s_5 - \frac{\sqrt{3}}{4}(1 - c_5) s_4, \\
+   r^{(w)}_{23} &= \frac{\sqrt{3}}{2} s_4 s_5 + \frac{\sqrt{3}}{4}(1 - c_5) c_4, \\
+   r^{(w)}_{33} &= \frac{1 + 3 c_5}{4}, \\[4pt]
+   w_x &= -s_4\left[\frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5)\right] + \frac{\sqrt{3}}{2} d_6 c_4 s_5, \\
+   w_y &= c_4\left[\frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5)\right] + \frac{\sqrt{3}}{2} d_6 s_4 s_5, \\
+   w_z &= d_4 + \frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5).
+\end{aligned}
+\label{eq:T36_elements}
 \end{equation}
-và vectơ vị trí tâm mặt bích ${}^3\mathbf{p}_6 = [w_x,\ w_y,\ w_z]^T$ biểu diễn trong hệ tọa độ $\{3\}$ là:
-\begin{equation}
-   \begin{cases}
-      w_x = d_5 s_4 s_{\alpha_4} + d_6 u_{3x} = -s_4 A_w(\theta_5) + c_4 B_w(\theta_5), \\
-      w_y = -d_5 c_4 s_{\alpha_4} + d_6 u_{3y} = c_4 A_w(\theta_5) + s_4 B_w(\theta_5), \\
-      w_z = d_4 + d_5 c_{\alpha_4} + d_6 u_{3z} = C_w(\theta_5),
-   \end{cases}
-   \label{eq:w_vec}
-\end{equation}
-trong đó các hàm phụ trợ chỉ phụ thuộc vào góc khớp cổ tay $\theta_5$ (thay $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$) được định nghĩa là:
-\begin{align}
-   A_w(\theta_5) &= -d_5 s_{\alpha_4} - d_6 \big(c_5 c_{\alpha_4} s_{\alpha_5} + s_{\alpha_4} c_{\alpha_5}\big)
-                  = \frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5), \label{eq:Aw} \\
-   B_w(\theta_5) &= d_6 s_{\alpha_5} s_5 = \frac{\sqrt{3}}{2} d_6 s_5, \label{eq:Bw} \\
-   C_w(\theta_5) &= d_4 + d_5 c_{\alpha_4} + d_6 \big(c_{\alpha_4} c_{\alpha_5} - c_5 s_{\alpha_4} s_{\alpha_5}\big)
-                  = d_4 + \frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5). \label{eq:Cw}
-\end{align}
 
 \subsection{Ma trận biến đổi tổng hợp \texorpdfstring{${}^0\mathbf{T}_6$}{0T6} và tọa độ điểm đầu công tác}
 
@@ -449,51 +400,73 @@ Ma trận biến đổi thuần nhất tổng hợp mô tả vị trí và hư�
    \label{eq:T06_tong_hop}
 \end{equation}
 
-\paragraph{1. Ma trận hướng ${}^0\mathbf{R}_6 = [\mathbf{n},\ \mathbf{o},\ \mathbf{a}]$:}
-Từ phép nhân ${}^0\mathbf{R}_6 = {}^0\mathbf{R}_3\,{}^3\mathbf{R}_6$ theo~\eqref{eq:T03} và~\eqref{eq:T36}, chín phần tử của ma trận hướng với $k \in \{1, 2, 3\}$ (tương ứng ba cột $\mathbf{n}, \mathbf{o}, \mathbf{a}$) được tính giải tích như sau:
+\paragraph{1. Ma trận hướng ${}^0\mathbf{R}_6 = [\mathbf{n},\ \mathbf{o},\ \mathbf{a}]$ (với $\alpha_4 = -60^\circ$, $\alpha_5 = +60^\circ$):}
+Nhân trực tiếp ${}^0\mathbf{R}_6 = {}^0\mathbf{R}_3\,{}^3\mathbf{R}_6$ từ~\eqref{eq:T03} và~\eqref{eq:T36}--\eqref{eq:T36_elements}, chín phần tử của ma trận hướng theo các biến khớp $(\theta_1,\dots,\theta_6)$ là:
 \begin{equation}
-   \begin{cases}
-      r_{1k} = c_1 \big(r^{(w)}_{1k} c_{23} + r^{(w)}_{3k} s_{23}\big) + s_1 r^{(w)}_{2k}, \\
-      r_{2k} = s_1 \big(r^{(w)}_{1k} c_{23} + r^{(w)}_{3k} s_{23}\big) - c_1 r^{(w)}_{2k}, \\
-      r_{3k} = r^{(w)}_{1k} s_{23} - r^{(w)}_{3k} c_{23}.
-   \end{cases}
-   \label{eq:R06_elements}
+\begin{aligned}
+   r_{11} &= (c_1 c_{23} c_4 + s_1 s_4)\left(c_5 c_6 - \frac{1}{2} s_5 s_6\right)
+           + (s_1 c_4 - c_1 c_{23} s_4)\left(\frac{1}{2} s_5 c_6 + \frac{3 + c_5}{4} s_6\right) \\
+          &\quad + \frac{\sqrt{3}}{4} c_1 s_{23}\big[-2 s_5 c_6 + (1 - c_5) s_6\big], \\
+   r_{21} &= (s_1 c_{23} c_4 - c_1 s_4)\left(c_5 c_6 - \frac{1}{2} s_5 s_6\right)
+           - (s_1 c_{23} s_4 + c_1 c_4)\left(\frac{1}{2} s_5 c_6 + \frac{3 + c_5}{4} s_6\right) \\
+          &\quad + \frac{\sqrt{3}}{4} s_1 s_{23}\big[-2 s_5 c_6 + (1 - c_5) s_6\big], \\
+   r_{31} &= s_{23} c_4\left(c_5 c_6 - \frac{1}{2} s_5 s_6\right)
+           - s_{23} s_4\left(\frac{1}{2} s_5 c_6 + \frac{3 + c_5}{4} s_6\right) \\
+          &\quad + \frac{\sqrt{3}}{4} c_{23}\big[2 s_5 c_6 - (1 - c_5) s_6\big], \\[6pt]
+   r_{12} &= -(c_1 c_{23} c_4 + s_1 s_4)\left(c_5 s_6 + \frac{1}{2} s_5 c_6\right)
+           + (s_1 c_4 - c_1 c_{23} s_4)\left(\frac{3 + c_5}{4} c_6 - \frac{1}{2} s_5 s_6\right) \\
+          &\quad + \frac{\sqrt{3}}{4} c_1 s_{23}\big[2 s_5 s_6 + (1 - c_5) c_6\big], \\
+   r_{22} &= -(s_1 c_{23} c_4 - c_1 s_4)\left(c_5 s_6 + \frac{1}{2} s_5 c_6\right)
+           - (s_1 c_{23} s_4 + c_1 c_4)\left(\frac{3 + c_5}{4} c_6 - \frac{1}{2} s_5 s_6\right) \\
+          &\quad + \frac{\sqrt{3}}{4} s_1 s_{23}\big[2 s_5 s_6 + (1 - c_5) c_6\big], \\
+   r_{32} &= -s_{23} c_4\left(c_5 s_6 + \frac{1}{2} s_5 c_6\right)
+           - s_{23} s_4\left(\frac{3 + c_5}{4} c_6 - \frac{1}{2} s_5 s_6\right) \\
+          &\quad - \frac{\sqrt{3}}{4} c_{23}\big[2 s_5 s_6 + (1 - c_5) c_6\big], \\[6pt]
+   r_{13} &= \frac{\sqrt{3}}{2} s_5 (c_1 c_{23} c_4 + s_1 s_4)
+           + \frac{\sqrt{3}}{4} (1 - c_5)(s_1 c_4 - c_1 c_{23} s_4)
+           + \frac{1 + 3 c_5}{4} c_1 s_{23}, \\
+   r_{23} &= \frac{\sqrt{3}}{2} s_5 (s_1 c_{23} c_4 - c_1 s_4)
+           - \frac{\sqrt{3}}{4} (1 - c_5)(s_1 c_{23} s_4 + c_1 c_4)
+           + \frac{1 + 3 c_5}{4} s_1 s_{23}, \\
+   r_{33} &= \frac{\sqrt{3}}{2} s_{23} c_4 s_5
+           - \frac{\sqrt{3}}{4} s_{23} s_4 (1 - c_5)
+           - \frac{1 + 3 c_5}{4} c_{23}.
+\end{aligned}
+\label{eq:R06_elements}
 \end{equation}
-Đặc biệt, cột thứ ba $\mathbf{a} = [r_{13},\ r_{23},\ r_{33}]^T$ (vectơ tiếp cận dọc theo trục $z_6$, pháp tuyến của mặt bích) không phụ thuộc vào góc khớp $\theta_6$ và có biểu thức tường minh:
-\begin{equation}
-   \begin{cases}
-      r_{13} = c_1 \big(u_{3x} c_{23} + u_{3z} s_{23}\big) + s_1 u_{3y}, \\
-      r_{23} = s_1 \big(u_{3x} c_{23} + u_{3z} s_{23}\big) - c_1 u_{3y}, \\
-      r_{33} = u_{3x} s_{23} - u_{3z} c_{23},
-   \end{cases}
-   \label{eq:approach_vec}
-\end{equation}
-trong đó $u_{3x}, u_{3y}, u_{3z}$ cho bởi~\eqref{eq:u123}. Khi xoay khớp cổ tay $\theta_5$, góc gập giữa trục $z_6$ và đường tâm cánh tay trên $z_3$ thỏa mãn $\cos\gamma = u_{3z} = \frac{1}{4}(1 + 3\cos\theta_5)$, đạt cực đại $\gamma_{\max} = \arccos\!\left(-\frac{1}{2}\right) = 120^\circ$ tại $\theta_5 = \pm 180^\circ$. Giá trị này suy từ mô hình với góc nghiêng $60^\circ$, không phải số liệu do hãng công bố.
+Cột thứ ba $\mathbf{a} = [r_{13},\ r_{23},\ r_{33}]^T$ (vectơ tiếp cận dọc trục $z_6$) không phụ thuộc $\theta_6$. Khi xoay $\theta_5$, góc gập giữa $z_6$ và $z_3$ thỏa mãn $\cos\gamma = \frac{1}{4}(1 + 3\cos\theta_5)$, đạt cực đại $\gamma_{\max} = \arccos\!\left(-\frac{1}{2}\right) = 120^\circ$ tại $\theta_5 = \pm 180^\circ$.
 
 \paragraph{2. Tọa độ điểm đầu công tác $\mathbf{p}_E = [x_E,\ y_E,\ z_E]^T$:}
-Thực hiện phép biến đổi $\mathbf{p}_E = {}^0\mathbf{p}_3 + {}^0\mathbf{R}_3\,{}^3\mathbf{p}_6$ từ~\eqref{eq:T03} và~\eqref{eq:w_vec}, với $A_w = A_w(\theta_5)$, $B_w = B_w(\theta_5)$ và $C_w = C_w(\theta_5)$ xác định theo~\eqref{eq:Aw}--\eqref{eq:Cw}, phương trình động học thuận vị trí tâm mặt đầu bích dụng cụ $O_6$ là:
+Thực hiện trực tiếp $\mathbf{p}_E = {}^0\mathbf{p}_3 + {}^0\mathbf{R}_3\,{}^3\mathbf{p}_6$ từ~\eqref{eq:T03} và~\eqref{eq:T36_elements}, phương trình động học thuận vị trí tâm mặt đầu bích $O_6$ là:
 \begin{equation}
-   \begin{cases}
-      x_E = c_1 \big[ a_2 c_2 + C_w s_{23} + (-s_4 A_w + c_4 B_w) c_{23} \big]
-            + s_1 (c_4 A_w + s_4 B_w), \\[4pt]
-      y_E = s_1 \big[ a_2 c_2 + C_w s_{23} + (-s_4 A_w + c_4 B_w) c_{23} \big]
-            - c_1 (c_4 A_w + s_4 B_w), \\[4pt]
-      z_E = d_1 + a_2 s_2 - C_w c_{23} + (-s_4 A_w + c_4 B_w) s_{23}.
-   \end{cases}
-   \label{eq:pE_chinh_thuc}
+\begin{aligned}
+   x_E &= c_1\big(a_2 c_2 + d_4 s_{23}\big)
+        + \left[\frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5)\right] c_1 s_{23} \\
+       &\quad + \left[\frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5)\right](s_1 c_4 - c_1 c_{23} s_4)
+        + \frac{\sqrt{3}}{2} d_6 s_5 (c_1 c_{23} c_4 + s_1 s_4), \\[6pt]
+   y_E &= s_1\big(a_2 c_2 + d_4 s_{23}\big)
+        + \left[\frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5)\right] s_1 s_{23} \\
+       &\quad - \left[\frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5)\right](s_1 c_{23} s_4 + c_1 c_4)
+        + \frac{\sqrt{3}}{2} d_6 s_5 (s_1 c_{23} c_4 - c_1 s_4), \\[6pt]
+   z_E &= d_1 + a_2 s_2 - d_4 c_{23}
+        - \left[\frac{1}{2} d_5 + \frac{1}{4} d_6 (1 + 3 c_5)\right] c_{23} \\
+       &\quad - \left[\frac{\sqrt{3}}{2} d_5 + \frac{\sqrt{3}}{4} d_6 (1 - c_5)\right] s_{23} s_4
+        + \frac{\sqrt{3}}{2} d_6 s_{23} c_4 s_5.
+\end{aligned}
+\label{eq:pE_chinh_thuc}
 \end{equation}
-Phương trình~\eqref{eq:pE_chinh_thuc} cho thấy tọa độ điểm đầu công tác $E$ phụ thuộc vào năm biến khớp $\theta_1,\dots,\theta_5$ (không phụ thuộc $\theta_6$ vì $O_6$ nằm trên trục quay $z_5$). Hai góc cổ tay $(\theta_4, \theta_5)$ ảnh hưởng tới tọa độ tâm mặt bích thông qua ba hàm $A_w(\theta_5)$, $B_w(\theta_5)$ và $C_w(\theta_5)$, vì mặt bích nằm cách điểm P. Ngoài ra, do $d_5 \approx 113{,}97\ \text{mm} \neq 0$, ba trục R, B, T không đồng quy tại một điểm, nên bài toán ngược không tách được thành hai phần vị trí và hướng độc lập như với cổ tay cầu.
+% Tọa độ điểm $E$ phụ thuộc vào năm biến khớp $\theta_1,\dots,\theta_5$ (không phụ thuộc $\theta_6$ do $O_6$ nằm trên trục quay $z_5$). Vì $d_5 \approx 113{,}97\ \text{mm} \neq 0$, ba trục R, B, T không đồng quy tại một điểm nên bài toán động học ngược không tách độc lập thành hai phần vị trí và hướng như cổ tay cầu.
 
-Trong khi đó, tọa độ điểm P ($O_4$, giao điểm giữa trục R và trục B — điểm tham chiếu vẽ vùng làm việc trên Hình~\ref{fig:vung_lam_viec}) thu được từ cột thứ tư của ${}^0\mathbf{T}_4 = {}^0\mathbf{T}_3\,{}^3\mathbf{T}_4$ (tương đương đặt $d_5 = d_6 = 0$ trong~\eqref{eq:pE_chinh_thuc}) và chỉ phụ thuộc vào ba khớp định vị cơ bản $(\theta_1, \theta_2, \theta_3)$:
-\begin{equation}
-   \mathbf{p}_P = \begin{bmatrix} x_P \\ y_P \\ z_P \end{bmatrix}
-   = \begin{bmatrix}
-      c_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
-      s_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
-      d_1 + a_2 s_2 - d_4 c_{23}
-   \end{bmatrix}.
-   \label{eq:pP}
-\end{equation}
+% Khi đặt $d_5 = d_6 = 0$ trong~\eqref{eq:pE_chinh_thuc}, thu được tọa độ điểm P ($O_4$, giao điểm trục R và trục B — điểm tham chiếu vẽ vùng làm việc trên Hình~\ref{fig:vung_lam_viec}), chỉ phụ thuộc vào $(\theta_1, \theta_2, \theta_3)$:
+% \begin{equation}
+%    \mathbf{p}_P = \begin{bmatrix} x_P \\ y_P \\ z_P \end{bmatrix}
+%    = \begin{bmatrix}
+%       c_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
+%       s_1 \big(a_2 c_2 + d_4 s_{23}\big) \\
+%       d_1 + a_2 s_2 - d_4 c_{23}
+%    \end{bmatrix}.
+%    \label{eq:pP}
+% \end{equation}
 
 \paragraph{3. Kiểm chứng giải tích tại các tư thế đặc trưng:}
 Để kiểm chứng tính chính xác của hệ tọa độ, bảng thông số D--H và phương trình~\eqref{eq:T06_tong_hop}--\eqref{eq:pP}, Bảng~\ref{tab:kiem_chung_dk} đối chiếu kết quả tính từ phương trình động học thuận tại một số tư thế điển hình với kích thước công bố trên bản vẽ vùng làm việc (Hình~\ref{fig:vung_lam_viec}) và hình chiếu cổ tay (Hình~\ref{fig:view_a_co_tay}).
@@ -678,7 +651,7 @@ end
 Đoạn mã~\ref{lst:ket_qua} là nội dung hiển thị khi nhập tư thế tổng quát $\boldsymbol{\theta} = [30^\circ,\ 60^\circ,\ 45^\circ,\ 30^\circ,\ 60^\circ,\ 45^\circ]^T$, Hình~\ref{fig:ket_qua_matlab} là hình vẽ robot tương ứng. Tọa độ điểm P và tâm mặt bích $E$ trùng với hàng cuối của Bảng~\ref{tab:kiem_chung_dk}.
 
 \noindent\begin{minipage}{\textwidth}
-\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_dk.m} (chạy trên GNU Octave 11.3)}, label={lst:ket_qua}, basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true]
+\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_dk.m}}, label={lst:ket_qua}, basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true]
 theta (do) = 30 60 45 30 60 45
 
 Khop   theta (do)   Gioi han (do)         Kiem tra
@@ -704,7 +677,7 @@ Huong truc z6 (a): [0.6828; -0.2553; 0.6846]
 \begin{figure}[!htb]
    \centering
    \includegraphics[width=0.72\textwidth]{ket_qua_dong_hoc_thuan.png}
-   \caption{Robot ở tư thế $\boldsymbol{\theta} = [30, 60, 45, 30, 60, 45]^\circ$ do chương trình vẽ; trục $x$, $y$, $z$ của hệ $\{0\}$ và $\{6\}$ có màu đỏ, xanh lục, xanh lam}
+   \caption{Robot ở tư thế $\boldsymbol{\theta} = [30, 60, 45, 30, 60, 45]^\circ$}
    \label{fig:ket_qua_matlab}
 \end{figure}
 
@@ -714,6 +687,6 @@ Huong truc z6 (a): [0.6828; -0.2553; 0.6846]
 Tệp \texttt{kiem\_tra\_dk.m} thực hiện hai phép kiểm tra:
 \begin{itemize}
    \item Tính lại tọa độ điểm P và tâm mặt bích $E$ ở bảy tư thế của Bảng~\ref{tab:kiem_chung_dk}. Kết quả khớp với bảng trong phạm vi làm tròn $0{,}05\ \text{mm}$.
-   \item Tạo $1\,000$ tư thế ngẫu nhiên trong giới hạn khớp, so kết quả nhân ma trận D--H với các công thức giải tích~\eqref{eq:R06_elements}, \eqref{eq:pE_chinh_thuc} và~\eqref{eq:pP}. Sai khác lớn nhất nhỏ hơn $10^{-15}$ đối với các phần tử của ma trận hướng và nhỏ hơn $10^{-12}\ \text{mm}$ đối với tọa độ của $E$ và P.
+   \item Tạo $1\,000$ tư thế ngẫu nhiên trong giới hạn khớp, so kết quả nhân ma trận D--H với các công thức, sai khác lớn nhất nhỏ hơn $10^{-15}$ đối với các phần tử của ma trận hướng và nhỏ hơn $10^{-12}\ \text{mm}$ đối với tọa độ của $E$ và P.
 \end{itemize}
 Hai cách tính cho cùng kết quả, sai khác chỉ ở mức sai số làm tròn của máy tính. Phép so sánh này xác nhận phần biến đổi giải tích và chương trình; độ đúng của thông số hình học được kiểm tra riêng qua các kích thước trên bản vẽ ở Bảng~\ref{tab:kiem_chung_dk}.

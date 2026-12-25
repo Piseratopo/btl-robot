@@ -11,21 +11,21 @@
 \contentsline {table}{\numberline {2.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kiểm chứng phương trình động học thuận tại các tư thế đặc trưng của MPX2600}}{21}{table.caption.29}%
 \contentsline {table}{\numberline {2.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động học thuận}}{22}{table.caption.30}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình tính ma trận Jacoby}}{37}{table.caption.50}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kết quả kiểm chứng ma trận Jacoby tại $1\,000$ tư thế ngẫu nhiên}}{39}{table.caption.52}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình tính ma trận Jacoby}}{33}{table.caption.49}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kết quả kiểm chứng ma trận Jacoby tại $1\,000$ tư thế ngẫu nhiên}}{35}{table.caption.51}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các dạng động học đảo giải tích cơ sở được sử dụng \cite [slide~74--76]{bai_giang_robot}}}{41}{table.caption.53}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tập nghiệm động học đảo của ví dụ số (đơn vị: độ)}}{48}{table.caption.62}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động học đảo}}{49}{table.caption.63}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sai lệch lớn nhất khi kiểm chứng động học đảo}}{51}{table.caption.65}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các dạng động học đảo giải tích cơ sở được sử dụng \cite [slide~74--76]{bai_giang_robot}}}{37}{table.caption.52}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tập nghiệm động học đảo của ví dụ số (đơn vị: độ)}}{43}{table.caption.61}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động học đảo}}{43}{table.caption.62}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sai lệch lớn nhất khi kiểm chứng động học đảo}}{45}{table.caption.64}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Thời gian chuyển động nhỏ nhất của từng khớp}}{57}{table.caption.75}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tốc độ và gia tốc lớn nhất của các khớp với $t_f = 2\ \text {s}$}}{58}{table.caption.77}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình thiết kế quỹ đạo}}{59}{table.caption.80}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sai lệch lớn nhất khi kiểm chứng quỹ đạo bậc 3}}{62}{table.caption.84}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Thời gian chuyển động nhỏ nhất của từng khớp}}{50}{table.caption.73}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tốc độ và gia tốc lớn nhất của các khớp với $t_f = 2\ \text {s}$}}{51}{table.caption.75}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình thiết kế quỹ đạo}}{52}{table.caption.78}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sai lệch lớn nhất khi kiểm chứng quỹ đạo bậc 3}}{55}{table.caption.82}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số các khâu của robot KUKA KR~20 R3100}}{63}{table.caption.85}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số ước lượng của các khâu MPX2600}}{64}{table.caption.86}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các khối trong mô hình Simscape Multibody}}{66}{table.caption.93}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động lực học}}{67}{table.caption.94}%
-\contentsline {table}{\numberline {6.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen khớp lớn nhất (N$\cdot $m) trên quỹ đạo từ A đến B}}{69}{table.caption.97}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số các khâu của robot KUKA KR~20 R3100}}{56}{table.caption.83}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số ước lượng của các khâu MPX2600}}{57}{table.caption.84}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các khối trong mô hình Simscape Multibody}}{59}{table.caption.91}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động lực học}}{60}{table.caption.92}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen khớp lớn nhất (N$\cdot $m) trên quỹ đạo từ A đến B}}{62}{table.caption.95}%

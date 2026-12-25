@@ -1,5 +1,5 @@
 """Kiểm tra chương 3 (ma trận Jacoby qua J_H, MPX2600). Chạy: py -3 kiem_tra/chuong3/kiem_tra_jacoby.py
-Trong code: mét, radian. Công thức được ĐỌC TỪ chapter3.tex (và u, w, A_w... của chương 2 tính lại ở đây) rồi
+Trong code: mét, radian. Công thức được ĐỌC TỪ chapter3.tex (và các công thức của chương 2 mà chương 3 dẫn tới: r^(w), w, 0R6, pE) rồi
 thay số, so với: (1) J_H từ tích ma trận D-H, (2) đạo hàm số của động học thuận, (3) z x (pE - O). Mã thoát 1 nếu không đạt.
 Thông số: như kiem_tra_dk.py ([M] tr.64, [D] tr.2; góc 60 độ đo từ View A)."""
 import re
@@ -60,60 +60,59 @@ def dich(s):
 def khoi(nhan):  # từ đầu môi trường equation/align đến \label{nhan}
     k = TEX.index(r"\label{%s}" % nhan); i = max(TEX.rfind(r"\begin{%s}" % e, 0, k) for e in ("equation", "align"))
     return TEX[i:k]
-def ma_tran(nhan):  # ma trận cuối cùng trong phương trình
-    b = khoi(nhan).split(r"\begin{bmatrix}")[-1].split(r"\end{bmatrix}")[0]
+def ma_tran(nhan, thu=-1):  # ma trận thứ mấy trong phương trình (mặc định: cuối cùng)
+    b = khoi(nhan).split(r"\begin{bmatrix}")[1:][thu].split(r"\end{bmatrix}")[0]
     return [[dich(o) for o in h.split("&")] for h in re.split(r"\\\\(?:\[\w+\])?", b) if h.strip()]
 def dinh_nghia(nhan):  # [(tên, [các vế phải nối bằng dấu =])], mỗi ô "tên &= ... = ..."
     b = re.sub(r".*?\\begin\{aligned\}", "", khoi(nhan), flags=re.S).split(r"\end{aligned}")[0]; ra = []
     for o in re.split(r"\\\\(?:\[\w+\])?|&\\(?:quad|enspace)", b):
         if o.strip(): ve = [dich(x) for x in o.split("=")]; ra.append((ve[0], ve[1:]))
     return ra
-def dao_ham_rieng(nhan):  # {(p hoặc Phi, x/y/z): các vế phải} của khối "\dH{..}{k} &= ... = ..."
-    b = re.sub(r"\\\\(?:\[\w+\])?", "", khoi(nhan).split(r"\end{aligned}")[0])
-    m = re.split(r"\\dH\{(p|\\Phi)_([xyz])\}\{\d\}", b)[1:]
-    return {(m[i], m[i+1]): [dich(x) for x in m[i+2].split("=")[1:]] for i in range(0, len(m), 3)}
+def ch2(nhan):  # {tên: vế phải} của khối aligned trong chapter2.tex, dòng "&\quad ..." là phần viết tiếp
+    T = open(GOC / "báo cáo/chapter/chapter2.tex", encoding="utf-8").read().replace("\r", ""); k = T.index(r"\label{%s}" % nhan)
+    b = T[T.rfind(r"\begin{aligned}", 0, k) + 15:k].split(r"\end{aligned}")[0]; ra = {}
+    for o in re.split(r"\\\\(?:\[\w+\])?", b):
+        o = re.sub(r"\\frac\{([^{}\\]*[-+][^{}\\]*)\}\{(\d)\}", r"(\1) \\frac{1}{\2}", o).strip()
+        if "=" in o: ten, ve = o.split("="); ten = dich(ten); ra[ten] = ve
+        elif o: ra[ten] += o
+    return {a: dich(b) for a, b in ra.items()}
 def bien(q):  # ký hiệu đã có ở chương 2
     v = {f"{f}{i+1}": g(q[i]) for i in range(6) for f, g in (("c", np.cos), ("s", np.sin))}
     v.update(c3=np.cos(q[2]), s3=np.sin(q[2]), c23=np.cos(q[1]+q[2]), s23=np.sin(q[1]+q[2]), d1=D1, a2=A2, d4=D4, d5=D5, d6=D6)
-    T = oTi(q); E = np.linalg.inv(T[3]) @ T[6]; u = (np.linalg.inv(T[3]) @ T[5])[:3, :3]
+    T = oTi(q); E = np.linalg.inv(T[3]) @ T[6];
     v.update({f"rw{i+1}{j+1}": E[i, j] for i in range(3) for j in range(3)}); v.update(zip(("wx", "wy", "wz"), E[:3, 3]))
     v.update({f"r{i+1}{j+1}": T[6][i, j] for i in range(3) for j in range(3)}); v.update(zip(("xE", "yE", "zE"), T[6][:3, 3]))
-    v.update({f"u{j+1}{'xyz'[i]}": u[i, j] for i in range(3) for j in range(3)})
     for i, M in enumerate(iT6(q)): v.update({f"T{i}{c}{h}": M[j, k] for k, c in enumerate("noap") for j, h in enumerate("xyz")})
-    v.update({f"v{k}": E[0, k-1]*E[2, 3] - E[2, k-1]*E[0, 3] for k in (1, 2, 3)})
     for a, b in DN: v[a] = eval(b[-1], {}, v)
     return v
-DN = dinh_nghia("eq:m_rho") + dinh_nghia("eq:g12") + dinh_nghia("eq:h23") + dinh_nghia("eq:J_phan_tu")
+DN = dinh_nghia("eq:J_phan_tu")  # J14 ... J65
 print("Định nghĩa đọc được:", ", ".join(a for a, _ in DN))
-MT = {n: ma_tran(n) for n in ["eq:T56_J", "eq:T46", "eq:T36_J", "eq:T26", "eq:T16", "eq:T06_J", "eq:JH_ghep", "eq:J_cuoi"] + [f"eq:JH{k}" for k in range(1, 7)]}
-KH = dinh_nghia("eq:rw_J") + dinh_nghia("eq:u_J") + DN  # mọi vế của từng định nghĩa phải bằng nhau
-DR = {k: dao_ham_rieng(f"eq:dJH{k}") for k in range(1, 7)}
-assert len(dinh_nghia("eq:rw_J")) == 12 and len(dinh_nghia("eq:u_J")) == 9 and all(len(d) == 6 for d in DR.values())
-print("Số vế trong các phép tính từng phần tử của J_H (cột 1..6):", [sum(map(len, d.values())) for d in DR.values()])
+C2 = {**ch2("eq:T36_elements"), **ch2("eq:R06_elements"), **ch2("eq:pE_chinh_thuc")}; assert len(C2) == 24, sorted(C2)
+assert [a for a, _ in DN] == ["J14", "J24", "J15", "J25", "J35", "J45", "J55", "J65"]
+MT = {n: ma_tran(n) for n in ["eq:T56_J", "eq:T46", "eq:T36_J", "eq:T26", "eq:T16", "eq:J_cuoi"] + [f"eq:JH{k}" for k in range(1, 7)]}
+MT.update({f"dn{k}": ma_tran(f"eq:JH{k}", 0) for k in range(1, 7)})  # vế "n_y p_x - n_x p_y, ..." của từng cột
+assert all(khoi(f"eq:JH{k}").count(r"\begin{bmatrix}") == 2 and len(MT[f"eq:JH{k}"]) == len(MT[f"dn{k}"]) == 6 for k in range(1, 7))
+assert all(f"T{k-1}n{h}" in MT[f"dn{k}"][i][0] for k in range(1, 7) for i, h in ((0, "y"), (3, "z")))  # cột k phải lấy từ (k-1)T6
 def tinh(n, v): return np.array([[eval(o, {}, v) for o in h] for h in MT[n]], float)
 
 UM = lambda L: np.interp(L, np.array([-65, 30, 130])*DEG, np.array([-65, -59, 0])*DEG)
 rng = np.random.default_rng(31); lo = np.array([-150, -40, -65, -720, -720, -720])*DEG; hi = np.array([150, 155, 150, 720, 720, 720])*DEG
 Q = rng.uniform(lo, hi, (4000, 6)); Q = Q[Q[:, 2] >= UM(np.pi/2 - Q[:, 1])][:1000]; assert len(Q) == 1000
-s = dict.fromkeys(["T", "JH", "J", "hh", "dh", "ghep", "kh", "dr", "J11", "q1", "q6"], 0.)
+s = dict.fromkeys(["T", "JH", "J", "hh", "dh", "dn", "c2", "q1", "q6"], 0.)
 for q in Q:
     v = bien(q); T = iT6(q); JH = JH_so(q); R = T[0][:3, :3]; J = np.block([[R, np.zeros((3, 3))], [np.zeros((3, 3)), R]]) @ JH
-    for n, i in (("eq:T56_J", 5), ("eq:T46", 4), ("eq:T36_J", 3), ("eq:T26", 2), ("eq:T16", 1), ("eq:T06_J", 0)): s["T"] = max(s["T"], abs(tinh(n, v) - T[i]).max())
+    for n, i in (("eq:T56_J", 5), ("eq:T46", 4), ("eq:T36_J", 3), ("eq:T26", 2), ("eq:T16", 1)): s["T"] = max(s["T"], abs(tinh(n, v) - T[i]).max())
     s["JH"] = max(s["JH"], abs(np.column_stack([tinh(f"eq:JH{k}", v).ravel() for k in range(1, 7)]) - JH).max())
-    s["ghep"] = max(s["ghep"], abs(tinh("eq:JH_ghep", v) - JH).max())
-    s["kh"] = max([s["kh"]] + [abs(eval(x, {}, v) - v[a]) for a, b in KH for x in b])
-    s["dr"] = max([s["dr"]] + [abs(eval(x, {}, v) - JH[("p", "\\Phi").index(l)*3 + "xyz".index(h), k-1]) for k, d in DR.items() for (l, h), b in d.items() for x in b])
-    mk, r2 = T[1][0, :3], T[1][2, :3]; s["J11"] = max(s["J11"], abs(R[0] @ mk - v["c1"]), abs(R[0] @ r2 - v["s1"]), abs(v["c1"]*v["wy"] - v["s1"]*v["rho"] - J[0, 0]))
+    s["c2"] = max([s["c2"]] + [abs(eval(b, {}, v) - v[a]) for a, b in C2.items()])
+    s["dn"] = max(s["dn"], abs(np.column_stack([tinh(f"dn{k}", v).ravel() for k in range(1, 7)]) - JH).max())
     s["J"] = max(s["J"], abs(tinh("eq:J_cuoi", v) - J).max()); s["hh"] = max(s["hh"], abs(J_hinh(q) - J).max()); s["dh"] = max(s["dh"], abs(J_dao_ham(q) - J).max())
     a, b = q.copy(), q.copy(); a[0] += 1; b[5] += 1
     s["q1"] = max(s["q1"], abs(JH_so(a) - JH).max()); s["q6"] = max(s["q6"], abs(J_hinh(b) - J).max())
 print("\n1000 tư thế ngẫu nhiên trong giới hạn khớp, sai số tuyệt đối lớn nhất (m/rad hoặc không thứ nguyên)")
 kt("các ma trận iT6 in trong chương 3 = tích ma trận D-H", s["T"] < 1e-12, f"{s['T']:.1e}")
-kt("sáu cột J_H in trong chương 3 = J_H tính từ iT6", s["JH"] < 1e-12, f"{s['JH']:.1e}")
-kt("ma trận J_H ghép đầy đủ in trong chương 3", s["ghep"] < 1e-12, f"{s['ghep']:.1e}")
-kt("các phần tử của 3T6 và ký hiệu phụ (r, w, u, m, ρ, g, h): mọi vế bằng nhau", s["kh"] < 1e-12, f"{s['kh']:.1e}")
-kt("36 đạo hàm riêng ở Bước 2: mọi vế trung gian bằng phần tử của J_H", s["dr"] < 1e-12, f"{s['dr']:.1e}")
-kt("ví dụ khai triển J11 ở Bước 3", s["J11"] < 1e-12, f"{s['J11']:.1e}")
+kt("24 phần tử r^(w), w, 0R6, pE in trong chương 2 = tích ma trận D-H", s["c2"] < 1e-12, f"{s['c2']:.1e}")
+kt("sáu cột J_H in trong chương 3 (vế kết quả) = J_H tính từ iT6", s["JH"] < 1e-12, f"{s['JH']:.1e}")
+kt("sáu cột J_H in trong chương 3 (vế công thức slide 110)", s["dn"] < 1e-12, f"{s['dn']:.1e}")
 kt("J rút gọn in trong chương 3 = diag(0R6, 0R6) J_H", s["J"] < 1e-12, f"{s['J']:.1e}")
 kt("J = [z x (pE - O); z]", s["hh"] < 1e-12, f"{s['hh']:.1e}")
 kt("J = đạo hàm số của động học thuận (bước 1e-5 rad)", s["dh"] < 1e-8, f"{s['dh']:.1e}")

@@ -31,6 +31,7 @@ def py(s):
     s = s.replace("\\\n", " ")
     s = re.sub(r"\\boxed\{((?:[^{}]|\{[^{}]*\})*(?:\{[^{}]*\{[^{}]*\}[^{}]*\})*)\}", r"\1", s)
     s = re.sub(r"\\(big|Big|left|right)(?![a-z])|\\[,;! ]|\\q?quad|\\text\{.*?\}|&|\\ |\s", "", s)
+    s = s.replace("\\{", "(").replace("\\}", ")").replace("[", "(").replace("]", ")")
     s = re.sub(r"\\(cos|sin)\\Phi_([xyz])", r"\1(P\2)", s); s = re.sub(r"\\Phi_([xyz])", r"P\1", s); s = re.sub(r"\\theta_(\d)", r"theta\1", s)
     s = s.replace(r"\atantwo", "AT").replace(r"\pm", "e*").replace("^2", "**2").replace(r"\sqrt", "SQ")
     while r"\frac" in s: s = re.sub(r"\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}", r"((\1)/(\2))", s)
@@ -48,10 +49,11 @@ def dong(nhan):  # các dòng "vế = vế = ..." của khối, mỗi dòng mộ
 def ma_tran(nhan, i=0): return [[o.strip() for o in h.split("&")] for h in re.split(r"\\\\(?:\[\w+\])?", khoi(nhan).split(r"\begin{bmatrix}")[i+1].split(r"\end{bmatrix}")[0]) if h.strip()]
 HAM = {"AT": np.arctan2, "SQ": lambda x: np.sqrt(np.maximum(x, 0)), "cos": np.cos, "sin": np.sin}
 def ev(x, v): return eval(x, HAM, v)
-Z4, TP, P12, E123, X5, K = (dong("eq:ik_" + n) for n in ("z4", "P", "p12", "e", "x5", "k"))
+Z4, TP, P12, X5 = (dong("eq:ik_" + n) for n in ("z4", "P", "p12", "x5"))
 S3 = [py(x) for x in khoi("eq:ik_s3").split(r"\Rightarrow")[1].split("=")]; T3 = py(khoi("eq:ik_t3").split("=")[1]); T2 = py(khoi("eq:ik_t2").split("=")[1])
 T1 = [py(x) for x in re.findall(r"\\theta_1 &= (\\atantwo\(.*?\))", khoi("eq:ik_t1"))]; Ff = [py(x) for x in khoi("eq:ik_f").split("=")[1:]]
-T4 = py(khoi("eq:ik_t4").split("=")[-1]); T5 = dong("eq:ik_t5"); T5C = py(khoi("eq:ik_t5").split("=")[-1])
+T4 = py(khoi("eq:ik_t4").split("=", 1)[-1]); HE4 = dong("eq:ik_he_t4"); assert len(HE4) == 2
+T5 = [[py(x) for x in h.split("=")] for h in re.split(r"\\\\\[4pt\]", khoi("eq:ik_t5").split(r"\begin{aligned}")[1].split(r"\end{aligned}")[0].replace("\\\\\n      &\\quad", "").replace(r"\Rightarrow", ""))]; assert [h[0] for h in T5] == ["c5", "s5", "theta5"]; T5C = T5[2][1]
 
 def giai(T, t6, e, n1=0):  # θ1..θ5 và f theo đúng thứ tự công thức của báo cáo; n1: nghiệm θ1 thứ mấy
     v = {f"{k}{x}": T[i, j] for j, k in enumerate("noa") for i, x in enumerate("xyz")}
@@ -62,9 +64,8 @@ def giai(T, t6, e, n1=0):  # θ1..θ5 và f theo đúng thứ tự công thức 
     v["b"] = ev(S3[1], v); ngoai = abs(v["b"]) > 1 + 1e-12; v["b"] = np.clip(v["b"], -1, 1)
     v["theta3"] = ev(T3, v); v["s3"], v["c3"] = np.sin(v["theta3"]), np.cos(v["theta3"])
     v["theta2"] = ev(T2, v); v["s2"], v["c2"] = np.sin(v["theta2"]), np.cos(v["theta2"]); w = v["theta2"] + v["theta3"]; v["s23"], v["c23"] = np.sin(w), np.cos(w)
-    for h in E123: v[h[0]] = ev(h[1], v)
     v["f"] = np.where(ngoai, np.nan, ev(Ff[0], v)); v["theta4"] = ev(T4, v); v["s4"], v["c4"] = np.sin(v["theta4"]), np.cos(v["theta4"])
-    for h in X5 + K + T5[:2]: v[h[0]] = ev(h[1], v)
+    for h in X5 + T5[:2]: v[h[0]] = ev(h[1], v)
     v["theta5"] = ev(T5C, v); v["theta6"] = t6; return v
 def goc(v): return np.array([v[f"theta{i}"] for i in range(1, 7)], float)
 def f_(T, e): return lambda x: giai(T, x, e)["f"]
@@ -123,22 +124,22 @@ if __name__ == "__main__":
     rng = np.random.default_rng(41); lo = np.array([-150, -40, -65, -720, -720, -720])*DEG; hi = np.array([150, 155, 150, 720, 720, 720])*DEG
     Q = rng.uniform(lo, hi, (4000, 6)); Q = Q[Q[:, 2] >= UM(np.pi/2 - Q[:, 1])][:1000]; assert len(Q) == 1000
     print("1000 tư thế ngẫu nhiên trong giới hạn khớp: từng công thức của chương 4 tại nghiệm đúng")
-    s = dict.fromkeys(["vt", "p12", "he", "e", "A4", "A5", "k", "goc", "t1", "rpy", "dao", "trS"], 0.); mx = lambda k, *x: s.update({k: max([s[k]] + [float(np.max(abs(np.asarray(y)))) for y in x])})
+    s = dict.fromkeys(["vt", "p12", "e", "A4", "A5", "k", "goc", "t1", "rpy", "dao", "trS"], 0.); mx = lambda k, *x: s.update({k: max([s[k]] + [float(np.max(abs(np.asarray(y)))) for y in x])})
     def mt(nhan, i, v, M):  # so các phần tử không phải × của ma trận in ra với M
         return [ev(py(o), v) - M[r, c] for r, h in enumerate(ma_tran(nhan, i)) for c, o in enumerate(h) if r"\times" not in o]
     for q in Q:
         a = A(q); T = fk(q); I = np.linalg.inv; e = 1 if np.cos(q[2]) >= 0 else -1; T4_ = T @ I(a[5]) @ I(a[4]); n1 = int(np.argmin([lech(giai(T, q[5], e, k)["theta1"], q[0]) for k in (0, 1)])); v = giai(T, q[5], e, n1)
         v["s5"], v["c5"] = np.sin(q[4]), np.cos(q[4]); mx("goc", lech(goc(v), q), v["f"])
-        mx("vt", mt("eq:ik_nghich_dao", 0, v, I(a[5])), mt("eq:ik_nghich_dao", 1, v, I(a[4])), mt("eq:ik_VT_cot34", 0, v, T4_))
+        mx("vt", [v["z4x"], v["z4y"], v["z4z"]] - T4_[:3, 2], [v["xP"], v["yP"], v["zP"]] - T4_[:3, 3])
         mx("p12", mt("eq:ik_VT_VF1", 0, v, I(a[0]) @ T4_), mt("eq:ik_VT_VF1", 1, v, a[1] @ a[2] @ a[3]), [ev(h[1], v) - ev(h[2], v) for h in P12], v["b"] - v["s3"])
-        mx("he", [ev(h[0], v) - ev(h[1], v) for h in dong("eq:ik_he_t2")]); C = I(a[0] @ a[1] @ a[2]) @ T4_
-        mx("A4", mt("eq:ik_A4", 0, v, a[3])); mx("e", [v["e1"], v["e2"], v["e3"]] - C[:3, 2], [ev(h[0], v) - ev(h[1], v) for h in dong("eq:ik_t4")[:2]])
-        mx("A5", mt("eq:ik_A5", 0, v, a[4])); mx("k", [v["k1"], v["k2"], v["k3"]] - (I(a[0] @ a[1] @ a[2]) @ T @ I(a[5]))[:3, 0]); mx("trS", [ev(h[0], v) - ev(h[1], v) for h in dong("eq:ik_truc_S")])
+        C = I(a[0] @ a[1] @ a[2]) @ T4_
+        mx("A4", mt("eq:ik_A4", 0, v, a[3])); mx("e", [ev(HE4[0][1], v), ev(HE4[1][1], v), v["f"] + .5] - C[:3, 2], [ev(h[0], v) - ev(h[1], v) for h in HE4])
+        mx("A5", mt("eq:ik_A5", 0, v, a[4])); mx("k", [v["x5x"], v["x5y"], v["x5z"]] - (T @ I(a[5]))[:3, 0], [ev(T5[0][1], v), ev(T5[1][1], v)] - (I(a[0] @ a[1] @ a[2] @ a[3]) @ T @ I(a[5]))[:2, 0]); mx("trS", [ev(h[0], v) - ev(h[1], v) for h in dong("eq:ik_truc_S")])
         g = {}
         for h in dong("eq:ik_dao_huong"): g[h[0]] = ev(h[1], {**v, **g})
         rx, ry, rz = dh(0, 0, 0, g["Px"]), dh(np.pi/2, 0, 0, 0) @ dh(0, 0, 0, g["Py"]) @ dh(-np.pi/2, 0, 0, 0), dh(g["Pz"], 0, 0, 0); mx("rpy", (rz @ ry @ rx)[:3, :3] - T[:3, :3])
-    for k, ten in (("rpy", "phép đảo hướng, thế lại Rot(Z)Rot(Y)Rot(X)"), ("vt", "A5⁻¹, A6⁻¹, trục z4 và điểm P"), ("p12", "các ma trận VT, VF tìm θ1; p1, p2, sinθ3"), ("he", "hệ phương trình tìm θ2"),
-                   ("A4", "ma trận A4"), ("e", "e1, e2, e3 và hệ tìm θ4"), ("A5", "ma trận A5"), ("k", "k1, k2, k3"), ("trS", "phương trình (dạng TH5) khi P nằm trên trục S"), ("goc", "θ1..θ5 tính từ θ6 = góc ban đầu, f(θ6) = 0")):
+    for k, ten in (("rpy", "phép đảo hướng, thế lại Rot(Z)Rot(Y)Rot(X)"), ("vt", "trục z4 và điểm P"), ("p12", "các ma trận VT, VF tìm θ1; p1, p2, sinθ3"), 
+                   ("A4", "ma trận A4"), ("e", "hệ tìm θ4 và f(θ6) = cột 3 của (A1A2A3)⁻¹ 0T4"), ("A5", "ma trận A5"), ("k", "trục x5; cosθ5, sinθ5 = cột 1 của A5"), ("trS", "phương trình (dạng TH5) khi P nằm trên trục S"), ("goc", "θ1..θ5 tính từ θ6 = góc ban đầu, f(θ6) = 0")):
         kt(ten, s[k] < 1e-9, f"{s[k]:.1e}")
 
     print("\nGiải ngược 1000 tư thế đó, chỉ dùng công thức của báo cáo")
@@ -163,13 +164,12 @@ if __name__ == "__main__":
     dat = lambda q: abs(q[0]) <= 150*DEG+1e-6 and -40*DEG-1e-6 <= q[1] <= 155*DEG+1e-6 and UM(np.pi/2-q[1])-1e-6 <= q[2] <= 150*DEG+1e-6
     kt("cột giới hạn", all((h[6] == "đạt") == dat(min(N, key=lambda x: lech(np.array(h[:6])*DEG, x).max())) for h in B)); kt("số nghiệm trong giới hạn = 5 (Năm)", sum(h[6] == "đạt" for h in B) == 5 and "Năm nghiệm nằm trong giới hạn" in TEX)
     v = giai(T, 45*DEG, 1); vd = khoi("eq:ik_vi_du"); at = [[so(x) for x in m] for m in re.findall(r"\\atantwo\((.*?);\\ (.*?)\) = (.*?)\^", vd)]
-    dung = [(v["yP"], v["xP"], v["theta1"]), (v["b"], v["c3"], v["theta3"]), ((A2+D4*v["s3"])*v["p2"]+D4*v["c3"]*v["p1"], (A2+D4*v["s3"])*v["p1"]-D4*v["c3"]*v["p2"], v["theta2"]), (-v["e1"], v["e2"], v["theta4"]), (v["s5"], v["c5"], v["theta5"])]
+    dung = [(v["yP"], v["xP"], v["theta1"]), (v["b"], v["c3"], v["theta3"]), ((A2+D4*v["s3"])*v["p2"]+D4*v["c3"]*v["p1"], (A2+D4*v["s3"])*v["p1"]-D4*v["c3"]*v["p2"], v["theta2"]), (*eval(T4, {**HAM, "AT": lambda a, b: (a, b)}, v), v["theta4"]), (v["s5"], v["c5"], v["theta5"])]
     kt("năm phép tính ATAN2 của ví dụ", len(at) == 5 and all(abs(a[0]-d[0]) < 6e-5 and abs(a[1]-d[1]) < 6e-5 and abs(a[2]-d[2]/DEG) < .0051 for a, d in zip(at, dung)))
     ds = [so(x) for x in re.findall(r"-?\d+\{,\}\d+", vd.split(r"\eqref{eq:ik_t1}")[0])] + [so(x) for x in re.findall(r"(?:p_1|p_2|b) = (-?\d+\{,\}\d+)", vd)]
     kt("z4, P, p1, p2, b của ví dụ", len(ds) == 9 and np.allclose(ds, [v["z4x"], v["z4y"], v["z4z"], v["xP"], v["yP"], v["zP"], v["p1"], v["p2"], v["b"]], atol=6e-5))
     H = [np.array(re.findall(r"\((-?\d+),(-?[\d.]+)\)", x), float) for x in re.findall(r"plot\[smooth\] coordinates \{(.*?)\}", TEX)]
     kt("đồ thị f(θ6)", len(H) == 2 and all(np.allclose(f_(T, e)(h[:, 0]*DEG), h[:, 1], atol=6e-5) for h, e in zip(H, (1, -1))))
-    kt("bán kính 98,7 mm và khoảng cách 180 mm của đường tròn P", abs(np.sin(AL)*D5-.0987) < 1e-12 and abs(D6+D5/2-.18) < 1e-12)
     for tep in ("khop_theo_theta6.m", "dong_hoc_nguoc.m"):
         kt(f"{tep} in trong báo cáo = tệp thật", "\n" + open(GOC / "mo_phong/chuong4" / tep, encoding="utf-8").read().replace("\r", "").strip() + "\n\\end{lstlisting}" in TEX)
     kt("kết quả in ra trùng bảng nghiệm", all(re.search(r"\n\s+%d\s+" % (i+1) + r"\s+".join(re.escape(f"{x:.2f}") for x in h[:6]) + r"\s+" + {"đạt": "dat", "ngoài": "ngoai"}[h[6]], TEX) for i, h in enumerate(B)))

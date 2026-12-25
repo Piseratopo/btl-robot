@@ -27,8 +27,6 @@ Khi hướng được cho bằng ba góc quay $\Phi_x, \Phi_y, \Phi_z$ quanh cá
    = Rot(Z, \Phi_z)\,Rot(Y, \Phi_y)\,Rot(X, \Phi_x).
    \label{eq:ik_RPY}
 \end{equation}
-Đây là ba góc quay hữu hạn thực hiện lần lượt, còn $\dot\Phi_x, \dot\Phi_y, \dot\Phi_z$ ở Chương~3 là ba thành phần của tốc độ góc tức thời quanh $x_0, y_0, z_0$.
-
 Ngược lại, ba góc này được tính từ $\mathbf{n}, \mathbf{o}, \mathbf{a}$ bằng phép đảo hướng \cite[slide~79]{bai_giang_robot}:
 \begin{equation}
 \begin{aligned}
@@ -38,11 +36,11 @@ Ngược lại, ba góc này được tính từ $\mathbf{n}, \mathbf{o}, \mathb
 \end{aligned}
 \label{eq:ik_dao_huong}
 \end{equation}
-Khi $\Phi_y = \pm 90^\circ$ thì $n_x = n_y = 0$ và chỉ xác định được tổng hoặc hiệu của $\Phi_x, \Phi_z$; khi đó có thể chọn $\Phi_z = 0$. Chiều tính từ ba góc ra ma trận~\eqref{eq:ik_RPY} luôn thực hiện được. Vì vậy, các mục sau coi ma trận ${}^0\mathbf{T}_6$ là đã biết.
+Khi $\Phi_y = \pm 90^\circ$ thì chọn $\Phi_z = 0$. Các mục sau coi ma trận ${}^0\mathbf{T}_6$ là đã biết.
 
 \subsection{Các dạng động học đảo giải tích cơ sở}
 
-Hàm $\atantwo(y, x)$ trả về góc trong khoảng $(-180^\circ,\ 180^\circ]$ theo dấu của cả $y$ và $x$, nên dùng được cả khi $x = 0$. Bảng~\ref{tab:ik_dang_co_so} liệt kê các dạng phương trình trong bài giảng được dùng ở chương này.
+Hàm $\atantwo(y, x)$ trả về góc trong khoảng $(-180^\circ,\ 180^\circ]$. Các dạng phương trình được dùng ở chương này cho trong Bảng~\ref{tab:ik_dang_co_so}.
 
 \begin{table}[!htb]
    \centering
@@ -88,44 +86,16 @@ Nhân lần lượt $\mathbf{A}_1^{-1}, \mathbf{A}_2^{-1}, \dots$ vào bên trá
 \end{aligned}
 \label{eq:ik_VT_trai}
 \end{equation}
-Theo \eqref{eq:T46}, $VF_4$ có hai hằng số ở vị trí $(3,3)$ và $(3,4)$, nhưng các phần tử tương ứng của $VT_4$ còn chứa bốn ẩn $\theta_1, \dots, \theta_4$. Nguyên nhân là cổ tay không cầu: ba trục R, B, T không cắt nhau tại một điểm vì $d_5 \neq 0$, nên không tách được vị trí khỏi hướng.
-
-Vì vậy, báo cáo chuyển thêm $\mathbf{A}_6$ và $\mathbf{A}_5$ sang vế trái bằng cách nhân nghịch đảo của chúng vào bên phải:
+Theo~\eqref{eq:T46}, $VF_4$ có hằng số ở vị trí $(3,3)$ và $(3,4)$, nhưng các phần tử tương ứng của $VT_4$ còn chứa bốn ẩn $\theta_1, \dots, \theta_4$. Cổ tay của robot không phải cổ tay cầu ($d_5 \neq 0$) nên không tách được vị trí khỏi hướng. Vì vậy, chuyển thêm $\mathbf{A}_6$ và $\mathbf{A}_5$ sang vế trái:
 \begin{equation}
    {}^0\mathbf{T}_6\,\mathbf{A}_6^{-1}(\theta_6)\,\mathbf{A}_5^{-1}(\theta_5) = \mathbf{A}_1(\theta_1)\,\mathbf{A}_2(\theta_2)\,\mathbf{A}_3(\theta_3)\,\mathbf{A}_4(\theta_4) = {}^0\mathbf{T}_4.
    \label{eq:ik_T04}
 \end{equation}
-Mục sau cho thấy cột 3 và cột 4 của vế trái chỉ phụ thuộc $\theta_6$. Nhờ đó, nếu biết $\theta_6$ thì năm góc còn lại đều tính được bằng các dạng cơ sở, còn $\theta_6$ được xác định từ phần tử hằng số của $\mathbf{A}_4$.
+Cột 3 và cột 4 của vế trái chỉ phụ thuộc $\theta_6$. Do đó $\theta_1, \dots, \theta_5$ được tính theo $\theta_6$ bằng các dạng cơ sở, còn $\theta_6$ xác định từ phần tử hằng số của $\mathbf{A}_4$.
 
 \subsection{Vị trí điểm P và trục \texorpdfstring{$z_4$}{z4} theo \texorpdfstring{$\theta_6$}{theta6}}
 
-Từ~\eqref{eq:T45_T56} với $\alpha_5 = +60^\circ$, hai ma trận nghịch đảo là
-\begin{equation}
-   \mathbf{A}_6^{-1} = \begin{bmatrix}
-      c_6 & s_6 & 0 & 0 \\
-      -s_6 & c_6 & 0 & 0 \\
-      0 & 0 & 1 & -d_6 \\
-      0 & 0 & 0 & 1
-   \end{bmatrix}, \qquad
-   \mathbf{A}_5^{-1} = \begin{bmatrix}
-      c_5 & s_5 & 0 & 0 \\[2pt]
-      -\frac{1}{2} s_5 & \frac{1}{2} c_5 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} d_5 \\[4pt]
-      \frac{\sqrt{3}}{2} s_5 & -\frac{\sqrt{3}}{2} c_5 & \frac{1}{2} & -\frac{1}{2} d_5 \\[2pt]
-      0 & 0 & 0 & 1
-   \end{bmatrix}.
-   \label{eq:ik_nghich_dao}
-\end{equation}
-Nhân ${}^0\mathbf{T}_6$ với hai ma trận này. Cột 3 và cột 4 của $\mathbf{A}_5^{-1}$ không chứa $\theta_5$, nên cột 3 và cột 4 của vế trái~\eqref{eq:ik_T04} chỉ còn phụ thuộc $\theta_6$:
-\begin{equation}
-   {}^0\mathbf{T}_6\,\mathbf{A}_6^{-1}\,\mathbf{A}_5^{-1} = \begin{bmatrix}
-      \times & \times & z_{4x} & x_P \\
-      \times & \times & z_{4y} & y_P \\
-      \times & \times & z_{4z} & z_P \\
-      0 & 0 & 0 & 1
-   \end{bmatrix}.
-   \label{eq:ik_VT_cot34}
-\end{equation}
-Cột 3 là vectơ đơn vị của trục $z_4$ (trục B):
+Từ~\eqref{eq:T45_T56}, cột 3 của vế trái~\eqref{eq:ik_T04} là vectơ đơn vị của trục $z_4$ (trục B):
 \begin{equation}
 \begin{aligned}
    z_{4x} &= \frac{\sqrt{3}}{2} (s_6 n_x + c_6 o_x) + \frac{1}{2} a_x, \\[2pt]
@@ -143,7 +113,6 @@ Cột 4 là tọa độ điểm P, giao điểm của trục R và trục B:
 \end{aligned}
 \label{eq:ik_P}
 \end{equation}
-Khi $\theta_6$ thay đổi, P chạy trên một đường tròn bán kính $\frac{\sqrt{3}}{2} d_5 = 98{,}7\ \text{mm}$, có tâm nằm trên trục T và cách mặt bích $d_6 + \frac{1}{2} d_5 = 180\ \text{mm}$. Với cổ tay cầu ($d_5 = 0$), P là một điểm cố định.
 
 \subsection{Tìm \texorpdfstring{$\theta_1$}{theta1}}
 
@@ -168,7 +137,7 @@ Viết riêng cột 4 của hai vế:
    \end{bmatrix}.
    \label{eq:ik_VT_VF1}
 \end{equation}
-Phần tử $(3,4)$ của vế phải bằng $0$. Cân bằng phần tử này được phương trình dạng TH4:
+Cân bằng phần tử $(3,4)$, được phương trình dạng TH4:
 \begin{equation}
    x_P s_1 - y_P c_1 = 0 \ \Rightarrow\
    \left[\begin{aligned}
@@ -177,8 +146,6 @@ Phần tử $(3,4)$ của vế phải bằng $0$. Cân bằng phần tử này �
    \end{aligned}\right.
    \label{eq:ik_t1}
 \end{equation}
-Hai nghiệm lệch nhau $180^\circ$, ứng với robot quay mặt về phía P hoặc quay lưng lại.
-
 \subsection{Tìm \texorpdfstring{$\theta_3$ và $\theta_2$}{theta3 và theta2}}
 
 Cân bằng phần tử $(1,4)$ và $(2,4)$ của~\eqref{eq:ik_VT_VF1}, với $\theta_1$ đã biết:
@@ -191,31 +158,21 @@ Cân bằng phần tử $(1,4)$ và $(2,4)$ của~\eqref{eq:ik_VT_VF1}, với $\
 \right.
 \label{eq:ik_p12}
 \end{equation}
-Hệ này có dạng giống robot Planar \cite[slide~77, 83]{bai_giang_robot}. Bình phương rồi cộng hai phương trình, với $c_2 s_{23} - s_2 c_{23} = s_3$:
+Bình phương rồi cộng hai phương trình \cite[slide~77, 83]{bai_giang_robot}:
 \begin{equation}
    p_1^2 + p_2^2 = a_2^2 + d_4^2 + 2 a_2 d_4 s_3
    \ \Rightarrow\
    s_3 = \frac{p_1^2 + p_2^2 - a_2^2 - d_4^2}{2 a_2 d_4} = b.
    \label{eq:ik_s3}
 \end{equation}
-Phương trình có dạng TH2 nên $\theta_3$ có hai nghiệm:
+Đây là dạng TH2:
 \begin{equation}
    \theta_3 = \atantwo\big(b,\ \pm\sqrt{1 - b^2}\big).
    \label{eq:ik_t3}
 \end{equation}
-Nếu $|b| > 1$, điểm P nằm ngoài tầm với của hai cánh tay và giá trị $\theta_6$ đang xét không cho nghiệm.
+Nếu $|b| > 1$ thì điểm P nằm ngoài tầm với.
 
-Thay $s_{23} = s_2 c_3 + c_2 s_3$ và $c_{23} = c_2 c_3 - s_2 s_3$ vào~\eqref{eq:ik_p12}:
-\begin{equation}
-\left\{
-\begin{aligned}
-   (a_2 + d_4 s_3) c_2 + d_4 c_3 s_2 &= p_1 \\
-   (a_2 + d_4 s_3) s_2 - d_4 c_3 c_2 &= p_2
-\end{aligned}
-\right.
-\label{eq:ik_he_t2}
-\end{equation}
-Đây là dạng TH7 với $a = a_2 + d_4 s_3$, $b = -d_4 c_3$, $c = p_1$, $d = p_2$, do đó:
+Khai triển $s_{23}$ và $c_{23}$, hệ~\eqref{eq:ik_p12} có dạng TH7 với $a = a_2 + d_4 s_3$, $b = -d_4 c_3$, $c = p_1$, $d = p_2$:
 \begin{equation}
    \theta_2 = \atantwo\big((a_2 + d_4 s_3) p_2 + d_4 c_3 p_1,\ (a_2 + d_4 s_3) p_1 - d_4 c_3 p_2\big).
    \label{eq:ik_t2}
@@ -233,27 +190,16 @@ Chuyển tiếp $\mathbf{A}_2$ và $\mathbf{A}_3$ sang vế trái:
    \end{bmatrix}.
    \label{eq:ik_A4}
 \end{equation}
-Lấy ${}^0\mathbf{R}_3$ từ~\eqref{eq:T03}, cột 3 của vế trái là ${}^0\mathbf{R}_3^T\,\mathbf{z}_4$, có ba phần tử:
-\begin{equation}
-\begin{aligned}
-   e_1 &= c_{23} (c_1 z_{4x} + s_1 z_{4y}) + s_{23} z_{4z}, \\
-   e_2 &= s_1 z_{4x} - c_1 z_{4y}, \\
-   e_3 &= s_{23} (c_1 z_{4x} + s_1 z_{4y}) - c_{23} z_{4z}.
-\end{aligned}
-\label{eq:ik_e}
-\end{equation}
-Phần tử $(3,3)$ của $\mathbf{A}_4$ là hằng số $\cos\alpha_4 = \frac{1}{2}$, tức góc giữa trục R và trục B luôn bằng $60^\circ$. Cân bằng phần tử này:
+Cân bằng phần tử $(3,3)$, là hằng số $\cos\alpha_4 = \frac{1}{2}$, với ${}^0\mathbf{R}_3$ lấy từ~\eqref{eq:T03}:
 \begin{equation}
    f(\theta_6) = s_{23} (c_1 z_{4x} + s_1 z_{4y}) - c_{23} z_{4z} - \frac{1}{2} = 0.
    \label{eq:ik_f}
 \end{equation}
-Theo~\eqref{eq:ik_z4}--\eqref{eq:ik_t2}, các góc $\theta_1, \theta_2, \theta_3$ và vectơ $\mathbf{z}_4$ đều là hàm của $\theta_6$, nên~\eqref{eq:ik_f} là phương trình một ẩn $\theta_6$.
-
-Nếu $d_5 = 0$, các góc $\theta_1, \theta_2, \theta_3$ không phụ thuộc $\theta_6$ và~\eqref{eq:ik_f} có dạng $a\cos\theta_6 + b\sin\theta_6 = c$ (dạng TH5), giải được bằng công thức. Với MPX2600, $d_5 \neq 0$ nên~\eqref{eq:ik_f} không thuộc dạng cơ sở nào và báo cáo giải bằng phương pháp số. Với mỗi dấu của $c_3$ trong~\eqref{eq:ik_t3}:
+Theo~\eqref{eq:ik_z4}--\eqref{eq:ik_t2}, các góc $\theta_1, \theta_2, \theta_3$ và vectơ $\mathbf{z}_4$ đều là hàm của $\theta_6$, nên~\eqref{eq:ik_f} là phương trình một ẩn $\theta_6$. Phương trình này không thuộc dạng cơ sở nào nên được giải bằng phương pháp số. Với mỗi dấu của $c_3$ trong~\eqref{eq:ik_t3}:
 \begin{enumerate}
-   \item Chia khoảng $[-180^\circ,\ 180^\circ]$ của $\theta_6$ thành các đoạn $1^\circ$ và tính $f$ tại các nút. Tại các góc $\theta_6$ có $|b| = 1$, là biên tầm với (tay duỗi thẳng), $\theta_3$ thay đổi rất nhanh theo $\theta_6$ do có căn bậc hai trong~\eqref{eq:ik_t3}. Vì vậy các nút được chia dày dần về phía biên. Vùng P gần trục S cũng được chia dày như vậy vì $\theta_1$ thay đổi nhanh.
-   \item Trên mỗi đoạn mà $f$ đổi dấu, tìm nghiệm bằng cách thu hẹp dần đoạn (hàm \texttt{fzero}).
-   \item Nếu $|f|$ có cực tiểu mà $f$ không đổi dấu, tìm điểm cực trị (hàm \texttt{fminbnd}) để không bỏ sót hai nghiệm sát nhau hoặc nghiệm kép.
+   \item Chia khoảng $[-180^\circ,\ 180^\circ]$ của $\theta_6$ thành các đoạn $1^\circ$, chia dày hơn ở biên tầm với ($|b| = 1$) và chỗ P gần trục S, rồi tính $f$ tại các nút.
+   \item Trên mỗi đoạn mà $f$ đổi dấu, tìm nghiệm bằng hàm \texttt{fzero}.
+   \item Tại chỗ $|f|$ có cực tiểu mà $f$ không đổi dấu, tìm cực trị bằng hàm \texttt{fminbnd} để không bỏ sót hai nghiệm sát nhau hoặc nghiệm kép.
    \item Thế từng nghiệm vào động học thuận và loại các nghiệm không cho lại đúng ${}^0\mathbf{T}_6$.
 \end{enumerate}
 
@@ -263,11 +209,14 @@ Với mỗi nghiệm $\theta_6$, cân bằng phần tử $(1,3)$ và $(2,3)$ c�
 \begin{equation}
    \left\{
    \begin{aligned}
-      -\frac{\sqrt{3}}{2} s_4 &= e_1 \\
-      \frac{\sqrt{3}}{2} c_4 &= e_2
+      -\frac{\sqrt{3}}{2} s_4 &= c_{23} (c_1 z_{4x} + s_1 z_{4y}) + s_{23} z_{4z} \\
+      \frac{\sqrt{3}}{2} c_4 &= s_1 z_{4x} - c_1 z_{4y}
    \end{aligned}
    \right.
-   \ \Rightarrow\ \theta_4 = \atantwo(-e_1,\ e_2).
+   \label{eq:ik_he_t4}
+\end{equation}
+\begin{equation}
+   \Rightarrow\ \theta_4 = \atantwo\big(-c_{23} (c_1 z_{4x} + s_1 z_{4y}) - s_{23} z_{4z},\ s_1 z_{4x} - c_1 z_{4y}\big).
    \label{eq:ik_t4}
 \end{equation}
 
@@ -288,25 +237,15 @@ Cột 1 của tích ${}^0\mathbf{T}_6\,\mathbf{A}_6^{-1}$ là vectơ đơn vị 
    x_{5z} = c_6 n_z - s_6 o_z.
    \label{eq:ik_x5}
 \end{equation}
-Nhân với $\big(\mathbf{A}_1\,\mathbf{A}_2\,\mathbf{A}_3\big)^{-1}$, cột này trở thành
+Cân bằng phần tử $(1,1)$ và $(2,1)$ của~\eqref{eq:ik_A5}, được dạng TH1:
 \begin{equation}
 \begin{aligned}
-   k_1 &= c_{23} (c_1 x_{5x} + s_1 x_{5y}) + s_{23} x_{5z}, \\
-   k_2 &= s_1 x_{5x} - c_1 x_{5y}, \\
-   k_3 &= s_{23} (c_1 x_{5x} + s_1 x_{5y}) - c_{23} x_{5z}.
+   c_5 &= c_4 \big[c_{23} (c_1 x_{5x} + s_1 x_{5y}) + s_{23} x_{5z}\big] + s_4 (s_1 x_{5x} - c_1 x_{5y}) \\[4pt]
+   s_5 &= \frac{1}{2} c_4 (s_1 x_{5x} - c_1 x_{5y}) - \frac{1}{2} s_4 \big[c_{23} (c_1 x_{5x} + s_1 x_{5y}) + s_{23} x_{5z}\big] \\
+      &\quad - \frac{\sqrt{3}}{2} \big[s_{23} (c_1 x_{5x} + s_1 x_{5y}) - c_{23} x_{5z}\big] \\[4pt]
+   \Rightarrow\ \theta_5 &= \atantwo(s_5,\ c_5).
 \end{aligned}
-\label{eq:ik_k}
-\end{equation}
-Nhân tiếp với $\mathbf{A}_4^{-1}$ rồi cân bằng phần tử $(1,1)$ và $(2,1)$, được dạng TH1:
-\begin{equation}
-   \left\{
-   \begin{aligned}
-      c_5 &= c_4 k_1 + s_4 k_2 \\
-      s_5 &= \frac{1}{2} (c_4 k_2 - s_4 k_1) - \frac{\sqrt{3}}{2} k_3
-   \end{aligned}
-   \right.
-   \ \Rightarrow\ \theta_5 = \atantwo(s_5,\ c_5).
-   \label{eq:ik_t5}
+\label{eq:ik_t5}
 \end{equation}
 
 \subsection{Tổng hợp nghiệm và chọn nghiệm theo giới hạn khớp}
@@ -317,20 +256,18 @@ Nhân tiếp với $\mathbf{A}_4^{-1}$ rồi cân bằng phần tử $(1,1)$ và
    (\theta_1 + 180^\circ,\ \ 180^\circ - \theta_2,\ \ 180^\circ - \theta_3,\ \ \theta_4 + 180^\circ,\ \ \theta_5,\ \ \theta_6)
    \label{eq:ik_doi_xung}
 \end{equation}
-cũng là một nghiệm. Hai bộ góc này đặt các khâu vào cùng vị trí của khuỷu tay, chỉ khác là thân robot quay ngược lại. Do đó chỉ cần giải~\eqref{eq:ik_f} cho hai nhánh $c_3 \geq 0$ và $c_3 \leq 0$ với $\theta_1 = \atantwo(y_P, x_P)$, các nghiệm còn lại suy ra từ~\eqref{eq:ik_doi_xung}.
+cũng là một nghiệm. Vì vậy chỉ cần giải~\eqref{eq:ik_f} cho hai nhánh $c_3 \geq 0$ và $c_3 \leq 0$ với $\theta_1 = \atantwo(y_P, x_P)$, các nghiệm còn lại suy ra từ~\eqref{eq:ik_doi_xung}.
 
-\paragraph{Trường hợp riêng:} Khi P nằm trên trục S thì $x_P = y_P = 0$ và~\eqref{eq:ik_t1} không xác định được $\theta_1$. Khi đó $\theta_2, \theta_3$ vẫn tính được từ $p_1 = 0$ và $p_2$, còn $\theta_1$ tìm từ~\eqref{eq:ik_f} viết theo $\theta_1$, có dạng TH5:
+\paragraph{Trường hợp riêng:} Khi P nằm trên trục S ($x_P = y_P = 0$), \eqref{eq:ik_t1} không xác định được $\theta_1$. Khi đó $\theta_1$ tìm từ~\eqref{eq:ik_f}, có dạng TH5:
 \begin{equation}
    s_{23} z_{4x} c_1 + s_{23} z_{4y} s_1 = \frac{1}{2} + c_{23} z_{4z}.
    \label{eq:ik_truc_S}
 \end{equation}
-Nếu cả hai vế đều bằng $0$ với mọi $\theta_1$, ví dụ khi tay duỗi thẳng đứng, bài toán có vô số nghiệm và chương trình chọn $\theta_1 = 0$.
+Nếu~\eqref{eq:ik_truc_S} đúng với mọi $\theta_1$ thì bài toán có vô số nghiệm, chương trình chọn $\theta_1 = 0$. Khi trục T trùng với trục S, $f$ không phụ thuộc $\theta_6$: bài toán vô nghiệm nếu $f \neq 0$, có vô số nghiệm nếu $f = 0$ và chương trình chọn $\theta_6 = 0$.
 
-Khi trục T trùng với trục S, việc quay $\theta_1$ và $\theta_6$ bù trừ nhau nên $f$ không phụ thuộc $\theta_6$. Nếu $f = 0$ thì bài toán có vô số nghiệm, chương trình báo điều này và chọn $\theta_6 = 0$. Nếu $f \neq 0$ thì bài toán vô nghiệm.
+\paragraph{Giới hạn khớp:} Mỗi nghiệm được so với Bảng~\ref{tab:gioi_han_bien_khop}, trong đó cận dưới của $\theta_3$ là $U_{\min}(L)$ với $L = 90^\circ - \theta_2$. Ba khớp cổ tay có phạm vi $\pm 720^\circ$ nên $\theta_4, \theta_5, \theta_6$ có thể cộng thêm bội của $360^\circ$.
 
-\paragraph{Giới hạn khớp:} Mỗi nghiệm được so với Bảng~\ref{tab:gioi_han_bien_khop}, trong đó cận dưới của $\theta_3$ là $U_{\min}(L)$ với $L = 90^\circ - \theta_2$. Ba khớp cổ tay có phạm vi $\pm 720^\circ$ nên $\theta_4, \theta_5, \theta_6$ có thể cộng thêm bội của $360^\circ$ mà vị trí, hướng của mặt bích không đổi.
-
-\paragraph{Chọn nghiệm:} Trong các nghiệm nằm trong giới hạn, chương trình chọn nghiệm gần tư thế hiện tại $\boldsymbol{\theta}_{ht}$ nhất, tức nghiệm có $\|\boldsymbol{\theta} - \boldsymbol{\theta}_{ht}\|$ nhỏ nhất, để các khớp phải quay ít. Chương trình ở Mục~\ref{sec:chuong_trinh_ik} lấy $\boldsymbol{\theta}_{ht}$ là tư thế tham chiếu $\boldsymbol{\theta}_0$.
+\paragraph{Chọn nghiệm:} Trong các nghiệm nằm trong giới hạn, chương trình chọn nghiệm có $\|\boldsymbol{\theta} - \boldsymbol{\theta}_{ht}\|$ nhỏ nhất, với $\boldsymbol{\theta}_{ht}$ là tư thế hiện tại. Chương trình ở Mục~\ref{sec:chuong_trinh_ik} lấy $\boldsymbol{\theta}_{ht}$ là tư thế tham chiếu $\boldsymbol{\theta}_0$.
 
 \section{Ví dụ số}
 
@@ -349,9 +286,9 @@ Theo~\eqref{eq:ik_RPY}, ma trận tương ứng (vị trí tính bằng m) là:
    \end{bmatrix}.
    \label{eq:ik_T06_so}
 \end{equation}
-Đây là vị trí, hướng của mặt bích ở tư thế tổng quát $[30, 60, 45, 30, 60, 45]^\circ$ đã dùng ở Chương~2 và Chương~3, nên bộ góc này phải nằm trong tập nghiệm.
+Đây là vị trí, hướng của mặt bích ở tư thế $[30, 60, 45, 30, 60, 45]^\circ$ đã dùng ở Chương~3.
 
-\paragraph{Tìm $\theta_6$:} Hình~\ref{fig:ik_f} vẽ hàm $f(\theta_6)$ trên hai nhánh. Mỗi nhánh cắt trục hoành tại hai điểm: $-91{,}19^\circ$ và $45{,}00^\circ$ với $c_3 \geq 0$ và $-161{,}36^\circ$ và $-20{,}55^\circ$ với $c_3 \leq 0$.
+\paragraph{Tìm $\theta_6$:} Phương trình~\eqref{eq:ik_f} có bốn nghiệm (Hình~\ref{fig:ik_f}): $-91{,}19^\circ$ và $45{,}00^\circ$ với $c_3 \geq 0$, $-161{,}36^\circ$ và $-20{,}55^\circ$ với $c_3 \leq 0$.
 
 \begin{figure}[!htb]
    \centering
@@ -371,7 +308,7 @@ Theo~\eqref{eq:ik_RPY}, ma trận tương ứng (vị trí tính bằng m) là:
       \node[blue!75!black, right, fill=white, inner sep=1.5pt] at (12,0.47) {$c_3 \geq 0$};
       \node[orange!90!black, left, fill=white, inner sep=1.5pt] at (-112,0.40) {$c_3 \leq 0$};
    \end{tikzpicture}
-   \caption{Hàm $f(\theta_6)$ trên hai nhánh của $\theta_3$ trong ví dụ số; các chấm là nghiệm}
+   \caption{Hàm $f(\theta_6)$ trên hai nhánh của $\theta_3$ trong ví dụ số}
    \label{fig:ik_f}
 \end{figure}
 
@@ -389,7 +326,7 @@ Theo~\eqref{eq:ik_RPY}, ma trận tương ứng (vị trí tính bằng m) là:
 \label{eq:ik_vi_du}
 \end{equation}
 
-\paragraph{Tập nghiệm:} Bốn nghiệm $\theta_6$ cho bốn bộ góc, thêm bốn bộ theo~\eqref{eq:ik_doi_xung}, tổng cộng tám nghiệm ở Bảng~\ref{tab:ik_nghiem}. Nghiệm số 2 là tư thế ban đầu. Năm nghiệm nằm trong giới hạn khớp, các nghiệm còn lại có $\theta_1$ hoặc $\theta_2$ vượt giới hạn.
+\paragraph{Tập nghiệm:} Bốn nghiệm $\theta_6$ cho bốn bộ góc, thêm bốn bộ theo~\eqref{eq:ik_doi_xung}, tổng cộng tám nghiệm ở Bảng~\ref{tab:ik_nghiem}. Năm nghiệm nằm trong giới hạn khớp.
 
 \begin{table}[!htb]
    \centering
@@ -437,7 +374,7 @@ Chương trình nhận vị trí $x_E, y_E, z_E$ (mm) và ba góc $\Phi_x, \Phi_
       \texttt{khop\_theo\_theta6.m} & Tính $\theta_1, \dots, \theta_5$ và $f(\theta_6)$ theo các công thức giải tích \\
       \texttt{giai\_theta6.m} & Tìm mọi nghiệm của $f(\theta_6) = 0$ trên một nhánh \\
       \texttt{dong\_hoc\_nguoc.m} & Tổng hợp nghiệm của các nhánh, loại nghiệm trùng \\
-      \texttt{luoi\_theta6.m} & Chia khoảng $\theta_6$, chia dày dần về phía biên tầm với và chỗ P gần trục S \\
+      \texttt{luoi\_theta6.m} & Chia khoảng $\theta_6$, dày hơn ở biên tầm với và chỗ P gần trục S \\
       \texttt{nghiem\_truc\_S.m} & Tìm $\theta_1$ theo~\eqref{eq:ik_truc_S} khi P nằm trên trục S \\
       \texttt{chon\_nghiem.m} & Lọc nghiệm theo giới hạn khớp, chọn nghiệm gần tư thế hiện tại nhất \\
       \texttt{kiem\_tra\_ik.m} & Kiểm chứng chương trình \\
@@ -608,10 +545,10 @@ end
 
 \subsection{Kết quả chạy chương trình}
 
-Đoạn mã~\ref{lst:ket_qua_ik} là nội dung hiển thị khi nhập $\mathbf{X}$ ở~\eqref{eq:ik_X_so}. Cột cuối là độ lệch lớn nhất giữa các phần tử của ${}^0\mathbf{T}_6$ ban đầu và ma trận tính lại bằng động học thuận.
+Đoạn mã~\ref{lst:ket_qua_ik} là nội dung hiển thị khi nhập $\mathbf{X}$ ở~\eqref{eq:ik_X_so}. Cột cuối là sai số lớn nhất của ${}^0\mathbf{T}_6$ khi thế nghiệm lại động học thuận.
 
 \noindent\begin{minipage}{\textwidth}\singlespacing
-\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_ik.m} (chạy trên GNU Octave 11.3)}, label={lst:ket_qua_ik}, basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true]
+\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_ik.m}}, label={lst:ket_qua_ik}, basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true]
 x y z Phix Phiy Phiz = 1454.986 661.436 1776.139 -37.5338 30.3119 -77.2018
 
 Ma tran 0T6 (vi tri tinh bang mm):
@@ -638,7 +575,7 @@ Chon nghiem gan tu the tham chieu nhat:
 \subsection{Kiểm chứng chương trình}
 \label{sec:kiem_chung_ik}
 
-Tệp \texttt{kiem\_tra\_ik.m} tạo các tư thế ngẫu nhiên trong giới hạn khớp, tính ${}^0\mathbf{T}_6$ bằng động học thuận rồi giải ngược lại. Nhóm thứ nhất gồm $1\,000$ tư thế bất kỳ. Nhóm thứ hai gồm $100$ tư thế có tay gần duỗi thẳng ($\theta_3$ cách $90^\circ$ từ $0{,}001^\circ$ đến $1^\circ$), là vùng dễ bỏ sót nghiệm nhất. Bảng~\ref{tab:kiem_chung_ik} cho sai lệch lớn nhất khi chạy trên GNU Octave 11.3.
+Tệp \texttt{kiem\_tra\_ik.m} tính ${}^0\mathbf{T}_6$ bằng động học thuận rồi giải ngược lại cho hai nhóm tư thế ngẫu nhiên trong giới hạn khớp: $1\,000$ tư thế bất kỳ (nhóm 1) và $100$ tư thế tay gần duỗi thẳng (nhóm 2, $\theta_3$ cách $90^\circ$ từ $0{,}001^\circ$ đến $1^\circ$). Kết quả cho trong Bảng~\ref{tab:kiem_chung_ik}.
 
 \begin{table}[H]
    \centering
@@ -658,6 +595,4 @@ Tệp \texttt{kiem\_tra\_ik.m} tạo các tư thế ngẫu nhiên trong giới h
    \end{tblr}
 \end{table}
 
-Hàng cuối kiểm tra việc bỏ sót nghiệm bằng cách giải thứ hai. Vì $a_2 = d_4$, bình phương hai vế để khử căn trong~\eqref{eq:ik_t3} đưa~\eqref{eq:ik_f} về một đa thức bậc $10$ của $\tan(\theta_6/2)$, có thể tìm toàn bộ nghiệm cùng lúc. Mỗi nghiệm thực của đa thức ứng với hai bộ góc khớp theo~\eqref{eq:ik_doi_xung}.
-
-Trong nhóm 1, 207 tư thế có $4$ nghiệm, 781 tư thế có $8$ nghiệm và 12 tư thế có $12$ nghiệm. Tệp cũng kiểm tra sáu tư thế đầu của Bảng~\ref{tab:kiem_chung_dk}, các trường hợp riêng ở Mục~\ref{sec:ik_tong_hop} và một vị trí ngoài tầm với; kết quả đều đúng.
+Ở hàng cuối, vì $a_2 = d_4$ nên khử căn trong~\eqref{eq:ik_t3} đưa~\eqref{eq:ik_f} về một đa thức bậc $10$ của $\tan(\theta_6/2)$, cho toàn bộ nghiệm cùng lúc để đối chiếu.

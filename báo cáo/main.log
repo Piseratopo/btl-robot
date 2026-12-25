@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.3)  25 DEC 2026 22:43
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.3)  25 DEC 2026 22:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1199,13 +1199,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
  [4
 
-] (main.lof [5
-
-])
+] (main.lof)
 \tf@lof=\write7
 \openout7 = `main.lof'.
 
- [6]
+ [5
+
+] [6]
 \openout2 = `chapter/chapter1.aux'.
 
 
@@ -1279,53 +1279,53 @@ Chương 3.
 
 
 
-] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36]
-Underfull \hbox (badness 2359) in paragraph at lines 589--589
+] [27] [28] [29] [30] [31] [32]
+Underfull \hbox (badness 2359) in paragraph at lines 469--469
 []\TU/TimesNewRoman(0)/b/n/12 Đoạn mã 3.2: |\TU/TimesNewRoman(0)/m/n/12 Công th
 ức rút gọn của $[][]$
  []
 
-[37] [38]) [39]
+[33] [34]) [35]
 \openout2 = `chapter/chapter4.aux'.
 
  (chapter/chapter4.tex
 Chương 4.
-[40
+[36
 
 
 
 
-] [41] [42] [43] [44] [45] [46] [47] [48]
-Underfull \hbox (badness 3118) in paragraph at lines 456--456
+] [37] [38] [39] [40] [41] [42]
+Underfull \hbox (badness 3118) in paragraph at lines 393--393
 []\TU/TimesNewRoman(0)/b/n/12 Đoạn mã 4.1: |\TU/TimesNewRoman(0)/m/n/12 Các góc
  $\OML/cmm/m/it/12 ^^R[]; [] ; ^^R[]$ \TU/TimesNewRoman(0)/m/n/12 theo $\OML/cm
 m/m/it/12 ^^R[]$
  []
 
-[49] [50]) [51]
+[43] [44]) [45]
 \openout2 = `chapter/chapter5.aux'.
 
  (chapter/chapter5.tex
 Chương 5.
-[52
+[46
 
 
 
 
-] [53] [54] [55] [56] [57] [58] [59] [60] [61]) [62]
+] [47] [48] [49] [50] [51] [52] [53]) [54] [55]
 \openout2 = `chapter/chapter6.aux'.
 
  (chapter/chapter6.tex
 Chương 6.
-[63
+[56
 
 
 
 
-] [64]
+] [57]
 File: figures/mo_hinh_khoi_mpx2600.png Graphic file (type bmp)
 <figures/mo_hinh_khoi_mpx2600.png>
- [65] [66] [67] [68] [69]) [70]
+ [58] [59] [60] [61] [62]) [63]
 Underfull \hbox (badness 2922) in paragraph at lines 154--155
 []\TU/TimesNewRoman(0)/m/n/12 KUKA, \TU/TimesNewRoman(0)/m/it/12 kuka_robot_des
 criptions\TU/TimesNewRoman(0)/m/n/12 , tệp \TU/lmtt/m/n/12 kr20_r3100_macro.xac
@@ -1333,7 +1333,7 @@ ro\TU/TimesNewRoman(0)/m/n/12 , bản \TU/lmtt/m/n/12 b2feb9d\TU/TimesNewRoman(0
 /m/n/12 , 2026,
  []
 
-[71
+[64
 
 
 
@@ -1348,12 +1348,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 6FC3ECACE96290FA29B9D1E46FAD2459;21830.
  ) 
 Here is how much of TeX's memory you used:
- 34221 strings out of 402511
- 698441 string characters out of 5435978
- 2173558 words of memory out of 5000000
- 62877 multiletter control sequences out of 15000+600000
+ 34201 strings out of 402511
+ 698233 string characters out of 5435978
+ 2172140 words of memory out of 5000000
+ 62857 multiletter control sequences out of 15000+600000
  645870 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  92i,14n,106p,872b,2014s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (78 pages).
+Output written on main.pdf (71 pages).

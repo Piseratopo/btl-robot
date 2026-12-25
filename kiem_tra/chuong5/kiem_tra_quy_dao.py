@@ -86,7 +86,7 @@ A = lambda t: np.array([0, 0, 2, 6*t])           # gia tốc
 O = np.zeros(4)
 
 print(f"{N} bộ số ngẫu nhiên, góc trong ±720°, tốc độ đầu và cuối trong ±360°/s, thời gian 0,2..10 s")
-s = dict.fromkeys(["dang", "he", "he2", "hs", "nghi", "vmax", "amax", "6k", "tgd", "tgh", "tghs", "rg"], 0.)
+s = dict.fromkeys(["dang", "he", "hs", "nghi", "vmax", "amax", "6k", "tgd", "tgh", "tghs", "rg"], 0.)
 m = re.search(r"có \$a_1 = 0\$, \$a_2 = (.*?)\$, \$a_3 = (.*?)\$", TEX)
 RG = [(m[1].replace(r"\Delta\theta/", r"\Delta\theta /"), 2), (m[2], 3)]
 mx = lambda k, x: s.__setitem__(k, max(s[k], float(np.max(np.abs(x)))))
@@ -104,7 +104,6 @@ for _ in range(N):
     mx("dang", [ev(p[1], v) - g(t) @ a for p, g in zip(ptrinh("eq:qd_bac3"), (G, V, A))])
     v0 = {k: x for k, x in v.items() if k[0] != "a"}
     mx("he", giai_he("eq:qd_he", ["a0", "a1", "a2", "a3"], v0) - a)
-    mx("he2", giai_he("eq:qd_he2", ["a2", "a3"], v0) - a[2:])
     mx("hs", [ev(p[1], v) - ev(p[0], v) for p in ptrinh("eq:qd_he_so")])
     # Dừng ở hai đầu
     b = np.linalg.solve([G(0), G(tf), V(0), V(tf)], [q0, qf, 0, 0])
@@ -129,8 +128,8 @@ for _ in range(N):
     mx("tghs", [H[f"a{i+1}{k}"] - e[4*i + k] for i in range(2) for k in range(4)] if len(H) == 8 else 9)
     d = np.concatenate([np.array([G(u) for u in x]) @ e[4*i:4*i+4] for i in range(2)])
     vuot += min(q0, qf) < qv < max(q0, qf) and (d.max() > max(q0, qf) + 1e-6 or d.min() < min(q0, qf) - 1e-6)
-kt("đủ số phương trình đọc được", [len(ptrinh("eq:qd_" + n)) for n in ("bac3", "he", "he2", "he_so", "nghi", "tg_dang", "tg_he", "tg_he_so")] == [3, 4, 2, 4, 3, 2, 8, 8])
-for k, ten in (("dang", "θ, tốc độ, gia tốc của đa thức bậc 3"), ("he", "hệ bốn điều kiện biên"), ("he2", "hệ hai ẩn a2, a3"), ("hs", "công thức a0..a3"),
+kt("đủ số phương trình đọc được", [len(ptrinh("eq:qd_" + n)) for n in ("bac3", "he", "he_so", "nghi", "tg_dang", "tg_he", "tg_he_so")] == [3, 4, 4, 3, 2, 8, 8])
+for k, ten in (("dang", "θ, tốc độ, gia tốc của đa thức bậc 3"), ("he", "hệ bốn điều kiện biên"), ("hs", "công thức a0..a3"),
                ("rg", "a2, a3 viết gọn khi dừng ở hai đầu"), ("nghi", "θ, tốc độ, gia tốc khi dừng ở hai đầu"), ("vmax", "tốc độ lớn nhất (sai lệch tương đối)"), ("amax", "gia tốc lớn nhất (sai lệch tương đối)"), ("6k", "công thức cho sáu khớp"),
                ("tgd", "dạng hai đoạn qua điểm trung gian"), ("tgh", "tám điều kiện của điểm trung gian"), ("tghs", "tám hệ số khi hai đoạn bằng thời gian")):
     kt(ten, s[k] < 1e-8, f"{s[k]:.1e}")
@@ -163,7 +162,7 @@ kt("tốc độ, gia tốc lớn nhất trong lời văn", abs(w.max() - float(m
 DIEM = lambda s: np.array(re.findall(r"\((-?[\d.]+),(-?[\d.]+)\)", s), float)
 H = [DIEM(d) for d in re.findall(r"plot coordinates \{(.*?)\}", TEX[:TEX.index(r"\label{fig:qd_vi_du}")])]
 kt("ba đồ thị", len(H) >= 3 and all(len(d) == 21 and np.allclose([h(t) @ a for t in d[:, 0]], d[:, 1], atol=5.1e-4) for d, h in zip(H, (G, V, A))))
-CAU = [r"\Delta\theta = \theta_f - \theta_0", r"\Delta\theta_i = \theta_{if} - \theta_{i0}", r"Nhân phương trình đầu với $3/t_f$ rồi trừ phương trình sau để khử $a_3$", r"Nhân phương trình đầu với $2/t_f$ rồi trừ phương trình sau để khử $a_2$",
+CAU = [r"\Delta\theta = \theta_f - \theta_0", r"\Delta\theta_i = \theta_{if} - \theta_{i0}",
        r"được $t = t_f/2$", r"t_f \geq t_{f,\min}", r"kéo dài $2 t_f$", r"quay đến $75^\circ$ trong $3\ \text{s}$", r"0 \leq t \leq t_{f2}", r"\theta(0) = \theta_0, \qquad \theta(t_f) = \theta_f", r"\dot\theta(0) = \dot\theta_0, \qquad \dot\theta(t_f) = \dot\theta_f"]
 kt("các biểu thức ngắn trong lời văn 5.1 còn nguyên (đã suy lại bằng tay)", all(c in TEX for c in CAU), "; ".join(c for c in CAU if c not in TEX))
 
@@ -215,7 +214,7 @@ B = np.array([[so(x) for x in h] for h in hang("tab:qd_tf")])
 kt("bảng thời gian nhỏ nhất", np.allclose(B[:, 1:5], np.c_[QA, QB, D, WCP]) and np.allclose(B[:, 5], ti, atol=5.01e-4), f"tf,min = {ti.max():.4f} s, khớp {ti.argmax()+1}")
 m = re.search(r"t_f = (\S+?)\\ \\text\{s\} > t_\{f,\\min\} = (\S+?)\\ ", khoi("eq:qd_tf_chon"))
 g3 = 6*abs(D[2])/ti.max()**2
-kt("thời gian chọn, gia tốc khớp 3 ở hai mức thời gian", so(m[1]) == TF and abs(so(m[2]) - ti.max()) < 1e-9 and rf"của khớp 3 theo~\eqref{{eq:qd_amax}} là ${g3:.0f}^\circ" in TEX and abs(6*D[2]/TF**2 - 67.5) < 1e-9 and "của khớp 3 còn $67{,}5^" in TEX, f"{g3:.2f} °/s²")
+kt("thời gian chọn, gia tốc khớp 3 ở hai mức thời gian", so(m[1]) == TF and abs(so(m[2]) - ti.max()) < 1e-9 and rf"của khớp 3 giảm từ ${g3:.0f}^\circ/\text{{s}}^2$ xuống $67{{,}}5^\circ/\text{{s}}^2$" in TEX and abs(6*D[2]/TF**2 - 67.5) < 1e-9, f"{g3:.2f} °/s²")
 q6 = np.array([QA, 0*D, 3*D/TF**2, -2*D/TF**3])       # hệ số của sáu khớp, độ và giây
 ham = {int(m[0]): m[1] for m in re.findall(r"\\theta_(\d)\(t\) &= (.*?)(?:, &|, \\\\|\.\n)", khoi("eq:qd_sau_ham"))}
 kt("phương trình quỹ đạo của sáu khớp", len(ham) == 6 and max(abs(ev(ham[i+1], dict(t=t)) - G(t) @ q6[:, i]) for i in range(6) for t in (0, .7, 2)) < 1e-9)
@@ -230,7 +229,7 @@ s = lambda t: 3*(t/TF)**2 - 2*(t/TF)**3
 qq = QA + np.outer(s(x), D)
 kt("góc nằm trong giới hạn dọc quỹ đạo", (abs(qq[:, 0]) <= 150).all() and ((qq[:, 1] >= -40) & (qq[:, 1] <= 155)).all() and ((qq[:, 2] >= UM(90 - qq[:, 1])) & (qq[:, 2] <= 150)).all() and (abs(qq[:, 3:]) <= 720).all(),
    f"θ3 cách cận dưới ít nhất {(qq[:, 2] - UM(90 - qq[:, 1])).min():.1f}°")
-kt("U_min tại A và B trong lời văn", r"U_{\min}(0^\circ) = -60{,}9^\circ" in TEX and abs(UM(0) + 60.9) < .05 and r"U_{\min}(30^\circ) = -59^\circ" in TEX and UM(30) == -59)
+kt("U_min tại A và B trong lời văn", r"\theta_3 = 0^\circ > U_{\min}(0^\circ) = -60{,}9^\circ" in TEX and abs(UM(0) + 60.9) < .05 and r"\theta_3 = 45^\circ > U_{\min}(30^\circ) = -59^\circ" in TEX and UM(30) == -59)
 kt("độ dốc của U_min(L) tăng dần nên là hàm lồi", "từ $6/95$ lên $59/100$" in TEX and abs((UM(30) - UM(-65))/95 - 6/95) < 1e-12 and abs((UM(130) - UM(30))/100 - .59) < 1e-12 and 6/95 < .59)
 P = rng.uniform([-65, -65], [130, 150], (60000, 2)); P = P[P[:, 1] >= UM(P[:, 0])]; P = P[:len(P)//2*2].reshape(-1, 2, 2)
 u = np.linspace(0, 1, 51)[:, None]
@@ -269,11 +268,11 @@ kt("hình 3D: nhãn A, B, nhãn lưới", all(np.allclose(DIEM(re.search(r"at (\
 e = np.array([E(t) for t in np.linspace(0, TF, 20001)])
 vE = lambda tf: np.linalg.norm(np.diff(e, axis=0), axis=1).max()/1000/(tf/20000)     # m/s; đổi tf chỉ co giãn thời gian
 vp = lambda x, n: f"{x:.{n}f}".replace(".", "{,}")
-kt("tốc độ dài của mặt bích với tf = 2 s và tf = tf,min", rf"của $E$ là ${vp(vE(TF), 2)}\ \text{{m/s}}$, đạt" in TEX and rf"tốc độ này là ${vp(vE(ti.max()), 2)}\ \text{{m/s}}$, vượt mức $2{{,}}0\ " in TEX and vE(TF) < 2 < vE(ti.max()), f"{vE(TF):.4f}; {vE(ti.max()):.4f} m/s")
+kt("tốc độ dài của mặt bích với tf = 2 s và tf = tf,min", rf"của tâm mặt bích $E$ là ${vp(vE(TF), 2)}\ \text{{m/s}}$, đạt" in TEX and rf"tốc độ này là ${vp(vE(ti.max()), 2)}\ \text{{m/s}}$, vượt mức cho phép" in TEX and vE(TF) < 2 < vE(ti.max()), f"{vE(TF):.4f}; {vE(ti.max()):.4f} m/s")
 g4 = 6*60/ti.max()**2
-CAU = [rf"của khớp 4 và khớp 5 là ${g4:.0f}^\circ/\text{{s}}^2$", r"của khớp 4 và khớp 5 còn $90^\circ/", rf"nên $t_{{f,\min}} = {vp(ti.max(), 2)}\ ", rf"khớp 3 có tỉ lệ cao nhất là ${100*w[2]/WCP[2]:.0f}\%$", rf"đạt tại $t = {TF/2:.0f}\ \text{{s}}$",
-       f"Tại B có {['', '', '', 'ba', 'bốn', 'năm', 'sáu'][len(N4)]} nghiệm nằm trong giới hạn", rf"tại A có $\theta_3 = {QA[2]:.0f}^\circ$", rf"tại B có $\theta_3 = {QB[2]:.0f}^\circ$", r"Các chấm trên đường đi cách nhau $0{,}2\ \text{s}$",
-       rf"cùng dừng sau ${TF:.0f}\ ", rf"lớn nhất tại $t = {TF/2:.0f}\ ", rf"đổi dấu tại $t = {TF/2:.0f}\ "]
+CAU = [rf"của khớp 4 và khớp 5 giảm từ ${g4:.0f}^\circ/\text{{s}}^2$ xuống $90^\circ/\text{{s}}^2$", rf"nên $t_{{f,\min}} = {vp(ti.max(), 2)}\ ", rf"khớp 3 có tỉ lệ cao nhất là ${100*w[2]/WCP[2]:.0f}\%$", rf"đạt tại $t = {TF/2:.0f}\ \text{{s}}$",
+       f"Tại B có {['', '', '', 'ba', 'bốn', 'năm', 'sáu'][len(N4)]} nghiệm nằm trong giới hạn", rf"tại A có $\theta_3 = {QA[2]:.0f}^\circ >", rf"tại B có $\theta_3 = {QB[2]:.0f}^\circ >", r"Các chấm trên đường đi cách nhau $0{,}2\ \text{s}$",
+       rf"cùng dừng sau ${TF:.0f}\ ", rf"lớn nhất tại $t = {TF/2:.0f}\ "]
 kt("các số trong lời văn 5.2, 5.3", all(c in TEX for c in CAU), "; ".join(c for c in CAU if c not in TEX))
 M = {f: open(GOC / "mo_phong/chuong5" / f, encoding="utf-8").read() for f in ("chuong_trinh_quy_dao.m", "rang_buoc_quy_dao.m")}
 m = re.search(r"w_cp = \[(.*?)\]\*pi/180", M["rang_buoc_quy_dao.m"], re.S)

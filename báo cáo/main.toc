@@ -117,5 +117,18 @@
 \contentsline {subsection}{\numberline {5.3.5}Kiểm chứng chương trình}{62}{subsection.5.3.5}%
 \contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{63}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{63}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{63}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{63}{section.6.3}%
+\contentsline {subsection}{\numberline {6.1.1}Khối lượng, trọng tâm và quán tính các khâu}{63}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Phương trình động lực học}{64}{subsection.6.1.2}%
+\contentsline {paragraph}{Bước 1. Động năng và thế năng của khâu $i$:}{64}{paragraph*.87}%
+\contentsline {paragraph}{Bước 2. Hàm Lagrange và momen khớp:}{64}{paragraph*.88}%
+\contentsline {paragraph}{Bước 3. Dạng ma trận:}{64}{paragraph*.89}%
+\contentsline {paragraph}{Ví dụ số:}{65}{paragraph*.90}%
+\contentsline {subsection}{\numberline {6.1.3}Mô hình khối của robot}{65}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{66}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Sơ đồ khối}{66}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Thiết lập khớp và tín hiệu}{66}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{67}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Chương trình}{67}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Momen khớp trên quỹ đạo từ A đến B}{67}{subsection.6.3.2}%
+\contentsline {paragraph}{Nhận xét:}{70}{paragraph*.98}%
+\contentsline {subsection}{\numberline {6.3.3}Kiểm chứng chương trình}{70}{subsection.6.3.3}%

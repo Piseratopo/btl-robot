@@ -1,14 +1,60 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
+\citation{kuka_urdf}
 \@writefile{toc}{\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{63}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{toc}{\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{63}{section.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{63}{section.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{63}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Khối lượng, trọng tâm và quán tính các khâu}{63}{subsection.6.1.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số các khâu của robot KUKA KR~20 R3100}}{63}{table.caption.85}\protected@file@percent }
+\newlabel{tab:dl_kr20}{{6.1}{63}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Tham số các khâu của robot KUKA KR~20 R3100}{table.caption.85}{}}
+\newlabel{eq:dl_quy_doi}{{6.1}{63}{Khối lượng, trọng tâm và quán tính các khâu}{equation.6.1}{}}
+\citation{bai_giang_robot}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số ước lượng của các khâu MPX2600}}{64}{table.caption.86}\protected@file@percent }
+\newlabel{tab:dl_mpx}{{6.2}{64}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Tham số ước lượng của các khâu MPX2600}{table.caption.86}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.2}Phương trình động lực học}{64}{subsection.6.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bước 1. Động năng và thế năng của khâu $i$:}{64}{paragraph*.87}\protected@file@percent }
+\newlabel{eq:dl_KP}{{6.2}{64}{Bước 1. Động năng và thế năng của khâu $i$:}{equation.6.2}{}}
+\newlabel{eq:dl_J}{{6.3}{64}{Bước 1. Động năng và thế năng của khâu $i$:}{equation.6.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Bước 2. Hàm Lagrange và momen khớp:}{64}{paragraph*.88}\protected@file@percent }
+\newlabel{eq:dl_lagrange}{{6.4}{64}{Bước 2. Hàm Lagrange và momen khớp:}{equation.6.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Bước 3. Dạng ma trận:}{64}{paragraph*.89}\protected@file@percent }
+\newlabel{eq:dl_tong_quat}{{6.5}{64}{Bước 3. Dạng ma trận:}{equation.6.5}{}}
+\newlabel{eq:dl_HVG}{{6.6}{65}{Bước 3. Dạng ma trận:}{equation.6.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ví dụ số:}{65}{paragraph*.90}\protected@file@percent }
+\newlabel{eq:dl_vi_du}{{6.7}{65}{Ví dụ số:}{equation.6.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.3}Mô hình khối của robot}{65}{subsection.6.1.3}\protected@file@percent }
+\newlabel{eq:dl_khop}{{6.8}{65}{Mô hình khối của robot}{equation.6.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mô hình khối của robot ở tư thế tham chiếu}}{65}{figure.caption.91}\protected@file@percent }
+\newlabel{fig:dl_mo_hinh_khoi}{{6.1}{65}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Mô hình khối của robot ở tư thế tham chiếu}{figure.caption.91}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{66}{section.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Sơ đồ khối}{66}{subsection.6.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sơ đồ khối Simscape Multibody của MPX2600}}{66}{figure.caption.92}\protected@file@percent }
+\newlabel{fig:dl_so_do}{{6.2}{66}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Sơ đồ khối Simscape Multibody của MPX2600}{figure.caption.92}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các khối trong mô hình Simscape Multibody}}{66}{table.caption.93}\protected@file@percent }
+\newlabel{tab:dl_khoi}{{6.3}{66}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Các khối trong mô hình Simscape Multibody}{table.caption.93}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Thiết lập khớp và tín hiệu}{66}{subsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{67}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Chương trình}{67}{subsection.6.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động lực học}}{67}{table.caption.94}\protected@file@percent }
+\newlabel{tab:dl_tep}{{6.4}{67}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Các tệp của chương trình động lực học}{table.caption.94}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Momen khớp trên quỹ đạo từ A đến B}{67}{subsection.6.3.2}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số động lực học (\texttt  {thong\_so\_dong\_luc.m})}}{68}{figure.caption.95}\protected@file@percent }
+\newlabel{lst:thong_so_dl}{{6.1}{68}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Tham số động lực học (\texttt {thong\_so\_dong\_luc.m})}{figure.caption.95}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tính momen khớp (\texttt  {dong\_luc\_hoc.m})}}{68}{figure.caption.95}\protected@file@percent }
+\newlabel{lst:dong_luc_hoc}{{6.2}{68}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Tính momen khớp (\texttt {dong\_luc\_hoc.m})}{figure.caption.95}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen sáu khớp khi đi từ A đến B trong $2\ \text  {s}$}}{69}{figure.caption.96}\protected@file@percent }
+\newlabel{fig:dl_momen}{{6.3}{69}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Momen sáu khớp khi đi từ A đến B trong $2\ \text {s}$}{figure.caption.96}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen khớp lớn nhất (N$\cdot $m) trên quỹ đạo từ A đến B}}{69}{table.caption.97}\protected@file@percent }
+\newlabel{tab:dl_momen}{{6.5}{69}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Momen khớp lớn nhất (N$\cdot $m) trên quỹ đạo từ A đến B}{table.caption.97}{}}
+\citation{bai_giang_robot}
+\newlabel{lst:ket_qua_dl}{{6.3}{70}{Kết quả hiển thị của \texttt {chuong\_trinh\_dong\_luc.m}}{lstlisting.6.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.3}{\ignorespaces Kết quả hiển thị của \texttt  {chuong\_trinh\_dong\_luc.m}}}{70}{lstlisting.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Nhận xét:}{70}{paragraph*.98}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.3}Kiểm chứng chương trình}{70}{subsection.6.3.3}\protected@file@percent }
 \@setckpt{chapter/chapter6}{
-\setcounter{page}{64}
-\setcounter{equation}{0}
+\setcounter{page}{71}
+\setcounter{equation}{8}
 \setcounter{enumi}{4}
 \setcounter{enumii}{0}
 \setcounter{enumiii}{0}
@@ -18,24 +64,24 @@
 \setcounter{part}{0}
 \setcounter{chapter}{6}
 \setcounter{section}{3}
-\setcounter{subsection}{0}
+\setcounter{subsection}{3}
 \setcounter{subsubsection}{0}
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
-\setcounter{figure}{0}
-\setcounter{table}{0}
+\setcounter{figure}{3}
+\setcounter{table}{5}
 \setcounter{parentequation}{0}
 \setcounter{float@type}{8}
 \setcounter{LT@tables}{0}
 \setcounter{LT@chunks}{0}
 \setcounter{caption@flags}{2}
 \setcounter{continuedfloat}{0}
-\setcounter{lstnumber}{27}
-\setcounter{tblrcount}{20}
+\setcounter{lstnumber}{10}
+\setcounter{tblrcount}{25}
 \setcounter{section@level}{0}
 \setcounter{Item}{24}
 \setcounter{Hfootnote}{0}
 \setcounter{Hy@AnnotLevel}{0}
-\setcounter{bookmark@seq@number}{80}
-\setcounter{lstlisting}{0}
+\setcounter{bookmark@seq@number}{88}
+\setcounter{lstlisting}{3}
 }

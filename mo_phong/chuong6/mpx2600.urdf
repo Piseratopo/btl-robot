@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<robot name="mpx2600">
+  <material name="xam"><color rgba="0.75 0.75 0.78 1"/></material>
+  <material name="xanh"><color rgba="0.10 0.35 0.70 1"/></material>
+  <link name="de">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.26" length="0.25"/></geometry>
+      <material name="xam"/>
+    </visual>
+  </link>
+  <link name="khau1">
+    <inertial>
+      <origin xyz="0 -6.61948217696e-18 0.491895652174" rpy="0 0 0"/>
+      <mass value="155.526115489"/>
+      <inertia ixx="7.4811996619" iyy="7.4811996619" izz="6.25279667719" ixy="0" ixz="0" iyz="-7.52179891647e-17"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.425" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.22" length="0.35"/></geometry>
+      <material name="xanh"/>
+    </visual>
+  </link>
+  <joint name="khop1" type="continuous">
+    <parent link="de"/>
+    <child link="khau1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="khau2">
+    <inertial>
+      <origin xyz="0.373953488372 0 0" rpy="0 0 0"/>
+      <mass value="118.093063407"/>
+      <inertia ixx="1.15191178492" iyy="18.6902962416" izz="18.6902962416" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.5 0 0" rpy="0 1.57079632679 0"/>
+      <geometry><cylinder radius="0.11" length="1"/></geometry>
+      <material name="xam"/>
+    </visual>
+  </link>
+  <joint name="khop2" type="continuous">
+    <parent link="khau1"/>
+    <child link="khau2"/>
+    <origin xyz="0 0 0.6" rpy="1.57079632679 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="khau3">
+    <inertial>
+      <origin xyz="0 -0.176452599388 1.08046055521e-17" rpy="0 0 0"/>
+      <mass value="98.2506195873"/>
+      <inertia ixx="7.13940249104" iyy="0.490061358893" izz="7.13940249104" ixy="0" ixz="0" iyz="4.07154716696e-16"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.3 0" rpy="0 1.57079632679 -1.57079632679"/>
+      <geometry><cylinder radius="0.1" length="0.9"/></geometry>
+      <material name="xanh"/>
+    </visual>
+  </link>
+  <joint name="khop3" type="continuous">
+    <parent link="khau2"/>
+    <child link="khau3"/>
+    <origin xyz="1 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="khau4">
+    <inertial>
+      <origin xyz="0 0 0.857411764706" rpy="0 0 0"/>
+      <mass value="7.31734009078"/>
+      <inertia ixx="0.127111633827" iyy="0.127111633827" izz="0.019066745074" ixy="0" ixz="0" iyz="6.93889390391e-18"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.875" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.25"/></geometry>
+      <material name="xam"/>
+    </visual>
+  </link>
+  <joint name="khop4" type="continuous">
+    <parent link="khau3"/>
+    <child link="khau4"/>
+    <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="khau5">
+    <inertial>
+      <origin xyz="0 -3.46944695195e-18 0.044" rpy="0 0 0"/>
+      <mass value="5.10602136764"/>
+      <inertia ixx="0.0326502431986" iyy="0.0326502431986" izz="0.0282885694889" ixy="0" ixz="0" iyz="-1.73472347598e-18"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0569845" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.07" length="0.113969"/></geometry>
+      <material name="xanh"/>
+    </visual>
+  </link>
+  <joint name="khop5" type="continuous">
+    <parent link="khau4"/>
+    <child link="khau5"/>
+    <origin xyz="0 0 1" rpy="-1.0471975512 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="khau6">
+    <inertial>
+      <origin xyz="0 0 0.12156392126" rpy="0 0 0"/>
+      <mass value="15.7473104805"/>
+      <inertia ixx="0.001152046596" iyy="0.001152046596" izz="0.000535862770054" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.0615078" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.123016"/></geometry>
+      <material name="xam"/>
+    </visual>
+  </link>
+  <joint name="khop6" type="continuous">
+    <parent link="khau5"/>
+    <child link="khau6"/>
+    <origin xyz="0 0 0.113968943138" rpy="1.0471975512 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+</robot>

@@ -24,3 +24,8 @@
 \contentsline {table}{\numberline {5.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình thiết kế quỹ đạo}}{59}{table.caption.80}%
 \contentsline {table}{\numberline {5.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sai lệch lớn nhất khi kiểm chứng quỹ đạo bậc 3}}{62}{table.caption.84}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số các khâu của robot KUKA KR~20 R3100}}{63}{table.caption.85}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tham số ước lượng của các khâu MPX2600}}{64}{table.caption.86}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các khối trong mô hình Simscape Multibody}}{66}{table.caption.93}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các tệp của chương trình động lực học}}{67}{table.caption.94}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen khớp lớn nhất (N$\cdot $m) trên quỹ đạo từ A đến B}}{69}{table.caption.97}%

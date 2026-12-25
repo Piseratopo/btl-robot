@@ -23,3 +23,6 @@
 \contentsline {figure}{\numberline {5.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Góc, tốc độ và gia tốc của sáu khớp khi đi từ A đến B trong $2\ \text {s}$}}{61}{figure.caption.82}%
 \contentsline {figure}{\numberline {5.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Đường đi của tâm mặt bích $E$ từ A đến B (nét liền đỏ) và đoạn thẳng AB (nét đứt xanh); robot ở tư thế đầu (xám) và tư thế cuối (đen); đường cong xám là hình chiếu của đường đi trên mặt sàn; lưới tính bằng mm}}{62}{figure.caption.83}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mô hình khối của robot ở tư thế tham chiếu}}{65}{figure.caption.91}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sơ đồ khối Simscape Multibody của MPX2600}}{66}{figure.caption.92}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Momen sáu khớp khi đi từ A đến B trong $2\ \text {s}$}}{69}{figure.caption.96}%

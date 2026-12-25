@@ -1,10 +1,498 @@
 \chapter{Mô hình động lực học trên Simscape / MATLAB}
 
 \section{Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}
-% Phân bổ khối lượng (tổng ~485 kg), trọng tâm, tenxơ quán tính các khâu và tải cổ tay (<= 15 kg)
+
+\subsection{Khối lượng, trọng tâm và quán tính các khâu}
+
+Hãng chỉ công bố khối lượng cả robot là $485\ \text{kg}$ (Bảng~\ref{tab:thong_so}). Các tham số của từng khâu được ước lượng từ robot KUKA KR~20 R3100. Robot này cũng có sáu khớp quay và tổng khối lượng $538{,}665\ \text{kg}$, gần với MPX2600. Bảng~\ref{tab:dl_kr20} là số liệu của KR~20 R3100 \cite{kuka_urdf}, trong đó mỗi khâu được coi là đối xứng quanh trục dọc của nó; $b$ là chiều dài khâu, $l$ là khoảng cách trọng tâm, $I_d$ và $I_n$ là momen quán tính quanh trục dọc và trục ngang đi qua trọng tâm.
+
+\begin{table}[H]
+   \centering
+   \caption{Tham số các khâu của robot KUKA KR~20 R3100}
+   \label{tab:dl_kr20}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[c,m,1.2cm] *{5}{X[c,m]}},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Khâu & $m$ (kg) & $b$ (mm) & $l$ (mm) & $I_d$ (kg$\cdot$m$^2$) & $I_n$ (kg$\cdot$m$^2$) \\
+      1 & $172{,}735$ & $575$ & $103{,}6$ & $6{,}378$ & $7{,}631$ \\
+      2 & $131{,}16$ & $1\,290$ & $482{,}4$ & $2{,}129$ & $34{,}544$ \\
+      3 & $109{,}122$ & $1\,635$ & $288{,}5$ & $1{,}455$ & $21{,}197$ \\
+      4 & $8{,}127$ & $153$ & $121{,}2$ & $0{,}0153$ & $0{,}1020$ \\
+      5 & $5{,}671$ & $153$ & $37{,}4$ & $0{,}0227$ & $0{,}0262$ \\
+      6 & $0{,}83$ & $153$ & $26{,}0$ & $0{,}00043$ & $0{,}00039$ \\
+   \end{tblr}
+\end{table}
+
+Các tham số được quy đổi theo tỉ lệ khối lượng và chiều dài:
+\begin{equation}
+   m_i = \frac{485}{538{,}665}\, m_i^{KR}, \qquad
+   l_i = \frac{b_i}{b_i^{KR}}\, l_i^{KR}, \qquad
+   I_i = \frac{485}{538{,}665} \left(\frac{b_i}{b_i^{KR}}\right)^2 I_i^{KR},
+   \label{eq:dl_quy_doi}
+\end{equation}
+với $b_1 = d_1 = 600\ \text{mm}$, $b_2 = a_2 = 1\,000\ \text{mm}$, $b_3 = d_4 = 1\,000\ \text{mm}$ và $b_4 = b_5 = b_6 = 180\ \text{mm}$ (từ điểm P đến mặt bích). Kết quả cho trong Bảng~\ref{tab:dl_mpx}; phần còn lại của $485\ \text{kg}$ là đế, nặng $99{,}96\ \text{kg}$. Tải được coi là chất điểm $m_t$ đặt tại tâm mặt bích, $0 \leq m_t \leq 15\ \text{kg}$. Mô hình bỏ qua ma sát và quán tính của rôto động cơ.
+
+\begin{table}[H]
+   \centering
+   \caption{Tham số ước lượng của các khâu MPX2600}
+   \label{tab:dl_mpx}
+   \begin{tblr}{
+      width = \textwidth,
+      colspec = {Q[c,m,1.1cm] X[l,m] Q[c,m,1.7cm] Q[c,m,1.7cm] Q[c,m,2.1cm] Q[c,m,2.1cm]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Khâu & Vị trí trọng tâm & $l$ (mm) & $m$ (kg) & $I_d$ (kg$\cdot$m$^2$) & $I_n$ (kg$\cdot$m$^2$) \\
+      1 & Trên trục S, dưới trục L & $108{,}1$ & $155{,}53$ & $6{,}253$ & $7{,}481$ \\
+      2 & Trên đường nối trục L với trục U, cách trục L & $374{,}0$ & $118{,}09$ & $1{,}152$ & $18{,}690$ \\
+      3 & Trên trục R, cách trục U & $176{,}5$ & $98{,}25$ & $0{,}490$ & $7{,}139$ \\
+      4 & Trên trục R, phía sau điểm P & $142{,}6$ & $7{,}32$ & $0{,}019$ & $0{,}127$ \\
+      5 & Trên trục B, phía trước điểm P & $44{,}0$ & $5{,}11$ & $0{,}028$ & $0{,}033$ \\
+      6 & Trên trục T, phía sau mặt bích & $30{,}6$ & $0{,}75$ & $0{,}00054$ & $0{,}00049$ \\
+   \end{tblr}
+\end{table}
+
+\subsection{Phương trình động lực học}
+
+Phương trình được lập theo phương pháp Euler--Lagrange \cite[slide~87--95]{bai_giang_robot}.
+
+\paragraph{Bước 1. Động năng và thế năng của khâu $i$:} Với $\mathbf{p}_{ci}$ là vị trí trọng tâm và $\boldsymbol{\omega}_i$ là tốc độ góc của khâu trong hệ $\{0\}$:
+\begin{equation}
+   K_i = \frac{1}{2} m_i \dot{\mathbf{p}}_{ci}^T \dot{\mathbf{p}}_{ci} + \frac{1}{2} \boldsymbol{\omega}_i^T\, {}^0\mathbf{R}_i \mathbf{I}_i {}^0\mathbf{R}_i^T \boldsymbol{\omega}_i, \qquad
+   P_i = -m_i \mathbf{g}^T \mathbf{p}_{ci}, \qquad
+   \mathbf{g} = \begin{bmatrix} 0 & 0 & -9{,}81 \end{bmatrix}^T,
+   \label{eq:dl_KP}
+\end{equation}
+trong đó $\mathbf{I}_i$ là ma trận momen quán tính tại trọng tâm, viết trong hệ $\{i\}$. Tốc độ của khâu $i$ phụ thuộc tốc độ các khớp $1$ đến $i$:
+\begin{equation}
+   \dot{\mathbf{p}}_{ci} = \mathbf{J}_{vi} \dot{\mathbf{Q}}, \quad
+   \boldsymbol{\omega}_i = \mathbf{J}_{\omega i} \dot{\mathbf{Q}}, \qquad
+   \text{cột } j \leq i: \quad
+   \mathbf{J}_{vi}^{(j)} = \mathbf{z}_{j-1} \times (\mathbf{p}_{ci} - \mathbf{p}_{j-1}), \quad
+   \mathbf{J}_{\omega i}^{(j)} = \mathbf{z}_{j-1},
+   \label{eq:dl_J}
+\end{equation}
+các cột $j > i$ bằng $0$. Trục $\mathbf{z}_{j-1}$ và gốc $\mathbf{p}_{j-1}$ lấy từ ma trận ${}^0\mathbf{T}_{j-1}$ ở Chương~2.
+
+\paragraph{Bước 2. Hàm Lagrange và momen khớp:}
+\begin{equation}
+   L = K - P = \sum_{i=1}^{6} (K_i - P_i), \qquad
+   M_k = \frac{d}{dt}\left(\frac{\partial L}{\partial \dot\theta_k}\right) - \frac{\partial L}{\partial \theta_k}, \qquad k = 1, 2, \dots, 6.
+   \label{eq:dl_lagrange}
+\end{equation}
+
+\paragraph{Bước 3. Dạng ma trận:} Thay~\eqref{eq:dl_KP} và~\eqref{eq:dl_J} vào~\eqref{eq:dl_lagrange}:
+\begin{equation}
+   \mathbf{M} = \mathbf{H}(\mathbf{Q}) \ddot{\mathbf{Q}} + \mathbf{V}(\mathbf{Q}, \dot{\mathbf{Q}}) + \mathbf{G}(\mathbf{Q}),
+   \label{eq:dl_tong_quat}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+   \mathbf{H} &= \sum_{i=1}^{6} \left( m_i \mathbf{J}_{vi}^T \mathbf{J}_{vi} + \mathbf{J}_{\omega i}^T\, {}^0\mathbf{R}_i \mathbf{I}_i {}^0\mathbf{R}_i^T \mathbf{J}_{\omega i} \right), \\
+   V_k &= \sum_{j=1}^{6} \dot{h}_{kj} \dot\theta_j - \frac{1}{2} \dot{\mathbf{Q}}^T \frac{\partial \mathbf{H}}{\partial \theta_k} \dot{\mathbf{Q}}, \qquad
+   \mathbf{G} = -\sum_{i=1}^{6} m_i \mathbf{J}_{vi}^T \mathbf{g}.
+\end{aligned}
+\label{eq:dl_HVG}
+\end{equation}
+$\mathbf{H}$ là ma trận quán tính, $\mathbf{V}$ là thành phần tương hỗ và ly tâm, $\mathbf{G}$ là thành phần trọng trường.
+
+\paragraph{Ví dụ số:} Tại tư thế tham chiếu $\boldsymbol{\theta}_0 = [0^\circ,\ 90^\circ,\ 0^\circ,\ 90^\circ,\ 0^\circ,\ 0^\circ]^T$ khi không tải:
+\begin{equation}
+\begin{aligned}
+   \mathbf{H} &= \begin{bmatrix}
+      29{,}46 & 0 & 0 & 0{,}2855 & -0{,}0937 & 0 \\
+      0 & 168{,}16 & 21{,}80 & 0 & 0 & 0 \\
+      0 & 21{,}80 & 22{,}07 & 0 & 0 & 0 \\
+      0{,}2855 & 0 & 0 & 0{,}0659 & 0{,}0085 & 0{,}0005 \\
+      -0{,}0937 & 0 & 0 & 0{,}0085 & 0{,}0336 & 0{,}0003 \\
+      0 & 0 & 0 & 0{,}0005 & 0{,}0003 & 0{,}0005
+   \end{bmatrix} \text{kg}\cdot\text{m}^2, \\
+   \mathbf{G} &= \begin{bmatrix} 0 & 291{,}2 & 291{,}2 & 0 & 0 & 0 \end{bmatrix}^T \text{N}\cdot\text{m}.
+\end{aligned}
+\label{eq:dl_vi_du}
+\end{equation}
+
+\subsection{Mô hình khối của robot}
+
+Robot được khai báo trong tệp \texttt{mpx2600.urdf} gồm đế, sáu khâu và sáu khớp quay (Hình~\ref{fig:dl_mo_hinh_khoi}). Khớp $i$ quay quanh trục $z_{i-1}$. Phép biến đổi cố định từ khớp $i$ đến khớp $i+1$ lấy theo Bảng~\ref{tab:dh_mpx2600}:
+\begin{equation}
+   \text{Trans}_z(d_i)\, \text{Trans}_x(a_i)\, \text{Rot}_x(\alpha_i),
+   \label{eq:dl_khop}
+\end{equation}
+nên góc khớp của mô hình trùng với $\theta_1, \dots, \theta_6$. Khối lượng, trọng tâm, quán tính lấy từ Bảng~\ref{tab:dl_mpx}, riêng khâu 6 gồm cả tải $15\ \text{kg}$; các khối trụ chỉ dùng để hiển thị.
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics[height=6.5cm]{mo_hinh_khoi_mpx2600.png}
+   \caption{Mô hình khối của robot ở tư thế tham chiếu}
+   \label{fig:dl_mo_hinh_khoi}
+\end{figure}
 
 \section{Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}
-% Cấu trúc chuỗi khớp Revolute Joint và Rigid Transform theo kích thước MPX2600
+
+\subsection{Sơ đồ khối}
+
+Lệnh \texttt{smimport} đọc tệp \texttt{mpx2600.urdf} và tạo chuỗi khối trên Hình~\ref{fig:dl_so_do}(a). Bảng~\ref{tab:dl_khoi} là chức năng của các khối.
+
+\begin{figure}[!htb]
+   \centering
+   \begin{tikzpicture}[font=\footnotesize, k/.style={draw, fill=gray!10, align=center, minimum height=9mm, minimum width=15mm, inner sep=2pt}, q/.style={k, fill=blue!10}, g/.style={k, fill=orange!15, minimum width=24mm}, >={Stealth[length=5pt]}, line width=0.6pt]
+      % (a) chuoi khau
+      \node[g] (w) at (0,0) {World Frame};
+      \node[g] (mc) at (0,1.25) {Mechanism\\Configuration};
+      \node[g] (sc) at (0,-1.25) {Solver\\Configuration};
+      \node[k] (de) at (2.6,0) {Đế};
+      \node[q] (k1) at (4.6,0) {Khớp 1};
+      \node[k] (l1) at (6.6,0) {Khâu 1};
+      \node[q] (k2) at (8.6,0) {Khớp 2};
+      \node[k] (l2) at (10.6,0) {Khâu 2};
+      \node (c) at (12.1,0) {$\cdots$};
+      \node[q] (k6) at (10.6,-1.7) {Khớp 6};
+      \node[k] (l6) at (12.7,-1.7) {Khâu 6\\và tải};
+      \draw (mc.east) -| ($(w.east)!0.5!(de.west)$) (sc.east) -| ($(w.east)!0.5!(de.west)$);
+      \draw (w) -- (de) -- (k1) -- (l1) -- (k2) -- (l2) -- (c);
+      \draw (c) -- ++(0.9,0) -- ++(0,-0.85) -| ($(k6.west)+(-0.45,0)$) -- (k6) -- (l6);
+      \node at (6.4,-2.75) {(a) Chuỗi khâu và khớp};
+      % (b) mot khop
+      \begin{scope}[yshift=-4.4cm]
+         \node[g] (fw) at (0,0) {From Workspace\\$t,\ \theta_i,\ \dot\theta_i,\ \ddot\theta_i$};
+         \node[k] (dm) at (2.75,0) {Demux};
+         \node[g] (sp) at (5.3,0) {Simulink-PS\\Converter};
+         \node[q] (kh) at (7.9,0) {Khớp $i$};
+         \node[g] (ps) at (10.5,0) {PS-Simulink\\Converter};
+         \node[k] (mx) at (13.4,0) {Mux, To\\Workspace};
+         \draw[->] (fw) -- (dm);
+         \foreach \y in {-0.25,0,0.25} \draw[->] ([yshift=\y cm]dm.east) -- ([yshift=\y cm]sp.west);
+         \draw[->] (sp) -- node[above] {$q$} (kh);
+         \draw[->] (kh) -- (ps);
+         \draw[->] (ps) -- node[above] {$M_i$} (mx);
+         \node at (6.4,-1.0) {(b) Tín hiệu vào và ra của khớp $i$};
+      \end{scope}
+   \end{tikzpicture}
+   \caption{Sơ đồ khối Simscape Multibody của MPX2600}
+   \label{fig:dl_so_do}
+\end{figure}
+
+\begin{table}[H]
+   \centering
+   \caption{Các khối trong mô hình Simscape Multibody}
+   \label{tab:dl_khoi}
+   \begin{tblr}{
+      width = 0.97\textwidth,
+      colspec = {Q[l,m,5.0cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Khối & Chức năng \\
+      World Frame & Hệ $\{0\}$, gắn với đế robot \\
+      Mechanism Configuration & Gia tốc trọng trường $[0,\ 0,\ -9{,}81]\ \text{m/s}^2$ \\
+      Solver Configuration & Bộ giải của mạng vật lý \\
+      Revolute Joint (Khớp $i$) & Khớp quay quanh $z_{i-1}$, nhận góc quay, xuất momen \\
+      Khâu $i$ & Hệ con gồm khối Inertia ($m_i$, trọng tâm, $\mathbf{I}_i$), khối Solid để hiển thị và khối Rigid Transform đến khớp $i+1$ \\
+      Simulink-PS Converter & Đổi tín hiệu Simulink sang tín hiệu vật lý (rad) \\
+      PS-Simulink Converter & Đổi momen đo được sang tín hiệu Simulink (N$\cdot$m) \\
+   \end{tblr}
+\end{table}
+
+\subsection{Thiết lập khớp và tín hiệu}
+
+Mô hình giải bài toán động lực học ngược: cho trước chuyển động, tìm momen. Mỗi khối Revolute Joint được đặt:
+\begin{itemize}
+   \item Actuation, Motion: \textit{Provided by Input}; góc $\theta_i(t)$ lấy từ quỹ đạo bậc 3 ở Chương~5.
+   \item Actuation, Torque: \textit{Automatically Computed}; Simscape tính momen cần thiết để khớp chuyển động đúng quỹ đạo.
+   \item Sensing, Actuator Torque: bật, để đo momen $M_i$.
+\end{itemize}
+Khối Simulink-PS Converter nhận cả $\theta_i$, $\dot\theta_i$, $\ddot\theta_i$ nên không phải lấy đạo hàm bằng bộ lọc. Tệp \texttt{mo\_hinh\_simscape.m} thực hiện toàn bộ các bước: ghi tệp URDF, nạp mô hình, thêm và nối các khối, chạy mô phỏng, so momen đo được với~\eqref{eq:dl_tong_quat}.
+% SAU KHI CHẠY mo_hinh_simscape.m TRÊN MATLAB: chèn so_do_simscape.png vào đây.
 
 \section{Kết quả mô phỏng động lực học và nhận xét}
-% Mô phỏng bám quỹ đạo bậc 3 và đồ thị momen dẫn động tại 6 khớp
+
+\subsection{Chương trình}
+
+Các tệp cho trong Bảng~\ref{tab:dl_tep}. Đoạn mã~\ref{lst:thong_so_dl} tính tham số theo~\eqref{eq:dl_quy_doi}, Đoạn mã~\ref{lst:dong_luc_hoc} tính momen khớp theo~\eqref{eq:dl_tong_quat} và~\eqref{eq:dl_HVG}.
+
+\begin{table}[H]
+   \centering
+   \caption{Các tệp của chương trình động lực học}
+   \label{tab:dl_tep}
+   \begin{tblr}{
+      width = 0.95\textwidth,
+      colspec = {Q[l,m,5.4cm] X[l,m]},
+      hlines, vlines,
+      row{1} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.62cm}
+   }
+      Tệp & Chức năng \\
+      \texttt{thong\_so\_dong\_luc.m} & Khối lượng, trọng tâm, quán tính các khâu và tải \\
+      \texttt{dong\_luc\_hoc.m} & Tính $\mathbf{M}$, $\mathbf{H}$, $\mathbf{V}$, $\mathbf{G}$ \\
+      \texttt{chuong\_trinh\_dong\_luc.m} & Nhập A, B, $t_f$, $m_t$; hiển thị momen và vẽ đồ thị \\
+      \texttt{tao\_urdf.m} & Ghi mô hình ra tệp \texttt{mpx2600.urdf} \\
+      \texttt{mo\_hinh\_simscape.m} & Dựng và chạy mô hình Simscape Multibody \\
+      \texttt{kiem\_tra\_dong\_luc.m} & Kiểm chứng chương trình \\
+   \end{tblr}
+\end{table}
+
+% Hai doan ma dat canh nhau, khong tach trang
+\begin{figure}[p]
+   \singlespacing
+   \begin{minipage}[t]{0.49\textwidth}
+      \captionsetup{justification=raggedright, singlelinecheck=false}
+      \captionof{lstlisting}{Tham số động lực học (\texttt{thong\_so\_dong\_luc.m})}
+      \label{lst:thong_so_dl}
+      \begin{lrbox}{\hopma}
+      \begin{minipage}[t][18.9cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\begin{lstlisting}[style=haicot]
+function p = thong_so_dong_luc(m_tai)
+%THONG_SO_DONG_LUC  Khoi luong, trong tam,
+%  quan tinh cac khau cua MPX2600 (uoc luong)
+%  m_tai: tai dat tai tam mat bich (kg)
+%  Goc: KUKA KR 20 R3100, quy doi theo ti le
+
+p = thong_so_mpx2600();
+p.g = 9.81;                         % m/s^2
+
+% KR 20 R3100: khoi luong (kg), chieu dai (m),
+% khoang cach trong tam (m), quan tinh quanh
+% truc doc va truc ngang (kg.m^2)
+mK = [172.735 131.16 109.122 ...
+    8.127 5.671 0.83];
+LK = [0.575 1.290 1.635 0.153 0.153 0.153];
+lK = [0.1036 0.4824 0.2885 ...
+    0.1212 0.0374 0.026];
+Id = [6.378 2.129 1.455 0.0153 0.0227 0.00043];
+In = [7.631 34.544 21.197 ...
+    0.1020 0.0262 0.00039];
+
+% Quy doi theo tong 485 kg, [M] tr.61, va
+% chieu dai cua MPX2600
+L  = [p.d1, p.a2, p.d4, 0.18, 0.18, 0.18];
+km = 485/538.665;
+kL = L./LK;
+p.m = km*mK;
+l  = kL.*lK;
+Id = km*kL.^2.*Id;
+In = km*kL.^2.*In;
+
+% Truc doc u va trong tam rc trong he {i}
+s4 = sin(p.alpha(4));  c4 = cos(p.alpha(4));
+s5 = sin(p.alpha(5));  c5 = cos(p.alpha(5));
+u = [0 1 0; 1 0 0; 0 0 1; ...
+    0 s4 c4; 0 s5 c5; 0 0 1].';
+r = [-l(1), l(2) - p.a2, l(3), ...
+    -l(4), l(5) - p.d5, -l(6)];
+p.rc = zeros(3, 6);
+p.I = zeros(3, 3, 6);
+for i = 1:6
+    p.rc(:,i) = r(i)*u(:,i);
+    uu = u(:,i)*u(:,i).';
+    p.I(:,:,i) = In(i)*(eye(3) - uu) + Id(i)*uu;
+end
+
+% Gop tai (chat diem tai goc he {6}) vao khau 6
+m6 = p.m(6);
+c = p.rc(:,6);
+p.m(6) = m6 + m_tai;
+p.rc(:,6) = m6*c/p.m(6);
+p.I(:,:,6) = p.I(:,:,6) ...
+    + m6*m_tai/p.m(6) ...
+    *(c.'*c*eye(3) - c*c.');
+end
+\end{lstlisting}
+      \end{minipage}
+      \end{lrbox}
+      \fbox{\usebox{\hopma}}
+   \end{minipage}\hfill
+   \begin{minipage}[t]{0.49\textwidth}
+      \captionsetup{justification=raggedright, singlelinecheck=false}
+      \captionof{lstlisting}{Tính momen khớp (\texttt{dong\_luc\_hoc.m})}
+      \label{lst:dong_luc_hoc}
+      \begin{lrbox}{\hopma}
+      \begin{minipage}[t][18.9cm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\begin{lstlisting}[style=haicot]
+function [M, H, V, G] = ...
+    dong_luc_hoc(q, dq, ddq, p)
+%DONG_LUC_HOC  M = H(Q)*ddQ + V(Q,dQ) + G(Q)
+%  q, dq, ddq: 1x6 (rad, rad/s, rad/s^2)
+%  p: tu thong_so_dong_luc
+%  M, V, G: 6x1 (N.m);  H: 6x6 (kg.m^2)
+
+[H, G] = quan_tinh(q, p);
+
+% V = dH/dt*dQ - (1/2)*[dQ'*(dH/dq_k)*dQ],
+% dH/dq_k tinh bang sai phan trung tam
+dq = dq(:);
+h = 1e-5;
+Ht = zeros(6, 6);
+v = zeros(6, 1);
+for k = 1:6
+    e = zeros(1, 6);
+    e(k) = h;
+    dH = (quan_tinh(q + e, p) ...
+        - quan_tinh(q - e, p))/(2*h);
+    Ht = Ht + dH*dq(k);
+    v(k) = dq.'*dH*dq/2;
+end
+V = Ht*dq - v;
+M = H*ddq(:) + V + G;
+end
+
+function [H, G] = quan_tinh(q, p)
+[~, T] = dong_hoc_thuan(q, p);
+H = zeros(6, 6);
+G = zeros(6, 1);
+for i = 1:6
+    R = T(1:3, 1:3, i+1);
+    pc = R*p.rc(:,i) + T(1:3, 4, i+1);
+    Jv = zeros(3, 6);
+    Jw = zeros(3, 6);
+    for j = 1:i
+        z = T(1:3, 3, j);
+        r = pc - T(1:3, 4, j);
+        Jv(:,j) = [z(2)*r(3) - z(3)*r(2);
+                   z(3)*r(1) - z(1)*r(3);
+                   z(1)*r(2) - z(2)*r(1)];
+        Jw(:,j) = z;
+    end
+    I = R*p.I(:,:,i)*R.';
+    H = H + p.m(i)*(Jv.'*Jv) + Jw.'*I*Jw;
+    G = G + p.m(i)*p.g*Jv(3,:).';
+end
+end
+\end{lstlisting}
+      \end{minipage}
+      \end{lrbox}
+      \fbox{\usebox{\hopma}}
+   \end{minipage}
+\end{figure}
+
+\subsection{Momen khớp trên quỹ đạo từ A đến B}
+
+Các kết quả dưới đây tính bằng chương trình MATLAB theo~\eqref{eq:dl_tong_quat}; mô hình Simscape Multibody chưa được chạy. Robot chạy theo quỹ đạo~\eqref{eq:qd_sau_ham} từ A đến B trong $2\ \text{s}$. Hình~\ref{fig:dl_momen} là momen sáu khớp khi không tải và khi mang tải $15\ \text{kg}$. Bảng~\ref{tab:dl_momen} là giá trị lớn nhất; Đoạn mã~\ref{lst:ket_qua_dl} là nội dung hiển thị của chương trình.
+% SAU KHI CHẠY mo_hinh_simscape.m TRÊN MATLAB: chèn momen_simscape.png và bảng lệch lớn nhất vào đây.
+
+\begin{figure}[!htb]
+   \centering
+   \begin{tikzpicture}[line width=0.7pt]
+      \begin{scope}[shift={(0mm,0mm)}, x=29mm, y=0.20625mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=40] (2,160);
+         \draw (0,0) rectangle (2,160);
+         \draw (0,120) -- (2,120);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-120, 40/-80, 80/-40, 120/0, 160/40} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,80.0) {$M_1$ (N$\cdot$m)};
+         \draw[blue!75!black, line width=1.1pt] ([yshift=4mm]0.15,160) -- ++(7mm,0) node[right, black, font=\small] {tải $15$ kg};
+         \draw[orange!90!black, dashed, line width=1.1pt] ([yshift=4mm]1.12,160) -- ++(7mm,0) node[right, black, font=\small] {không tải};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,153.240) (0.10,150.723) (0.20,149.542) (0.30,149.375) (0.40,149.948) (0.50,150.954) (0.60,152.010) (0.70,152.653) (0.80,152.364) (0.90,150.614) (1.00,146.925) (1.10,140.937) (1.20,132.460) (1.30,121.509) (1.40,108.316) (1.50,93.320) (1.60,77.145) (1.70,60.569) (1.80,44.494) (1.90,29.937) (2.00,18.019)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,142.542) (0.10,140.787) (0.20,139.877) (0.30,139.653) (0.40,139.984) (0.50,140.705) (0.60,141.576) (0.70,142.285) (0.80,142.454) (0.90,141.678) (1.00,139.570) (1.10,135.812) (1.20,130.200) (1.30,122.681) (1.40,113.372) (1.50,102.570) (1.60,90.737) (1.70,78.483) (1.80,66.549) (1.90,55.779) (2.00,47.110)};
+      \end{scope}
+      \begin{scope}[shift={(80mm,0mm)}, x=29mm, y=0.02200mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=500] (2,1500);
+         \draw (0,0) rectangle (2,1500);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/0, 500/500, 1000/{1\,000}, 1500/{1\,500}} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,750.0) {$M_2$ (N$\cdot$m)};
+         \draw[blue!75!black, line width=1.1pt] ([yshift=4mm]0.15,1500) -- ++(7mm,0) node[right, black, font=\small] {tải $15$ kg};
+         \draw[orange!90!black, dashed, line width=1.1pt] ([yshift=4mm]1.12,1500) -- ++(7mm,0) node[right, black, font=\small] {không tải};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,355.549) (0.10,372.951) (0.20,402.416) (0.30,442.638) (0.40,492.285) (0.50,549.960) (0.60,614.181) (0.70,683.386) (0.80,755.952) (0.90,830.241) (1.00,904.646) (1.10,977.645) (1.20,1047.848) (1.30,1114.026) (1.40,1175.128) (1.50,1230.277) (1.60,1278.751) (1.70,1319.950) (1.80,1353.349) (1.90,1378.446) (2.00,1394.694)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,184.852) (0.10,201.279) (0.20,228.525) (0.30,265.461) (0.40,310.941) (0.50,363.766) (0.60,422.669) (0.70,486.309) (0.80,553.287) (0.90,622.166) (1.00,691.506) (1.10,759.912) (1.20,826.066) (1.30,888.766) (1.40,946.951) (1.50,999.708) (1.60,1046.270) (1.70,1085.988) (1.80,1118.299) (1.90,1142.671) (2.00,1158.542)};
+      \end{scope}
+      \begin{scope}[shift={(0mm,-45mm)}, x=29mm, y=0.11000mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=100] (2,300);
+         \draw (0,0) rectangle (2,300);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/200, 100/300, 200/400, 300/500} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,150.0) {$M_3$ (N$\cdot$m)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,283.176) (0.10,281.081) (0.20,278.578) (0.30,275.818) (0.40,272.915) (0.50,269.956) (0.60,267.006) (0.70,264.121) (0.80,261.348) (0.90,258.733) (1.00,256.314) (1.10,254.125) (1.20,252.191) (1.30,250.525) (1.40,249.135) (1.50,248.025) (1.60,247.201) (1.70,246.674) (1.80,246.458) (1.90,246.557) (2.00,246.946)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,100.117) (0.10,98.962) (0.20,97.397) (0.30,95.590) (0.40,93.684) (0.50,91.801) (0.60,90.039) (0.70,88.479) (0.80,87.175) (0.90,86.161) (1.00,85.446) (1.10,85.019) (1.20,84.851) (1.30,84.906) (1.40,85.139) (1.50,85.512) (1.60,85.993) (1.70,86.561) (1.80,87.203) (1.90,87.906) (2.00,88.640)};
+      \end{scope}
+      \begin{scope}[shift={(80mm,-45mm)}, x=29mm, y=0.82500mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=10] (2,40);
+         \draw (0,0) rectangle (2,40);
+         \draw (0,30) -- (2,30);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-30, 10/-20, 20/-10, 30/0, 40/10} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,20.0) {$M_4$ (N$\cdot$m)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,31.030) (0.10,30.688) (0.20,29.899) (0.30,28.711) (0.40,27.176) (0.50,25.352) (0.60,23.306) (0.70,21.110) (0.80,18.848) (0.90,16.602) (1.00,14.457) (1.10,12.487) (1.20,10.753) (1.30,9.295) (1.40,8.132) (1.50,7.258) (1.60,6.649) (1.70,6.265) (1.80,6.057) (1.90,5.980) (2.00,5.996)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,30.135) (0.10,30.100) (0.20,30.025) (0.30,29.914) (0.40,29.770) (0.50,29.598) (0.60,29.403) (0.70,29.190) (0.80,28.967) (0.90,28.740) (1.00,28.515) (1.10,28.300) (1.20,28.101) (1.30,27.923) (1.40,27.769) (1.50,27.642) (1.60,27.540) (1.70,27.463) (1.80,27.409) (1.90,27.374) (2.00,27.358)};
+      \end{scope}
+      \begin{scope}[shift={(0mm,-90mm)}, x=29mm, y=5.50000mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=2] (2,6);
+         \draw (0,0) rectangle (2,6);
+         \draw (0,2) -- (2,2);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-2, 2/0, 4/2, 6/4} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,3.0) {$M_5$ (N$\cdot$m)};
+         \node[below, font=\small, yshift=-4mm] at (1,0) {$t$ (s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,1.000) (0.10,1.133) (0.20,1.332) (0.30,1.599) (0.40,1.927) (0.50,2.306) (0.60,2.719) (0.70,3.148) (0.80,3.566) (0.90,3.947) (1.00,4.266) (1.10,4.498) (1.20,4.630) (1.30,4.659) (1.40,4.593) (1.50,4.455) (1.60,4.279) (1.70,4.106) (1.80,3.983) (1.90,3.953) (2.00,4.057)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,1.966) (0.10,1.971) (0.20,1.979) (0.30,1.989) (0.40,2.002) (0.50,2.017) (0.60,2.033) (0.70,2.049) (0.80,2.065) (0.90,2.079) (1.00,2.090) (1.10,2.097) (1.20,2.100) (1.30,2.098) (1.40,2.093) (1.50,2.084) (1.60,2.074) (1.70,2.063) (1.80,2.055) (1.90,2.050) (2.00,2.051)};
+      \end{scope}
+      \begin{scope}[shift={(80mm,-90mm)}, x=29mm, y=5.50000mm]
+         \draw[gray!40, line width=0.4pt] (0,0) grid[xstep=0.5, ystep=2] (2,6);
+         \draw (0,0) rectangle (2,6);
+         \draw (0,2) -- (2,2);
+         \foreach \x/\n in {0/0, 0.5/{0{,}5}, 1/1, 1.5/{1{,}5}, 2/2} \node[below, font=\footnotesize] at (\x,0) {$\n$};
+         \foreach \y/\n in {0/-2, 2/0, 4/2, 6/4} \node[left, font=\footnotesize] at (0,\y) {$\n$};
+         \node[rotate=90, font=\small] at (-0.44,3.0) {$M_6$ (N$\cdot$m)};
+         \node[below, font=\small, yshift=-4mm] at (1,0) {$t$ (s)};
+         \draw[blue!75!black, line width=1.1pt] plot coordinates {(0.00,2.000) (0.10,2.000) (0.20,2.000) (0.30,2.000) (0.40,2.000) (0.50,2.000) (0.60,2.000) (0.70,2.000) (0.80,2.000) (0.90,2.000) (1.00,2.000) (1.10,2.000) (1.20,2.000) (1.30,2.000) (1.40,2.000) (1.50,2.000) (1.60,2.000) (1.70,1.999) (1.80,1.999) (1.90,1.999) (2.00,1.999)};
+         \draw[orange!90!black, dashed, line width=1.1pt] plot coordinates {(0.00,2.000) (0.10,2.000) (0.20,2.000) (0.30,2.000) (0.40,2.000) (0.50,2.000) (0.60,2.000) (0.70,2.000) (0.80,2.000) (0.90,2.000) (1.00,2.000) (1.10,2.000) (1.20,2.000) (1.30,2.000) (1.40,2.000) (1.50,2.000) (1.60,2.000) (1.70,1.999) (1.80,1.999) (1.90,1.999) (2.00,1.999)};
+      \end{scope}
+   \end{tikzpicture}
+   \caption{Momen sáu khớp khi đi từ A đến B trong $2\ \text{s}$}
+   \label{fig:dl_momen}
+\end{figure}
+
+\begin{table}[H]
+   \centering
+   \caption{Momen khớp lớn nhất (N$\cdot$m) trên quỹ đạo từ A đến B}
+   \label{tab:dl_momen}
+   \begin{tblr}{
+      width = \textwidth,
+      colspec = {Q[c,m,1.1cm] *{7}{X[c,m]}},
+      hlines, vlines,
+      row{1,2} = {font=\bfseries, bg=gray!15, c},
+      rows = {ht=0.6cm},
+      cell{1}{1} = {r=2}{c}, cell{1}{2} = {c=2}{c}, cell{1}{4} = {c=2}{c}, cell{1}{6} = {c=3}{c}
+   }
+      Khớp & Không tải & & Tải $15\ \text{kg}$ & & Giá trị lớn nhất của từng thành phần, tải $15\ \text{kg}$ & & \\
+       & $|M|_{\max}$ & tại $t$ (s) & $|M|_{\max}$ & tại $t$ (s) & $\mathbf{H}\ddot{\mathbf{Q}}$ & $\mathbf{V}$ & $\mathbf{G}$ \\
+      1 & $72{,}89$ & $2{,}00$ & $101{,}98$ & $2{,}00$ & $101{,}98$ & $27{,}65$ & $0$ \\
+      2 & $1\,158{,}54$ & $2{,}00$ & $1\,394{,}69$ & $2{,}00$ & $116{,}16$ & $11{,}75$ & $1\,278{,}53$ \\
+      3 & $300{,}12$ & $0{,}00$ & $483{,}18$ & $0{,}00$ & $18{,}30$ & $4{,}26$ & $465{,}08$ \\
+      4 & $2{,}64$ & $2{,}00$ & $24{,}02$ & $1{,}92$ & $1{,}03$ & $0{,}51$ & $24{,}55$ \\
+      5 & $0{,}10$ & $1{,}22$ & $2{,}66$ & $1{,}28$ & $1{,}81$ & $0{,}39$ & $2{,}58$ \\
+      6 & $0$ & -- & $0$ & -- & $0$ & $0$ & $0$ \\
+   \end{tblr}
+\end{table}
+
+\noindent\begin{minipage}{\textwidth}\singlespacing
+\begin{lstlisting}[language={}, numbers=none, caption={Kết quả hiển thị của \texttt{chuong\_trinh\_dong\_luc.m}}, label={lst:ket_qua_dl}, basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true]
+Tai 15.0 kg, tf = 2.00 s. Momen khop (N.m), gia tri lon nhat theo tri tuyet doi:
+Khop       M_max   tai t (s)   Quan tinh    Tuong ho   Trong luc    M dau    M cuoi
+  1      -101.98       2.00      101.98       27.65        0.00     33.24   -101.98
+  2      1394.69       2.00      116.16       11.75     1278.53    355.55   1394.69
+  3       483.18       0.00       18.30        4.26      465.08    483.18    446.95
+  4       -24.02       1.92        1.03        0.51       24.55      1.03    -24.00
+  5         2.66       1.28        1.81        0.39        2.58     -1.00      2.06
+  6         0.00       2.00        0.00        0.00        0.00      0.00      0.00
+Cong cua sau momen khop: -87.0 J
+\end{lstlisting}
+\end{minipage}
+
+\paragraph{Nhận xét:}
+\begin{itemize}
+   \item Khớp 2 chịu momen lớn nhất và tăng dần đến B, vì cánh tay dưới nghiêng về trước và tay máy vươn ra xa. Thành phần trọng trường lớn nhất của khớp này bằng $92\%$ momen lớn nhất.
+   \item Trục S thẳng đứng nên $G_1 = 0$, khớp 1 chỉ chịu thành phần quán tính, tương hỗ và ly tâm. Momen này đổi dấu sau khi robot chuyển từ tăng tốc sang giảm tốc.
+   \item Tải $15\ \text{kg}$ làm momen lớn nhất của khớp 2 tăng $20\%$, của khớp 3 tăng $61\%$.
+   \item Momen khớp 6 gần bằng $0$ vì trọng tâm của khâu 6 và tải nằm trên trục T, quán tính quanh trục này rất nhỏ.
+\end{itemize}
+
+\subsection{Kiểm chứng chương trình}
+
+Tệp \texttt{kiem\_tra\_dong\_luc.m} so~\eqref{eq:dl_tong_quat} với phương pháp Newton--Euler tại $100$ bộ $(\mathbf{Q}, \dot{\mathbf{Q}}, \ddot{\mathbf{Q}})$ ngẫu nhiên. Sai lệch momen lớn nhất là $5{,}7 \cdot 10^{-8}\ \text{N}\cdot\text{m}$. Ma trận $\mathbf{H}$ đối xứng và xác định dương ở cả $100$ tư thế, đúng tính chất trong \cite[slide~97]{bai_giang_robot}. Trên quỹ đạo từ A đến B với tải $15\ \text{kg}$, robot đứng yên ở hai đầu nên công của sáu momen khớp phải bằng độ tăng thế năng: cả hai bằng $-87{,}0\ \text{J}$, lệch $2{,}7 \cdot 10^{-8}\ \text{J}$.

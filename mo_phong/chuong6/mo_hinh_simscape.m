@@ -3,7 +3,7 @@ function mo_hinh_simscape(A, B, tf, m_tai)
 %   do momen sau khop va so voi dong_luc_hoc.m
 %   mo_hinh_simscape                         chay vi du trong bao cao
 %   mo_hinh_simscape(A, B, tf, m_tai)        A, B: 6 goc khop (do), tf (s), m_tai (kg)
-%   Can: MATLAB, Simulink, Simscape, Simscape Multibody
+%   Can: MATLAB, Simulink, Simscape, Simscape Multibody;  cac tep vo_*.stl cung thu muc (vo robot)
 %   Tao ra: mpx2600.urdf, mpx2600_simscape.slx, so_do_simscape.png, momen_simscape.png
 
 if nargin == 0

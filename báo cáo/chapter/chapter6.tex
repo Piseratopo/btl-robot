@@ -124,12 +124,12 @@ Robot được khai báo trong tệp \texttt{mpx2600.urdf} gồm đế, sáu kh�
    \text{Trans}_z(d_i)\, \text{Trans}_x(a_i)\, \text{Rot}_x(\alpha_i),
    \label{eq:dl_khop}
 \end{equation}
-nên góc khớp của mô hình trùng với $\theta_1, \dots, \theta_6$. Khối lượng, trọng tâm, quán tính lấy từ Bảng~\ref{tab:dl_mpx}, riêng khâu 6 gồm cả tải $15\ \text{kg}$; các khối trụ chỉ dùng để hiển thị.
+nên góc khớp của mô hình trùng với $\theta_1, \dots, \theta_6$. Khối lượng, trọng tâm, quán tính lấy từ Bảng~\ref{tab:dl_mpx}, riêng khâu 6 gồm cả tải $15\ \text{kg}$. Vỏ của đế và sáu khâu là các tệp lưới tam giác \texttt{vo\_de.stl}, \texttt{vo\_khau1.stl}, \dots, \texttt{vo\_khau6.stl}, dựng gần đúng theo ba hình chiếu của hãng \cite[tr.~64]{yaskawa_manual}; hai khâu kề nhau khác màu để thấy rõ mặt khớp. Vỏ chỉ dùng để hiển thị, không tham gia tính khối lượng và quán tính.
 
 \begin{figure}[!htb]
    \centering
-   \includegraphics[height=6.5cm]{mo_hinh_khoi_mpx2600.png}
-   \caption{Mô hình khối của robot ở tư thế tham chiếu}
+   \includegraphics[height=7.5cm]{mo_hinh_khoi_mpx2600.png}
+   \caption{Mô hình khối của robot ở tư thế tham chiếu, dựng từ tệp \texttt{mpx2600.urdf}}
    \label{fig:dl_mo_hinh_khoi}
 \end{figure}
 
@@ -194,7 +194,7 @@ Lệnh \texttt{smimport} đọc tệp \texttt{mpx2600.urdf} và tạo chuỗi kh
       Mechanism Configuration & Gia tốc trọng trường $[0,\ 0,\ -9{,}81]\ \text{m/s}^2$ \\
       Solver Configuration & Bộ giải của mạng vật lý \\
       Revolute Joint (Khớp $i$) & Khớp quay quanh $z_{i-1}$, nhận góc quay, xuất momen \\
-      Khâu $i$ & Hệ con gồm khối Inertia ($m_i$, trọng tâm, $\mathbf{I}_i$), khối Solid để hiển thị và khối Rigid Transform đến khớp $i+1$ \\
+      Khâu $i$ & Hệ con gồm khối Inertia ($m_i$, trọng tâm, $\mathbf{I}_i$), khối File Solid để hiển thị vỏ và khối Rigid Transform đến khớp $i+1$ \\
       Simulink-PS Converter & Đổi tín hiệu Simulink sang tín hiệu vật lý (rad) \\
       PS-Simulink Converter & Đổi momen đo được sang tín hiệu Simulink (N$\cdot$m) \\
    \end{tblr}

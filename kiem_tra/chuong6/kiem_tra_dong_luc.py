@@ -234,6 +234,30 @@ GH = rad([150, 155, 150, 720, 720, 720])
 e = max(np.abs(ne_urdf(*x) - ne(*x, 15)).max() for x in ((rng.uniform(-GH, GH), rng.uniform(-2, 2, 6), rng.uniform(-3, 3, 6)) for _ in range(100)))
 kt("URDF so với công thức, 100 trạng thái (tải 15 kg)", e < 1e-6, f"lệch lớn nhất {e:.1e} N.m")
 
+# Vỏ hiển thị: mỗi khâu một tệp STL nhị phân, đơn vị mét, lưới kín, gốc tọa độ trùng hệ của khâu
+def stl(tep):
+    b = open(tep, "rb").read()
+    n = int.from_bytes(b[80:84], "little")
+    assert len(b) == 84 + 50 * n
+    return np.frombuffer(b, np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), n, 84)["v"].astype(float)
+
+
+vo, hong = {}, []
+for ten, x in L.items():
+    v = x.findall("visual")
+    luoi = v[0].find("geometry/mesh") if len(v) == 1 else None
+    if luoi is None or v[0].find("material/color") is None or not (GOC / MP / luoi.get("filename")).exists():
+        hong.append(ten)
+        continue
+    a = vo[ten] = stl(GOC / MP / luoi.get("filename"))
+    kin = np.abs(np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]).sum(0)).max() < 1e-5  # tổng véc tơ diện tích của mặt kín bằng 0
+    the_tich = np.einsum("ij,ij->i", a[:, 0], np.cross(a[:, 1], a[:, 2])).sum() / 6
+    if not kin or the_tich <= 0 or not .05 < np.ptp(a.reshape(-1, 3), axis=0).max() < 1.5:
+        hong.append(ten)
+kt("Vỏ hiển thị: đủ 7 tệp STL, đơn vị mét, lưới kín, có màu", len(vo) == 7 and not hong, ", ".join(hong))
+kt("Vỏ hiển thị: mặt bích trùng gốc hệ {6}, đáy đế ở z0 = 0", abs(vo["khau6"][..., 2].max() - DH[5][0]) < 1e-5 and abs(vo["de"][..., 2].min()) < 1e-5
+   and np.abs(vo["khau6"][..., :2]).max() < .08)
+
 # ---- 5. Báo cáo
 DONG = {"thong_so_dong_luc.m": ["km = 485/538.665;", "p.m = km*mK;", "l = kL.*lK;", "Id = km*kL.^2.*Id;", "In = km*kL.^2.*In;", "r = [-l(1), l(2) - p.a2, l(3), ...",
                                 "-l(4), l(5) - p.d5, -l(6)];", "p.rc(:,i) = r(i)*u(:,i);", "p.I(:,:,i) = In(i)*(eye(3) - uu) + Id(i)*uu;", "p.m(6) = m6 + m_tai;"],

@@ -3,31 +3,24 @@ function tao_urdf(tep, p)
 %  tep: ten tep .urdf;  p: tu thong_so_dong_luc
 %  He cua khau i trong URDF la he {i-1} sau khi quay theta_i quanh z(i-1);
 %  he {i} cua bang D-H lech them Trans_z(d)*Trans_x(a)*Rot_x(alpha).
-%  Khoi hinh hoc chi de hien thi; khoi luong, quan tinh khai bao rieng.
+%  Vo robot: vo_de.stl, vo_khau1.stl ... vo_khau6.stl (met, do tao_vo_robot.py dung
+%  gan dung theo Fig. 5-3 cua hang), goc toa do trung he cua khau. Vo chi de hien thi;
+%  khoi luong, quan tinh khai bao rieng.
 
 f = fopen(tep, 'w');
 if f < 0
     error('Khong ghi duoc tep %s', tep);
 end
 fprintf(f, '<?xml version="1.0"?>\n<robot name="mpx2600">\n');
-fprintf(f, '  <material name="xam"><color rgba="0.75 0.75 0.78 1"/></material>\n');
-fprintf(f, '  <material name="xanh"><color rgba="0.10 0.35 0.70 1"/></material>\n');
+
+% Hai khau ke nhau khac mau de thay ro mat khop
+mau = [0.05 0.36 0.78; 0.66 0.80 0.94; 0.05 0.36 0.78; 0.82 0.83 0.85; 0.95 0.55 0.10; 0.30 0.31 0.34];
 
 % De co dinh
-fprintf(f, '  <link name="de">\n%s  </link>\n', hinh([0 0 0], [0 0 0.25], 0.26, 'xam'));
+fprintf(f, '  <link name="de">\n%s  </link>\n', vo('de', [0.30 0.31 0.34]));
 
-% Hai dau va ban kinh khoi hien thi (m), trong he cua khau i
 a = p.a;
 d = p.d;
-P1 = [0 0 0.25; 0 0 0; 0 0 0; 0 0 -0.25; 0 0 0; 0 0 0];
-P2 = [0 0 d(1); a(2) 0 0; 0 0 0; 0 0 0; 0 0 d(5); 0 0 d(6)];
-P1(3, :) = [0 0.15 0];                         % khau 3: truc doc la -y cua he URDF
-P2(3, :) = [0 -(d(4) - 0.25) 0];
-P1(4, 3) = d(4) - 0.25;
-P2(4, 3) = d(4);
-bk = [0.22, 0.11, 0.10, 0.09, 0.07, 0.05];
-mau = {'xanh', 'xam', 'xanh', 'xam', 'xanh', 'xam'};
-
 for i = 1:6
     % Trong tam va quan tinh: he {i} -> he cua khau i
     al = p.alpha(i);
@@ -39,7 +32,7 @@ for i = 1:6
     fprintf(f, '      <mass value="%.12g"/>\n', p.m(i));
     fprintf(f, '      <inertia ixx="%.12g" iyy="%.12g" izz="%.12g" ixy="%.12g" ixz="%.12g" iyz="%.12g"/>\n', ...
         I(1,1), I(2,2), I(3,3), I(1,2), I(1,3), I(2,3));
-    fprintf(f, '    </inertial>\n%s  </link>\n', hinh(P1(i, :), P2(i, :), bk(i), mau{i}));
+    fprintf(f, '    </inertial>\n%s  </link>\n', vo(sprintf('khau%d', i), mau(i, :)));
 
     % Khop i quay quanh z(i-1)
     if i == 1
@@ -57,13 +50,9 @@ fprintf(f, '</robot>\n');
 fclose(f);
 end
 
-function s = hinh(P1, P2, r, mau)
-% Hinh tru ban kinh r noi P1 voi P2 (truc tru cua URDF la z)
-v = P2 - P1;
-n = norm(v);
-nghieng = acos(v(3)/n);                        % goc giua truc tru va z
-huong = atan2(v(2), v(1));
-s = sprintf(['    <visual>\n      <origin xyz="%.6g %.6g %.6g" rpy="0 %.12g %.12g"/>\n' ...
-    '      <geometry><cylinder radius="%.4g" length="%.6g"/></geometry>\n' ...
-    '      <material name="%s"/>\n    </visual>\n'], (P1 + P2)/2, nghieng, huong, r, n, mau);
+function s = vo(ten, mau)
+% Vo hien thi cua mot khau: tep vo_<ten>.stl, mau RGB
+s = sprintf(['    <visual>\n      <origin xyz="0 0 0" rpy="0 0 0"/>\n' ...
+    '      <geometry><mesh filename="vo_%s.stl"/></geometry>\n' ...
+    '      <material name="mau_%s"><color rgba="%.2f %.2f %.2f 1"/></material>\n    </visual>\n'], ten, ten, mau);
 end

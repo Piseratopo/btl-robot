@@ -128,23 +128,6 @@ Tốc độ lớn nhất là $30^\circ/\text{s}$ tại $t = 1{,}5\ \text{s}$, gi
    \label{fig:qd_vi_du}
 \end{figure}
 
-\subsection{Áp dụng cho sáu khớp của robot}
-
-Với robot sáu khớp, mỗi khớp $i$ có góc đầu $\theta_{i0}$, góc cuối $\theta_{if}$ và $\Delta\theta_i = \theta_{if} - \theta_{i0}$. Các khớp dùng chung thời gian $t_f$ để cùng bắt đầu và cùng dừng. Khi các khớp đứng yên ở hai đầu, theo~\eqref{eq:qd_nghi}:
-\begin{equation}
-   \theta_i(t) = \theta_{i0} + \Delta\theta_i \left( 3\frac{t^2}{t_f^2} - 2\frac{t^3}{t_f^3} \right), \qquad i = 1, 2, \dots, 6.
-   \label{eq:qd_6khop}
-\end{equation}
-
-Tốc độ lớn nhất của khớp $i$ không được vượt tốc độ cho phép $\dot\theta_{i,cp}$ trong Bảng~\ref{tab:pham_vi} (các khớp $1$ đến $6$ ứng với các trục S, L, U, R, B, T). Từ~\eqref{eq:qd_vmax} suy ra điều kiện của thời gian chuyển động:
-\begin{equation}
-   \frac{3 |\Delta\theta_i|}{2 t_f} \leq \dot\theta_{i,cp} \ \ \forall i
-   \quad\Rightarrow\quad
-   t_f \geq t_{f,\min} = \max_{i = 1, \dots, 6} \frac{3 |\Delta\theta_i|}{2 \dot\theta_{i,cp}}.
-   \label{eq:qd_tf_min}
-\end{equation}
-Khớp cho giá trị lớn nhất trong~\eqref{eq:qd_tf_min} quyết định thời gian của cả robot.
-
 \subsection{Quỹ đạo bậc 3 đi qua một điểm trung gian}
 
 Khi cần tránh vật cản, cho khớp đi qua góc trung gian $\theta_v$ mà không dừng lại \cite[slide~118]{bai_giang_robot}. Ghép hai đường bậc 3, mỗi đường có thời gian tính lại từ $t = 0$ \cite[slide~127]{bai_giang_robot}:
@@ -179,11 +162,86 @@ Khi chọn hai đoạn có thời gian bằng nhau, $t_{f1} = t_{f2} = t_f$ (c�
 
 Tốc độ tại $\theta_v$ nói chung khác $0$ nên không dùng được~\eqref{eq:qd_vmax} và~\eqref{eq:qd_tf_min}, phải tìm giá trị lớn nhất, nhỏ nhất của góc và tốc độ trên từng đoạn rồi so với giới hạn khớp.
 
-\section{Thiết kế quỹ đạo và kiểm tra ràng buộc tốc độ khớp}
+\section{Thiết kế quỹ đạo tổng quát cho robot MPX2600}
+\label{sec:qd_tong_quat}
+
+\subsection{Bài toán tổng quát từ vị trí đầu cuối đến không gian khớp}
+
+Xét bài toán điều khiển robot MPX2600 đi từ vị trí đầu $A$ đến vị trí cuối $B$ trong khoảng thời gian chuyển động chung $t_f > 0$. Trong không gian làm việc, vị trí và hướng của mặt bích tại hai đầu được cho dưới dạng tổng quát theo ký hiệu~\eqref{eq:ik_bai_toan}:
+\begin{equation}
+\begin{aligned}
+   \mathbf{X}_A &= \begin{bmatrix} x_A & y_A & z_A & \Phi_{xA} & \Phi_{yA} & \Phi_{zA} \end{bmatrix}^T, \\
+   \mathbf{X}_B &= \begin{bmatrix} x_B & y_B & z_B & \Phi_{xB} & \Phi_{yB} & \Phi_{zB} \end{bmatrix}^T,
+\end{aligned}
+\label{eq:qd_X_tong_quat}
+\end{equation}
+tương ứng với hai ma trận tư thế thuần nhất ${}^0\mathbf{T}_{6,A}$ và ${}^0\mathbf{T}_{6,B}$ lập theo~\eqref{eq:ik_RPY}.
+
+Giải bài toán động học đảo ở Chương~4 cho ${}^0\mathbf{T}_{6,A}$ và ${}^0\mathbf{T}_{6,B}$ thu được tập các bộ góc khớp thỏa mãn giới hạn khớp của robot. Theo nguyên tắc chọn nghiệm ở Mục~\ref{sec:ik_tong_hop}:
+\begin{itemize}
+   \item Tại $A$, chọn nghiệm $\mathbf{Q}_A$ gần tư thế tham chiếu $\boldsymbol{\theta}_0$ của hãng nhất (tối thiểu hóa $\|\mathbf{Q}_A - \boldsymbol{\theta}_0\|$).
+   \item Tại $B$, chọn nghiệm $\mathbf{Q}_B$ gần tư thế $\mathbf{Q}_A$ nhất (tối thiểu hóa $\|\mathbf{Q}_B - \mathbf{Q}_A\|$) để tránh nhảy cấu hình giữa hai đầu.
+\end{itemize}
+Ký hiệu hai véc-tơ biến khớp đầu và cuối là:
+\begin{equation}
+\begin{aligned}
+   \mathbf{Q}_A &= \begin{bmatrix} \theta_{10} & \theta_{20} & \theta_{30} & \theta_{40} & \theta_{50} & \theta_{60} \end{bmatrix}^T, \\
+   \mathbf{Q}_B &= \begin{bmatrix} \theta_{1f} & \theta_{2f} & \theta_{3f} & \theta_{4f} & \theta_{5f} & \theta_{6f} \end{bmatrix}^T,
+\end{aligned}
+\label{eq:qd_Q_tong_quat}
+\end{equation}
+với độ dịch chuyển của khớp $i$ là $\Delta\theta_i = \theta_{if} - \theta_{i0}$ ($i = 1, 2, \dots, 6$). Nếu bài toán cho trực tiếp hai tư thế khớp $\mathbf{Q}_A$ và $\mathbf{Q}_B$ thì bỏ qua bước giải động học đảo.
+
+\subsection{Phương trình quỹ đạo tổng quát của sáu khớp}
+
+Với robot sáu khớp, mỗi khớp $i$ có góc đầu $\theta_{i0}$, góc cuối $\theta_{if}$ và $\Delta\theta_i = \theta_{if} - \theta_{i0}$. Các khớp dùng chung thời gian $t_f$ để cùng bắt đầu tại $t = 0$ và cùng kết thúc tại $t = t_f$.
+
+Trong trường hợp tổng quát với vận tốc đầu $\dot{\mathbf{Q}}_0 = [\dot\theta_{10}, \dots, \dot\theta_{60}]^T$ và vận tốc cuối $\dot{\mathbf{Q}}_f = [\dot\theta_{1f}, \dots, \dot\theta_{6f}]^T$, các hệ số $a_{i0}, a_{i1}, a_{i2}, a_{i3}$ của từng khớp được tính theo~\eqref{eq:qd_he_so}. Khi robot đứng yên trước và sau chuyển động ($\dot{\mathbf{Q}}_0 = \dot{\mathbf{Q}}_f = \mathbf{0}$), ta có $a_{i0} = \theta_{i0}$, $a_{i1} = 0$, $a_{i2} = 3\Delta\theta_i/t_f^2$, $a_{i3} = -2\Delta\theta_i/t_f^3$. Theo~\eqref{eq:qd_nghi}, quỹ đạo vị trí của sáu khớp là:
+\begin{equation}
+   \theta_i(t) = \theta_{i0} + \Delta\theta_i \left( 3\frac{t^2}{t_f^2} - 2\frac{t^3}{t_f^3} \right), \qquad i = 1, 2, \dots, 6.
+   \label{eq:qd_6khop}
+\end{equation}
+Đạo hàm theo thời gian thu được tốc độ và gia tốc của từng khớp trên đoạn $0 \leq t \leq t_f$:
+\begin{equation}
+   \dot\theta_i(t) = \frac{6 \Delta\theta_i}{t_f^3}\,t (t_f - t), \qquad
+   \ddot\theta_i(t) = \frac{6 \Delta\theta_i}{t_f^3}\,(t_f - 2t), \qquad i = 1, 2, \dots, 6.
+   \label{eq:qd_6khop_va}
+\end{equation}
+
+\subsection{Điều kiện ràng buộc và chọn thời gian chuyển động}
+\label{sec:qd_rang_buoc}
+
+Quỹ đạo~\eqref{eq:qd_6khop}--\eqref{eq:qd_6khop_va} phải đồng thời thỏa mãn các ràng buộc kỹ thuật của robot MPX2600:
+
+\paragraph{Tốc độ khớp và thời gian chuyển động nhỏ nhất:} Tốc độ lớn nhất của khớp $i$ không được vượt tốc độ cho phép $\dot\theta_{i,cp}$ trong Bảng~\ref{tab:pham_vi} (các khớp $1$ đến $6$ ứng với các trục S, L, U, R, B, T). Từ~\eqref{eq:qd_vmax} suy ra điều kiện của thời gian chuyển động:
+\begin{equation}
+   \frac{3 |\Delta\theta_i|}{2 t_f} \leq \dot\theta_{i,cp} \ \ \forall i
+   \quad\Rightarrow\quad
+   t_f \geq t_{f,\min} = \max_{i = 1, \dots, 6} \frac{3 |\Delta\theta_i|}{2 \dot\theta_{i,cp}}.
+   \label{eq:qd_tf_min}
+\end{equation}
+Khớp cho giá trị lớn nhất trong~\eqref{eq:qd_tf_min} quyết định thời gian của cả robot. Khi chọn $t_f > t_{f,\min}$, tốc độ lớn nhất giảm tỉ lệ với $1/t_f$ và gia tốc lớn nhất $|\ddot\theta_i|_{\max} = 6|\Delta\theta_i|/t_f^2$ giảm tỉ lệ với $1/t_f^2$.
+
+\paragraph{Giới hạn góc khớp:} Với quỹ đạo dừng ở hai đầu~\eqref{eq:qd_6khop}, hàm dạng $s(t) = 3(t/t_f)^2 - 2(t/t_f)^3$ tăng đơn điệu từ $0$ đến $1$ nên mỗi góc $\theta_i(t)$ chỉ biến thiên trong đoạn giữa $\theta_{i0}$ và $\theta_{if}$. Do đó các giới hạn cố định trong Bảng~\ref{tab:gioi_han_bien_khop} chỉ cần kiểm tra tại hai đầu $\mathbf{Q}_A$ và $\mathbf{Q}_B$. Riêng cận dưới của $\theta_3$ thay đổi theo $\theta_2$:
+\begin{equation}
+   \theta_3(t) \geq U_{\min}\big(L(t)\big), \qquad L(t) = 90^\circ - \theta_2(t), \qquad 0 \leq t \leq t_f.
+   \label{eq:qd_gioi_han_U}
+\end{equation}
+Theo~\eqref{eq:qd_6khop}, điểm $(L;\ U)$ di chuyển trên đoạn thẳng nối hai đầu. Hàm $U_{\min}(L)$ là hàm lồi vì độ dốc tăng từ $6/95$ lên $59/100$, nên~\eqref{eq:qd_gioi_han_U} cũng chỉ cần kiểm tra ở hai đầu.
+
+\paragraph{Tốc độ dài của mặt bích:} Tại mỗi thời điểm $t$, vận tốc dài $\mathbf{v}_E(t)$ của tâm mặt bích $E$ được tính từ ba hàng đầu $\mathbf{J}_v$ của ma trận Jacoby $\mathbf{J}$ ở Chương~3:
+\begin{equation}
+   \mathbf{v}_E(t) = \mathbf{J}_v\big(\mathbf{Q}(t)\big)\,\dot{\mathbf{Q}}(t), \qquad
+   \max_{0 \leq t \leq t_f} \|\mathbf{v}_E(t)\| \leq v_{E,\max} = 2{,}0\ \text{m/s}.
+   \label{eq:qd_toc_do_dai}
+\end{equation}
+Nếu vận tốc dài vượt giới hạn $2{,}0\ \text{m/s}$ (Bảng~\ref{tab:thong_so}) thì cần tăng $t_f$ cho tới khi đạt yêu cầu.
+
+\section{Ví dụ số}
 
 \subsection{Chọn điểm đầu và điểm cuối}
 
-Robot đi từ điểm A đến điểm B rồi dừng. Điểm A là tư thế tham chiếu $\boldsymbol{\theta}_0$ của hãng. Điểm B là vị trí, hướng đã dùng trong ví dụ số của Chương~4. Vị trí (mm) và hướng (độ) của mặt bích tại hai điểm là:
+Áp dụng quy trình ở Mục~\ref{sec:qd_tong_quat}, xét robot đi từ điểm A đến điểm B rồi dừng. Điểm A là tư thế tham chiếu $\boldsymbol{\theta}_0$ của hãng. Điểm B là vị trí, hướng đã dùng trong ví dụ số của Chương~4. Vị trí (mm) và hướng (độ) của mặt bích tại hai điểm là:
 \begin{equation}
 \begin{aligned}
    \mathbf{X}_A &= \begin{bmatrix} 1180 & 0 & 1501{,}3 & -90 & 0 & -90 \end{bmatrix}^T, \\
@@ -200,7 +258,7 @@ Hai điểm được đổi sang góc khớp bằng động học đảo ở Ch�
 \label{eq:qd_QA_QB}
 \end{equation}
 
-\subsection{Chọn thời gian chuyển động}
+\subsection{Chọn thời gian chuyển động và phương trình quỹ đạo}
 
 Thời gian nhỏ nhất của từng khớp tính theo~\eqref{eq:qd_tf_min} với tốc độ cho phép trong Bảng~\ref{tab:pham_vi}, kết quả cho trong Bảng~\ref{tab:qd_tf}.
 
@@ -232,8 +290,6 @@ Khớp 3 (trục U) cần nhiều thời gian nhất nên $t_{f,\min} = 0{,}54\ 
 \end{equation}
 Theo~\eqref{eq:qd_amax}, gia tốc lớn nhất của khớp 3 giảm từ $926^\circ/\text{s}^2$ xuống $67{,}5^\circ/\text{s}^2$, của khớp 4 và khớp 5 giảm từ $1235^\circ/\text{s}^2$ xuống $90^\circ/\text{s}^2$.
 
-\subsection{Phương trình quỹ đạo của các khớp}
-
 Thay $t_f = 2\ \text{s}$ và $\Delta\theta_i$ vào~\eqref{eq:qd_6khop}, với $\theta_i$ tính bằng độ, $t$ tính bằng giây và $0 \leq t \leq 2$:
 \begin{equation}
 \begin{aligned}
@@ -245,10 +301,9 @@ Thay $t_f = 2\ \text{s}$ và $\Delta\theta_i$ vào~\eqref{eq:qd_6khop}, với $\
 \end{equation}
 Đạo hàm theo thời gian được tốc độ và gia tốc, ví dụ với khớp 3: $\dot\theta_3(t) = 67{,}5 t - 33{,}75 t^2$ và $\ddot\theta_3(t) = 67{,}5 - 67{,}5 t$.
 
-\subsection{Kiểm tra ràng buộc}
-\label{sec:qd_rang_buoc}
+\subsection{Kiểm tra các ràng buộc}
 
-\paragraph{Tốc độ:} Bảng~\ref{tab:qd_toc_do} so tốc độ lớn nhất của từng khớp, đạt tại $t = 1\ \text{s}$, với tốc độ cho phép. Tất cả các khớp đều đạt, khớp 3 có tỉ lệ cao nhất là $27\%$.
+\paragraph{Tốc độ khớp:} Bảng~\ref{tab:qd_toc_do} so tốc độ lớn nhất của từng khớp, đạt tại $t = 1\ \text{s}$, với tốc độ cho phép. Tất cả các khớp đều đạt, khớp 3 có tỉ lệ cao nhất là $27\%$.
 
 \begin{table}[H]
    \centering
@@ -271,14 +326,9 @@ Thay $t_f = 2\ \text{s}$ và $\Delta\theta_i$ vào~\eqref{eq:qd_6khop}, với $\
    \end{tblr}
 \end{table}
 
-\paragraph{Tốc độ dài:} Tốc độ dài tối đa cho phép là $2{,}0\ \text{m/s}$ (Bảng~\ref{tab:thong_so}). Tính bằng ma trận Jacoby ở Chương~3 với $t_f = 2\ \text{s}$, tốc độ lớn nhất của tâm mặt bích $E$ là $0{,}60\ \text{m/s}$, đạt yêu cầu. Với $t_{f,\min} = 0{,}54\ \text{s}$, tốc độ này là $2{,}23\ \text{m/s}$, vượt mức cho phép.
+\paragraph{Tốc độ dài:} Tính theo~\eqref{eq:qd_toc_do_dai} với $t_f = 2\ \text{s}$, tốc độ lớn nhất của tâm mặt bích $E$ là $0{,}60\ \text{m/s}$, đạt yêu cầu ($< 2{,}0\ \text{m/s}$). Với $t_{f,\min} = 0{,}54\ \text{s}$, tốc độ này là $2{,}23\ \text{m/s}$, vượt mức cho phép.
 
-\paragraph{Góc khớp:} Mỗi góc chỉ thay đổi giữa giá trị đầu và giá trị cuối nên với các giới hạn cố định trong Bảng~\ref{tab:gioi_han_bien_khop} chỉ cần kiểm tra hai đầu. Riêng cận dưới của $\theta_3$ thay đổi theo $\theta_2$:
-\begin{equation}
-   \theta_3(t) \geq U_{\min}\big(L(t)\big), \qquad L(t) = 90^\circ - \theta_2(t), \qquad 0 \leq t \leq t_f.
-   \label{eq:qd_gioi_han_U}
-\end{equation}
-Theo~\eqref{eq:qd_6khop}, điểm $(L;\ U)$ di chuyển trên đoạn thẳng nối hai đầu. Hàm $U_{\min}(L)$ là hàm lồi vì độ dốc tăng từ $6/95$ lên $59/100$, nên~\eqref{eq:qd_gioi_han_U} cũng chỉ cần kiểm tra ở hai đầu: tại A có $\theta_3 = 0^\circ > U_{\min}(0^\circ) = -60{,}9^\circ$, tại B có $\theta_3 = 45^\circ > U_{\min}(30^\circ) = -59^\circ$. Các góc còn lại đều nằm trong giới hạn khớp.
+\paragraph{Góc khớp:} Kiểm tra hai đầu theo điều kiện~\eqref{eq:qd_gioi_han_U}: tại A có $\theta_3 = 0^\circ > U_{\min}(0^\circ) = -60{,}9^\circ$, tại B có $\theta_3 = 45^\circ > U_{\min}(30^\circ) = -59^\circ$. Các góc còn lại đều nằm trong giới hạn khớp ở Bảng~\ref{tab:gioi_han_bien_khop}.
 
 \section{Mô phỏng và đồ thị kết quả trên MATLAB}
 

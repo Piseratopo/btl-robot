@@ -1040,9 +1040,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
 \Hy@SectionHShift=\skip78
-) (main.aux (chapter/chapter1.aux) (chapter/chapter2.aux)
-(chapter/chapter3.aux) (chapter/chapter4.aux) (chapter/chapter5.aux)
-(chapter/chapter6.aux))
+)
+No file main.aux.
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
@@ -1129,7 +1128,6 @@ LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 78.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 78.
-
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -1170,13 +1168,14 @@ Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count408
 Package hyperref Info: Link coloring OFF on input line 78.
-(main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
 LaTeX Font Info:    Trying to load font information for U+msa on input line 117
 .
-
 (C:\Users\buinh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
@@ -1188,39 +1187,206 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 [1
 
-] (main.toc [1
-
-] [2])
+]
+No file main.toc.
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [3] (main.lot)
+[1
+
+]
+No file main.lot.
 \tf@lot=\write6
 \openout6 = `main.lot'.
 
- [4
+[2
 
-] (main.lof)
+]
+No file main.lof.
 \tf@lof=\write7
 \openout7 = `main.lof'.
 
- [5
+[3
 
-] [6]
+]
 \openout2 = `chapter/chapter1.aux'.
 
-
-(chapter/chapter1.tex
+ (chapter/chapter1.tex
 Chương 1.
+
+LaTeX Warning: Reference `fig:robot' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 1 undefined on input line 10.
+
 File: figures/robot_mpx2600.png Graphic file (type bmp)
 <figures/robot_mpx2600.png>
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 15.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 15.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 21.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 22.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 1 undefined on input line 22.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 23.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 1 undefined on input line 25.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 1 undefined on input line 25.
+
 [1
 
 
-] [2]
+]
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 2 undefined on input line 28.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 2 undefined on input line 35.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 2 undefined on input line 48.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 2 undefined on input line 53.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 2 undefined on input line 55.
+
+[2]
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 56.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 61.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 62.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 63.
+
+
+LaTeX Warning: Reference `fig:mach_khi' on page 3 undefined on input line 66.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 66.
+
 File: figures/hinh_4_10_mach_khi.png Graphic file (type bmp)
 <figures/hinh_4_10_mach_khi.png>
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 71.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 71.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 3 undefined on input line 77.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 78.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 79.
+
+
+LaTeX Warning: Reference `fig:so_do_he_thong' on page 3 undefined on input line
+ 82.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 82.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 82.
+
 File: figures/hinh_4_1_so_do_he_thong.png Graphic file (type bmp)
 <figures/hinh_4_1_so_do_he_thong.png>
- [3] [4]
-File: figures/hinh_5_1_ten_truc.png Graphic
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 87.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 3 undefined on input line 87.
+
+
+LaTeX Warning: Reference `tab:truc_mpx2600' on page 3 undefined on input line 9
+5.
+
+
+LaTeX Warning: Reference `fig:ten_truc' on page 3 undefined on input line 95.
+
+[3]
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 4 undefined on input line 99.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 4 undefined on input line 99.
+
+
+LaTeX Warning: Citation `yaskawa_ds885' on page 4 undefined on input line 99.
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 4 undefined on input line 99.
+
+[4]
+File: figures/hinh_5_1_ten_truc.png Graphic file (type bmp)
+<figures/hinh_5_1_ten_truc.png>
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 121.
+
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 121.
+
+
+
+LaTeX Warning: Reference `tab:truyen_dong' on page 5 undefined on input line 12
+5.
+
+
+LaTeX Warning: Reference `fig:banh_rang' on page 5 undefined on input line 125.
+
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 129.
+
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 129.
+
+
+File: figures/hinh_10_2_banh_rang_co_tay.png Graphic file (type bmp)
+<figures/hinh_10_2_banh_rang_co_tay.png>
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 148.
+
+
+
+LaTeX Warning: Citation `yaskawa_manual' on page 5 undefined on input line 148.
+
+
+
+LaTeX Warning: Reference `fig:vung_lam_viec' on p

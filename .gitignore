@@ -1,7 +1,21 @@
+# LaTeX temporary files
 *.aux
 *.lof
 *.log
 *.lot
 *.out
 *.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.thm
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Output files
 báo cáo/main.pdf
+*.pdf

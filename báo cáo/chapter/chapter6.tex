@@ -59,7 +59,7 @@ với $b_1 = d_1 = 600\ \text{mm}$, $b_2 = a_2 = 1\,000\ \text{mm}$, $b_3 = d_4 
 
 \subsection{Phương trình động lực học}
 
-Phương trình được lập theo phương pháp Euler--Lagrange \cite[slide~87--95]{bai_giang_robot}. Trước hết, xét động năng và thế năng của khâu $i$; với $\mathbf{p}_{ci}$ là vị trí trọng tâm và $\boldsymbol{\omega}_i$ là tốc độ góc của khâu trong hệ $\{0\}$, ta có:
+Phương trình được lập theo phương pháp Euler--Lagrange. Trước hết, xét động năng và thế năng của khâu $i$; với $\mathbf{p}_{ci}$ là vị trí trọng tâm và $\boldsymbol{\omega}_i$ là tốc độ góc của khâu trong hệ $\{0\}$, ta có:
 \begin{equation}
    K_i = \frac{1}{2} m_i \dot{\mathbf{p}}_{ci}^T \dot{\mathbf{p}}_{ci} + \frac{1}{2} \boldsymbol{\omega}_i^T\, {}^0\mathbf{R}_i \mathbf{I}_i {}^0\mathbf{R}_i^T \boldsymbol{\omega}_i, \qquad
    P_i = -m_i \mathbf{g}^T \mathbf{p}_{ci}, \qquad
@@ -493,4 +493,4 @@ Cong cua sau momen khop: -87.0 J
 
 \subsection{Kiểm chứng chương trình}
 
-Tệp \texttt{kiem\_tra\_dong\_luc.m} so~\eqref{eq:dl_tong_quat} với phương pháp Newton--Euler tại $100$ bộ $(\mathbf{Q}, \dot{\mathbf{Q}}, \ddot{\mathbf{Q}})$ ngẫu nhiên. Sai lệch momen lớn nhất là $5{,}7 \cdot 10^{-8}\ \text{N}\cdot\text{m}$. Ma trận $\mathbf{H}$ đối xứng và xác định dương ở cả $100$ tư thế, đúng tính chất trong \cite[slide~97]{bai_giang_robot}. Trên quỹ đạo từ A đến B với tải $15\ \text{kg}$, robot đứng yên ở hai đầu nên công của sáu momen khớp phải bằng độ tăng thế năng: cả hai bằng $-87{,}0\ \text{J}$, lệch $2{,}7 \cdot 10^{-8}\ \text{J}$.
+Tệp \texttt{kiem\_tra\_dong\_luc.m} so~\eqref{eq:dl_tong_quat} với phương pháp Newton--Euler tại $100$ bộ $(\mathbf{Q}, \dot{\mathbf{Q}}, \ddot{\mathbf{Q}})$ ngẫu nhiên. Sai lệch momen lớn nhất là $5{,}7 \cdot 10^{-8}\ \text{N}\cdot\text{m}$. Ma trận $\mathbf{H}$ đối xứng và xác định dương ở cả $100$ tư thế, đúng tính chất này. Trên quỹ đạo từ A đến B với tải $15\ \text{kg}$, robot đứng yên ở hai đầu nên công của sáu momen khớp phải bằng độ tăng thế năng: cả hai bằng $-87{,}0\ \text{J}$, lệch $2{,}7 \cdot 10^{-8}\ \text{J}$.

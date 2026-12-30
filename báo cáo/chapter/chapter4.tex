@@ -7,7 +7,7 @@
 
 \subsection{Nhiệm vụ của bài toán động học đảo vị trí}
 
-Bài toán động học thuận ở Chương~2 tính vị trí và hướng của tay robot từ sáu góc khớp. Bài toán động học đảo làm ngược lại \cite[slide~72]{bai_giang_robot}: biết vị trí và hướng của mặt bích
+Bài toán động học thuận ở Chương~2 tính vị trí và hướng của tay robot từ sáu góc khớp. Bài toán động học đảo làm ngược lại: biết vị trí và hướng của mặt bích
 \begin{equation}
    \mathbf{X} = \begin{bmatrix} x_E & y_E & z_E & \Phi_x & \Phi_y & \Phi_z \end{bmatrix}^T
    \quad\text{hoặc}\quad
@@ -21,13 +21,13 @@ Bài toán động học thuận ở Chương~2 tính vị trí và hướng c�
 \end{equation}
 tìm các biến khớp $\mathbf{Q} = [\theta_1,\ \theta_2,\ \dots,\ \theta_6]^T$.
 
-Khi hướng được cho bằng ba góc quay $\Phi_x, \Phi_y, \Phi_z$ quanh các trục cố định $x_0, y_0, z_0$, ma trận hướng là \cite[slide~78]{bai_giang_robot}
+Khi hướng được cho bằng ba góc quay $\Phi_x, \Phi_y, \Phi_z$ quanh các trục cố định $x_0, y_0, z_0$, ma trận hướng là
 \begin{equation}
    {}^0\mathbf{R}_6 = \begin{bmatrix} \mathbf{n} & \mathbf{o} & \mathbf{a} \end{bmatrix}
    = Rot(Z, \Phi_z)\,Rot(Y, \Phi_y)\,Rot(X, \Phi_x).
    \label{eq:ik_RPY}
 \end{equation}
-Ngược lại, ba góc này được tính từ $\mathbf{n}, \mathbf{o}, \mathbf{a}$ bằng phép đảo hướng \cite[slide~79]{bai_giang_robot}:
+Ngược lại, ba góc này được tính từ $\mathbf{n}, \mathbf{o}, \mathbf{a}$ bằng phép đảo hướng:
 \begin{equation}
 \begin{aligned}
    \Phi_z &= \atantwo(n_y,\ n_x), \\
@@ -44,7 +44,7 @@ Hàm $\atantwo(y, x)$ trả về góc trong khoảng $(-180^\circ,\ 180^\circ]$.
 
 \begin{table}[!htb]
    \centering
-   \caption{Các dạng động học đảo giải tích cơ sở được sử dụng \cite[slide~74--76]{bai_giang_robot}}
+   \caption{Các dạng động học đảo giải tích cơ sở được sử dụng}
    \label{tab:ik_dang_co_so}
    \begin{tblr}{
       width = \textwidth,
@@ -66,7 +66,7 @@ Hàm $\atantwo(y, x)$ trả về góc trong khoảng $(-180^\circ,\ 180^\circ]$.
 
 \subsection{Phương pháp phân ly biến}
 
-MPX2600 có sáu bậc tự do nên áp dụng phương pháp phân ly biến \cite[slide~80]{bai_giang_robot}. Từ ${}^0\mathbf{T}_6 = \mathbf{A}_1\mathbf{A}_2\mathbf{A}_3\mathbf{A}_4\mathbf{A}_5\mathbf{A}_6$, với $\mathbf{A}_i = {}^{i-1}\mathbf{T}_i$ cho ở~\eqref{eq:T01_T12}--\eqref{eq:T45_T56}, mỗi biến khớp được tìm qua bốn bước:
+MPX2600 có sáu bậc tự do nên áp dụng phương pháp phân ly biến. Từ ${}^0\mathbf{T}_6 = \mathbf{A}_1\mathbf{A}_2\mathbf{A}_3\mathbf{A}_4\mathbf{A}_5\mathbf{A}_6$, với $\mathbf{A}_i = {}^{i-1}\mathbf{T}_i$ cho ở~\eqref{eq:T01_T12}--\eqref{eq:T45_T56}, mỗi biến khớp được tìm qua bốn bước:
 \begin{itemize}
    \item \textbf{Bước 1:} Nhân hai vế với ma trận nghịch đảo để chuyển biến cần tìm sang vế trái (VT).
    \item \textbf{Bước 2:} Tìm phần tử bằng $0$ hoặc bằng hằng số trong vế phải (VF).
@@ -160,7 +160,7 @@ Cân bằng phần tử $(1,4)$ và $(2,4)$ của~\eqref{eq:ik_VT_VF1}, với $\
 \right.
 \label{eq:ik_p12}
 \end{equation}
-Bình phương rồi cộng hai phương trình \cite[slide~77, 83]{bai_giang_robot}:
+Bình phương rồi cộng hai phương trình:
 \begin{equation}
    p_1^2 + p_2^2 = a_2^2 + d_4^2 + 2 a_2 d_4 s_3
    \ \Rightarrow\

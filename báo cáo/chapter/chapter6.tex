@@ -59,9 +59,7 @@ với $b_1 = d_1 = 600\ \text{mm}$, $b_2 = a_2 = 1\,000\ \text{mm}$, $b_3 = d_4 
 
 \subsection{Phương trình động lực học}
 
-Phương trình được lập theo phương pháp Euler--Lagrange \cite[slide~87--95]{bai_giang_robot}.
-
-\paragraph{Bước 1. Động năng và thế năng của khâu $i$:} Với $\mathbf{p}_{ci}$ là vị trí trọng tâm và $\boldsymbol{\omega}_i$ là tốc độ góc của khâu trong hệ $\{0\}$:
+Phương trình được lập theo phương pháp Euler--Lagrange \cite[slide~87--95]{bai_giang_robot}. Trước hết, xét động năng và thế năng của khâu $i$; với $\mathbf{p}_{ci}$ là vị trí trọng tâm và $\boldsymbol{\omega}_i$ là tốc độ góc của khâu trong hệ $\{0\}$, ta có:
 \begin{equation}
    K_i = \frac{1}{2} m_i \dot{\mathbf{p}}_{ci}^T \dot{\mathbf{p}}_{ci} + \frac{1}{2} \boldsymbol{\omega}_i^T\, {}^0\mathbf{R}_i \mathbf{I}_i {}^0\mathbf{R}_i^T \boldsymbol{\omega}_i, \qquad
    P_i = -m_i \mathbf{g}^T \mathbf{p}_{ci}, \qquad
@@ -79,14 +77,14 @@ trong đó $\mathbf{I}_i$ là ma trận momen quán tính tại trọng tâm, vi
 \end{equation}
 các cột $j > i$ bằng $0$. Trục $\mathbf{z}_{j-1}$ và gốc $\mathbf{p}_{j-1}$ lấy từ ma trận ${}^0\mathbf{T}_{j-1}$ ở Chương~2.
 
-\paragraph{Bước 2. Hàm Lagrange và momen khớp:}
+Từ động năng và thế năng của các khâu, lập hàm Lagrange và suy ra momen tại từng khớp:
 \begin{equation}
    L = K - P = \sum_{i=1}^{6} (K_i - P_i), \qquad
    M_k = \frac{d}{dt}\left(\frac{\partial L}{\partial \dot\theta_k}\right) - \frac{\partial L}{\partial \theta_k}, \qquad k = 1, 2, \dots, 6.
    \label{eq:dl_lagrange}
 \end{equation}
 
-\paragraph{Bước 3. Dạng ma trận:} Thay~\eqref{eq:dl_KP} và~\eqref{eq:dl_J} vào~\eqref{eq:dl_lagrange}:
+Thay~\eqref{eq:dl_KP} và~\eqref{eq:dl_J} vào~\eqref{eq:dl_lagrange}, phương trình động lực học được viết gọn về dạng ma trận:
 \begin{equation}
    \mathbf{M} = \mathbf{H}(\mathbf{Q}) \ddot{\mathbf{Q}} + \mathbf{V}(\mathbf{Q}, \dot{\mathbf{Q}}) + \mathbf{G}(\mathbf{Q}),
    \label{eq:dl_tong_quat}

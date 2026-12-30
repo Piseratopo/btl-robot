@@ -56,7 +56,7 @@ Ma trận $\mathbf{J}$ được tính thông qua $\mathbf{J}^H$ theo ba bước:
    \item \textbf{Bước 3:} Xác định ma trận $\mathbf{J}$ từ $\mathbf{J}^H$ và ma trận hướng ${}^0\mathbf{R}_6$.
 \end{itemize}
 
-\subsection{Bước 1: Xác định các ma trận \texorpdfstring{${}^i\mathbf{T}_6$ ($i = 0, 1, \dots, 5$)}{iT6 (i = 0, 1, ..., 5)}}
+\subsection{Xác định các ma trận \texorpdfstring{${}^i\mathbf{T}_6$ ($i = 0, 1, \dots, 5$)}{iT6 (i = 0, 1, ..., 5)}}
 
 Ký hiệu $\mathbf{A}_i = {}^{i-1}\mathbf{T}_i$ là sáu ma trận thành phần đã xác định ở~\eqref{eq:T01_T12}--\eqref{eq:T45_T56}. Ma trận ${}^i\mathbf{T}_6$ là tích các ma trận từ $\mathbf{A}_{i+1}$ đến $\mathbf{A}_6$ (Hình~\ref{fig:chuoi_iT6}):
 \begin{equation}
@@ -143,9 +143,10 @@ Các ma trận được tính lần lượt từ $i = 5$ về $i = 0$: ${}^i\mat
 
 \paragraph{Ma trận ${}^0\mathbf{T}_6$:} ${}^0\mathbf{T}_6 = \mathbf{A}_1\,{}^1\mathbf{T}_6$ là ma trận động học thuận~\eqref{eq:T06_tong_hop}, các phần tử cho ở~\eqref{eq:R06_elements} và~\eqref{eq:pE_chinh_thuc}.
 
-\subsection{Bước 2: Xác định ma trận \texorpdfstring{$\mathbf{J}^H$}{JH}}
+\subsection{Xác định ma trận \texorpdfstring{$\mathbf{J}^H$}{JH}}
+\label{sec:tinh_JH}
 
-Cả sáu khớp đều là khớp quay nên cột thứ $i+1$ của $\mathbf{J}^H$, ký hiệu $\mathbf{J}^H(:,\,i+1)$, tính từ ${}^i\mathbf{T}_6$ theo công thức cho khớp quay:
+Sau khi có đủ các ma trận ${}^i\mathbf{T}_6$, vì cả sáu khớp đều là khớp quay nên cột thứ $i+1$ của $\mathbf{J}^H$, ký hiệu $\mathbf{J}^H(:,\,i+1)$, được tính từ ${}^i\mathbf{T}_6$ theo công thức cho khớp quay:
 \begin{equation}
 \left\{
 \begin{aligned}
@@ -287,9 +288,9 @@ Ma trận $\mathbf{J}^H$ ghép từ sáu cột: $\mathbf{J}^H = \big[\mathbf{J}^
    \label{eq:JH1}
 \end{equation}
 
-\subsection{Bước 3: Xác định ma trận Jacoby \texorpdfstring{$\mathbf{J}$}{J}}
+\subsection{Xác định ma trận Jacoby \texorpdfstring{$\mathbf{J}$}{J}}
 
-Lấy ma trận hướng ${}^0\mathbf{R}_6$ từ ${}^0\mathbf{T}_6$ rồi nhân với $\mathbf{J}^H$:
+Từ ma trận $\mathbf{J}^H$ đã thiết lập, lấy ma trận hướng ${}^0\mathbf{R}_6$ từ ${}^0\mathbf{T}_6$ rồi nhân với $\mathbf{J}^H$ để chuyển về hệ tọa độ gốc $\{0\}$:
 \begin{equation}
    {}^0\mathbf{T}_6 = \left[\begin{array}{ccc|c}
       & {}^0\mathbf{R}_6 & & {}^0\mathbf{p}_6 \\ \hline
@@ -383,7 +384,7 @@ Chương trình nhận sáu góc khớp do người dùng nhập, tính $\mathbf
       Tệp & Chức năng \\
       \texttt{chuong\_trinh\_jacoby.m} & Chương trình chính: nhập dữ liệu, kiểm tra giới hạn khớp, hiển thị $\mathbf{J}^H$ và $\mathbf{J}$ \\
       \texttt{ma\_tran\_jacoby.m} & Tính $\mathbf{J}^H$ và $\mathbf{J}$ từ các ma trận ${}^i\mathbf{T}_6$ \\
-      \texttt{jacoby\_giai\_tich.m} & Tính $\mathbf{J}^H$ theo các công thức rút gọn ở Bước 2 \\
+      \texttt{jacoby\_giai\_tich.m} & Tính $\mathbf{J}^H$ theo các công thức rút gọn ở Mục~\ref{sec:tinh_JH} \\
       \texttt{kiem\_tra\_jacoby.m} & Kiểm chứng chương trình \\
       \texttt{thong\_so\_mpx2600.m}, \texttt{dong\_hoc\_thuan.m} & Thông số D--H, giới hạn khớp và động học thuận (Chương~2) \\
    \end{tblr}

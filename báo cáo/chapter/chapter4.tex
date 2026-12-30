@@ -68,7 +68,7 @@ MPX2600 có sáu bậc tự do nên áp dụng phương pháp phân ly biến \c
 \begin{itemize}
    \item \textbf{Bước 1:} Nhân hai vế với ma trận nghịch đảo để chuyển biến cần tìm sang vế trái (VT).
    \item \textbf{Bước 2:} Tìm phần tử bằng $0$ hoặc bằng hằng số trong vế phải (VF).
-   \item \textbf{Bước 3:} Cân bằng phần tử đó với phần tử tương ứng của vế trái, đưa về một trong các dạng cơ sở.
+   \item \textbf{Bước 3:} Đồng nhất hệ số và đưa về một trong các dạng cơ sở.
    \item \textbf{Bước 4:} Giải ra biến khớp, rồi lặp lại cho biến tiếp theo.
 \end{itemize}
 
@@ -76,13 +76,13 @@ MPX2600 có sáu bậc tự do nên áp dụng phương pháp phân ly biến \c
 
 \subsection{Chọn cách phân ly biến}
 
-Nhân lần lượt $\mathbf{A}_1^{-1}, \mathbf{A}_2^{-1}, \dots$ vào bên trái như bài giảng, các vế phải chính là những ma trận ${}^i\mathbf{T}_6$ đã tính ở Chương~3:
+Nhân lần lượt $\mathbf{A}_1^{-1}, \mathbf{A}_2^{-1}, \dots$ vào bên trái, các vế phải chính là những ma trận ${}^i\mathbf{T}_6$ đã tính:
 \begin{equation}
 \begin{aligned}
-   VT_1(\theta_1) &= \mathbf{A}_1^{-1}\,{}^0\mathbf{T}_6 = {}^1\mathbf{T}_6 = VF_1(\theta_2, \dots, \theta_6) &&\text{(không có 0/hằng số)} \\
-   VT_2(\theta_1, \theta_2) &= \mathbf{A}_2^{-1}\,VT_1 = {}^2\mathbf{T}_6 = VF_2(\theta_3, \dots, \theta_6) &&\text{(không có 0/hằng số)} \\
-   VT_3(\theta_1, \theta_2, \theta_3) &= \mathbf{A}_3^{-1}\,VT_2 = {}^3\mathbf{T}_6 = VF_3(\theta_4, \theta_5, \theta_6) &&\text{(không có 0/hằng số)} \\
-   VT_4(\theta_1, \dots, \theta_4) &= \mathbf{A}_4^{-1}\,VT_3 = {}^4\mathbf{T}_6 = VF_4(\theta_5, \theta_6) &&\text{(có hằng số)}
+   VT_1(\theta_1) &= \mathbf{A}_1^{-1}\,{}^0\mathbf{T}_6 = {}^1\mathbf{T}_6 = VF_1(\theta_2, \dots, \theta_6) \\
+   VT_2(\theta_1, \theta_2) &= \mathbf{A}_2^{-1}\,VT_1 = {}^2\mathbf{T}_6 = VF_2(\theta_3, \dots, \theta_6) \\
+   VT_3(\theta_1, \theta_2, \theta_3) &= \mathbf{A}_3^{-1}\,VT_2 = {}^3\mathbf{T}_6 = VF_3(\theta_4, \theta_5, \theta_6) \\
+   VT_4(\theta_1, \dots, \theta_4) &= \mathbf{A}_4^{-1}\,VT_3 = {}^4\mathbf{T}_6 = VF_4(\theta_5, \theta_6)
 \end{aligned}
 \label{eq:ik_VT_trai}
 \end{equation}

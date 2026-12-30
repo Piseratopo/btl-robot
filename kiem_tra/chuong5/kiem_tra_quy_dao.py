@@ -27,7 +27,7 @@ def khoi(nhan):
     return TEX[TEX.rfind(r"\begin{equation}", 0, k) + len(r"\begin{equation}"):k]
 
 
-TEN = {r"\dot\theta_0": "w0", r"\dot\theta_f": "wf", r"\Delta\theta_i": "D", r"\Delta\theta": "D", r"\theta_{i0}": "q0",
+TEN = {r"\dot\theta_0": "w0", r"\dot\theta_f": "wf", r"\Delta\theta_i": "D", r"\Delta\theta": "D", r"\Delta\mathbf{Q}": "D", r"\mathbf{Q}_A": "q0", r"\theta_{i0}": "q0",
        r"\theta_0": "q0", r"\theta_f": "qf", r"\theta_v": "qv", r"\dot\theta_{i,cp}": "wm", "t_{f1}": "tf1", "t_{f2}": "tf2", "t_f": "tf"}
 TOK = re.compile(r"abs\(D\)|tf[12]?|[qw][0fv]|wm|D|a\d+|\d+(?:\.\d+)?|t|\*\*\d|[-+/()]")
 
@@ -86,7 +86,7 @@ A = lambda t: np.array([0, 0, 2, 6*t])           # gia tốc
 O = np.zeros(4)
 
 print(f"{N} bộ số ngẫu nhiên, góc trong ±720°, tốc độ đầu và cuối trong ±360°/s, thời gian 0,2..10 s")
-s = dict.fromkeys(["dang", "he", "hs", "nghi", "vmax", "amax", "6k", "tgd", "tgh", "tghs", "rg"], 0.)
+s = dict.fromkeys(["dang", "he", "hs", "nghi", "vmax", "amax", "6k", "vec", "tgd", "tgh", "tghs", "rg"], 0.)
 m = re.search(r"có \$a_1 = 0\$, \$a_2 = (.*?)\$, \$a_3 = (.*?)\$", TEX)
 RG = [(m[1].replace(r"\Delta\theta/", r"\Delta\theta /"), 2), (m[2], 3)]
 mx = lambda k, x: s.__setitem__(k, max(s[k], float(np.max(np.abs(x)))))
@@ -112,6 +112,7 @@ for _ in range(N):
     mx("nghi", [ev(p[1], v) - h(t) @ b for p, h in zip(ptrinh("eq:qd_nghi"), (G, V, A))])
     mx("rg", [ev(x, v) - b[k] for x, k in RG])
     mx("6k", ev(ptrinh("eq:qd_6khop")[0][1], v) - G(t) @ b)
+    mx("vec", [ev(p[1], v) - h(t) @ b for p, h in zip(ptrinh("eq:qd_vec_tq"), (G, V, A))])
     mx("vmax", (ev(ptrinh("eq:qd_vmax")[0][1], v) - abs(w).max())/abs(w).max())
     mx("amax", (ev(ptrinh("eq:qd_amax")[0][1], v) - abs(c).max())/abs(c).max())
     don_dieu &= bool((np.diff(g)*np.sign(qf - q0) > 0).all()) and abs(x[abs(w).argmax()] - tf/2) < 1e-9
@@ -128,9 +129,10 @@ for _ in range(N):
     mx("tghs", [H[f"a{i+1}{k}"] - e[4*i + k] for i in range(2) for k in range(4)] if len(H) == 8 else 9)
     d = np.concatenate([np.array([G(u) for u in x]) @ e[4*i:4*i+4] for i in range(2)])
     vuot += min(q0, qf) < qv < max(q0, qf) and (d.max() > max(q0, qf) + 1e-6 or d.min() < min(q0, qf) - 1e-6)
-kt("đủ số phương trình đọc được", [len(ptrinh("eq:qd_" + n)) for n in ("bac3", "he", "he_so", "nghi", "tg_dang", "tg_he", "tg_he_so")] == [3, 4, 4, 3, 2, 8, 8])
+kt("đủ số phương trình đọc được", [len(ptrinh("eq:qd_" + n)) for n in ("bac3", "he", "he_so", "nghi", "vec_tq", "tg_dang", "tg_he", "tg_he_so")] == [3, 4, 4, 3, 3, 2, 8, 8])
 for k, ten in (("dang", "θ, tốc độ, gia tốc của đa thức bậc 3"), ("he", "hệ bốn điều kiện biên"), ("hs", "công thức a0..a3"),
                ("rg", "a2, a3 viết gọn khi dừng ở hai đầu"), ("nghi", "θ, tốc độ, gia tốc khi dừng ở hai đầu"), ("vmax", "tốc độ lớn nhất (sai lệch tương đối)"), ("amax", "gia tốc lớn nhất (sai lệch tương đối)"), ("6k", "công thức cho sáu khớp"),
+               ("vec", "dạng vectơ tổng quát cho sáu khớp (eq:qd_vec_tq)"),
                ("tgd", "dạng hai đoạn qua điểm trung gian"), ("tgh", "tám điều kiện của điểm trung gian"), ("tghs", "tám hệ số khi hai đoạn bằng thời gian")):
     kt(ten, s[k] < 1e-8, f"{s[k]:.1e}")
 kt("dừng ở hai đầu: góc đi một chiều, tốc độ lớn nhất tại tf/2", don_dieu)

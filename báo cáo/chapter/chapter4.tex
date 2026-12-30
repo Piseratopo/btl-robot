@@ -48,17 +48,19 @@ Hàm $\atantwo(y, x)$ trả về góc trong khoảng $(-180^\circ,\ 180^\circ]$.
    \label{tab:ik_dang_co_so}
    \begin{tblr}{
       width = \textwidth,
-      colspec = {Q[c,m,1.2cm] Q[l,m,4.0cm] X[l,m] Q[c,m,2.5cm]},
+      colspec = {Q[c,m,1.2cm] Q[l,m,4.8cm] X[l,m]},
       hlines, vlines,
       row{1} = {font=\bfseries, bg=gray!15, c},
       rows = {ht=0.8cm}
    }
-      Dạng & Phương trình & Nghiệm & Dùng cho \\
-      TH1 & $\sin\theta = a$, $\cos\theta = b$ & $\theta = \atantwo(a,\ b)$ & $\theta_4$, $\theta_5$ \\
-      TH2 & $\sin\theta = a$ & $\theta = \atantwo\big(a,\ \pm\sqrt{1 - a^2}\big)$ & $\theta_3$ \\
-      TH4 & $a\cos\theta + b\sin\theta = 0$ & $\theta = \atantwo(-a,\ b)$ hoặc $\atantwo(a,\ -b)$ & $\theta_1$ \\
-      TH5 & $a\cos\theta + b\sin\theta = c$ & $\theta = \atantwo\big(\pm\sqrt{a^2 + b^2 - c^2},\ c\big) + \atantwo(b,\ a)$ & $\theta_1$ (P trên trục S) \\
-      TH7 & $a\cos\theta - b\sin\theta = c$, $a\sin\theta + b\cos\theta = d$ & $\theta = \atantwo(ad - bc,\ ac + bd)$ & $\theta_2$ \\
+      Dạng & Phương trình & Nghiệm \\
+      TH1 & $\sin\theta = a$, $\cos\theta = b$ & $\theta = \atantwo(a,\ b)$ \\
+      TH2 & $\sin\theta = a$ & $\theta = \atantwo\big(a,\ \pm\sqrt{1 - a^2}\big)$ \\
+      TH3 & $\cos\theta = b$ & $\theta = \atantwo\big(\pm\sqrt{1 - b^2},\ b\big)$ \\
+      TH4 & $a\cos\theta + b\sin\theta = 0$ & $\theta = \atantwo(-a,\ b)$ hoặc $\atantwo(a,\ -b)$ \\
+      TH5 & $a\cos\theta + b\sin\theta = c$ & $\theta = \atantwo\big(\pm\sqrt{a^2 + b^2 - c^2},\ c\big) + \atantwo(b,\ a)$ \\
+      TH6 & $\sin\theta\sin\phi = a$, $\cos\theta\cos\phi = b$ & $\theta = \atantwo(a,\ b)$ khi $\sin\phi>0$; $\theta = \atantwo(-a,\ -b)$ khi $\sin\phi<0$. Nếu $\cos\phi=c$ thì $\phi = \atantwo\big(\pm\sqrt{a^2+b^2},\ c\big)$ \\
+      TH7 & $a\cos\theta - b\sin\theta = c$, $a\sin\theta + b\cos\theta = d$ & $\theta = \atantwo(ad - bc,\ ac + bd)$ \\
    \end{tblr}
 \end{table}
 
@@ -172,13 +174,13 @@ Bình phương rồi cộng hai phương trình \cite[slide~77, 83]{bai_giang_ro
 \end{equation}
 Nếu $|b| > 1$ thì điểm P nằm ngoài tầm với.
 
-Khai triển $s_{23}$ và $c_{23}$, hệ~\eqref{eq:ik_p12} có dạng TH7 với $a = a_2 + d_4 s_3$, $b = -d_4 c_3$, $c = p_1$, $d = p_2$:
+Khai triển $s_{23}$ và $c_{23}$, hệ~\eqref{eq:ik_p12} có dạng TH7:
 \begin{equation}
    \theta_2 = \atantwo\big((a_2 + d_4 s_3) p_2 + d_4 c_3 p_1,\ (a_2 + d_4 s_3) p_1 - d_4 c_3 p_2\big).
    \label{eq:ik_t2}
 \end{equation}
 
-\subsection{Phương trình xác định \texorpdfstring{$\theta_6$}{theta6}}
+\subsection{Tìm \texorpdfstring{$\theta_6$}{theta6}}
 
 Chuyển tiếp $\mathbf{A}_2$ và $\mathbf{A}_3$ sang vế trái:
 \begin{equation}
@@ -195,13 +197,7 @@ Cân bằng phần tử $(3,3)$, là hằng số $\cos\alpha_4 = \frac{1}{2}$, v
    f(\theta_6) = s_{23} (c_1 z_{4x} + s_1 z_{4y}) - c_{23} z_{4z} - \frac{1}{2} = 0.
    \label{eq:ik_f}
 \end{equation}
-Theo~\eqref{eq:ik_z4}--\eqref{eq:ik_t2}, các góc $\theta_1, \theta_2, \theta_3$ và vectơ $\mathbf{z}_4$ đều là hàm của $\theta_6$, nên~\eqref{eq:ik_f} là phương trình một ẩn $\theta_6$. Phương trình này không thuộc dạng cơ sở nào nên được giải bằng phương pháp số. Với mỗi dấu của $c_3$ trong~\eqref{eq:ik_t3}:
-\begin{enumerate}
-   \item Chia khoảng $[-180^\circ,\ 180^\circ]$ của $\theta_6$ thành các đoạn $1^\circ$, chia dày hơn ở biên tầm với ($|b| = 1$) và chỗ P gần trục S, rồi tính $f$ tại các nút.
-   \item Trên mỗi đoạn mà $f$ đổi dấu, tìm nghiệm bằng hàm \texttt{fzero}.
-   \item Tại chỗ $|f|$ có cực tiểu mà $f$ không đổi dấu, tìm cực trị bằng hàm \texttt{fminbnd} để không bỏ sót hai nghiệm sát nhau hoặc nghiệm kép.
-   \item Thế từng nghiệm vào động học thuận và loại các nghiệm không cho lại đúng ${}^0\mathbf{T}_6$.
-\end{enumerate}
+Theo~\eqref{eq:ik_z4}--\eqref{eq:ik_t2}, các góc $\theta_1, \theta_2, \theta_3$ và vectơ $\mathbf{z}_4$ đều là hàm của $\theta_6$, nên~\eqref{eq:ik_f} là phương trình một ẩn $\theta_6$. Phương trình này không thuộc dạng cơ sở nào nên được giải bằng phương pháp số.
 
 \subsection{Tìm \texorpdfstring{$\theta_4$ và $\theta_5$}{theta4 và theta5}}
 
@@ -251,23 +247,17 @@ Cân bằng phần tử $(1,1)$ và $(2,1)$ của~\eqref{eq:ik_A5}, được d�
 \subsection{Tổng hợp nghiệm và chọn nghiệm theo giới hạn khớp}
 \label{sec:ik_tong_hop}
 
-\paragraph{Các nhánh nghiệm:} Hai nghiệm $\theta_1$ và hai nghiệm $\theta_3$ tạo thành bốn nhánh. Nếu $(\theta_1, \theta_2, \dots, \theta_6)$ là một nghiệm thì
+Hai nghiệm $\theta_1$ và hai nghiệm $\theta_3$ tạo thành bốn nhánh. Nếu $(\theta_1, \theta_2, \dots, \theta_6)$ là một nghiệm thì
 \begin{equation}
    (\theta_1 + 180^\circ,\ \ 180^\circ - \theta_2,\ \ 180^\circ - \theta_3,\ \ \theta_4 + 180^\circ,\ \ \theta_5,\ \ \theta_6)
    \label{eq:ik_doi_xung}
 \end{equation}
-cũng là một nghiệm. Vì vậy chỉ cần giải~\eqref{eq:ik_f} cho hai nhánh $c_3 \geq 0$ và $c_3 \leq 0$ với $\theta_1 = \atantwo(y_P, x_P)$, các nghiệm còn lại suy ra từ~\eqref{eq:ik_doi_xung}.
-
-\paragraph{Trường hợp riêng:} Khi P nằm trên trục S ($x_P = y_P = 0$), \eqref{eq:ik_t1} không xác định được $\theta_1$. Khi đó $\theta_1$ tìm từ~\eqref{eq:ik_f}, có dạng TH5:
+cũng là một nghiệm. Vì vậy chỉ cần giải~\eqref{eq:ik_f} cho hai nhánh $c_3 \geq 0$ và $c_3 \leq 0$ với $\theta_1 = \atantwo(y_P, x_P)$, còn các nghiệm khác suy ra từ~\eqref{eq:ik_doi_xung}. Khi P nằm trên trục S ($x_P = y_P = 0$), \eqref{eq:ik_t1} không xác định được $\theta_1$; khi đó $\theta_1$ tìm từ~\eqref{eq:ik_f}, có dạng TH5:
 \begin{equation}
    s_{23} z_{4x} c_1 + s_{23} z_{4y} s_1 = \frac{1}{2} + c_{23} z_{4z}.
    \label{eq:ik_truc_S}
 \end{equation}
-Nếu~\eqref{eq:ik_truc_S} đúng với mọi $\theta_1$ thì bài toán có vô số nghiệm, chương trình chọn $\theta_1 = 0$. Khi trục T trùng với trục S, $f$ không phụ thuộc $\theta_6$: bài toán vô nghiệm nếu $f \neq 0$, có vô số nghiệm nếu $f = 0$ và chương trình chọn $\theta_6 = 0$.
-
-\paragraph{Giới hạn khớp:} Mỗi nghiệm được so với Bảng~\ref{tab:gioi_han_bien_khop}, trong đó cận dưới của $\theta_3$ là $U_{\min}(L)$ với $L = 90^\circ - \theta_2$. Ba khớp cổ tay có phạm vi $\pm 720^\circ$ nên $\theta_4, \theta_5, \theta_6$ có thể cộng thêm bội của $360^\circ$.
-
-\paragraph{Chọn nghiệm:} Trong các nghiệm nằm trong giới hạn, chương trình chọn nghiệm có $\|\boldsymbol{\theta} - \boldsymbol{\theta}_{ht}\|$ nhỏ nhất, với $\boldsymbol{\theta}_{ht}$ là tư thế hiện tại. Chương trình ở Mục~\ref{sec:chuong_trinh_ik} lấy $\boldsymbol{\theta}_{ht}$ là tư thế tham chiếu $\boldsymbol{\theta}_0$.
+Nếu~\eqref{eq:ik_truc_S} đúng với mọi $\theta_1$ thì bài toán có vô số nghiệm và chương trình chọn $\theta_1 = 0$. Khi trục T trùng với trục S, $f$ không phụ thuộc $\theta_6$: bài toán vô nghiệm nếu $f \neq 0$, có vô số nghiệm nếu $f = 0$ và chương trình chọn $\theta_6 = 0$. Sau đó mỗi nghiệm được so với Bảng~\ref{tab:gioi_han_bien_khop}, trong đó cận dưới của $\theta_3$ là $U_{\min}(L)$ với $L = 90^\circ - \theta_2$. Ba khớp cổ tay có phạm vi $\pm720^\circ$ nên $\theta_4,\theta_5,\theta_6$ có thể cộng thêm bội của $360^\circ$. Trong các nghiệm nằm trong giới hạn, chương trình chọn nghiệm có $\|\boldsymbol{\theta}-\boldsymbol{\theta}_{ht}\|$ nhỏ nhất, với $\boldsymbol{\theta}_{ht}$ là tư thế hiện tại; chương trình ở Mục~\ref{sec:chuong_trinh_ik} lấy $\boldsymbol{\theta}_{ht}$ là tư thế tham chiếu $\boldsymbol{\theta}_0$.
 
 \section{Ví dụ số}
 

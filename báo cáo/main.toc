@@ -90,38 +90,36 @@
 \contentsline {paragraph}{Xác định các hệ số:}{46}{paragraph*.64}%
 \contentsline {subsection}{\numberline {5.1.3}Trường hợp khớp dừng ở hai đầu}{46}{subsection.5.1.3}%
 \contentsline {paragraph}{Tốc độ lớn nhất:}{46}{paragraph*.65}%
-\contentsline {paragraph}{Gia tốc lớn nhất:}{46}{paragraph*.66}%
-\contentsline {paragraph}{Ví dụ \cite [slide~121]{bai_giang_robot}:}{46}{paragraph*.67}%
-\contentsline {subsection}{\numberline {5.1.4}Áp dụng cho sáu khớp của robot}{47}{subsection.5.1.4}%
-\contentsline {subsection}{\numberline {5.1.5}Quỹ đạo bậc 3 đi qua một điểm trung gian}{48}{subsection.5.1.5}%
-\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc tốc độ khớp}{48}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Chọn điểm đầu và điểm cuối}{48}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Chọn thời gian chuyển động}{49}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Phương trình quỹ đạo của các khớp}{50}{subsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.2.4}Kiểm tra ràng buộc}{50}{subsection.5.2.4}%
-\contentsline {paragraph}{Tốc độ:}{50}{paragraph*.70}%
-\contentsline {paragraph}{Tốc độ dài:}{50}{paragraph*.72}%
-\contentsline {paragraph}{Góc khớp:}{50}{paragraph*.73}%
-\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{51}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Cấu trúc chương trình}{51}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Mã nguồn phần tính toán}{51}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Kết quả chạy chương trình}{51}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Đồ thị kết quả}{53}{subsection.5.3.4}%
-\contentsline {subsection}{\numberline {5.3.5}Kiểm chứng chương trình}{53}{subsection.5.3.5}%
-\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{55}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình CAD / Multibody của MPX2600}{55}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Khối lượng, trọng tâm và quán tính các khâu}{55}{subsection.6.1.1}%
-\contentsline {subsection}{\numberline {6.1.2}Phương trình động lực học}{56}{subsection.6.1.2}%
-\contentsline {paragraph}{Bước 1. Động năng và thế năng của khâu $i$:}{56}{paragraph*.81}%
-\contentsline {paragraph}{Bước 2. Hàm Lagrange và momen khớp:}{56}{paragraph*.82}%
-\contentsline {paragraph}{Bước 3. Dạng ma trận:}{56}{paragraph*.83}%
-\contentsline {paragraph}{Ví dụ số:}{57}{paragraph*.84}%
-\contentsline {subsection}{\numberline {6.1.3}Mô hình khối của robot}{57}{subsection.6.1.3}%
-\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{57}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Sơ đồ khối}{57}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Thiết lập khớp và tín hiệu}{59}{subsection.6.2.2}%
-\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{59}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Chương trình}{59}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Momen khớp trên quỹ đạo từ A đến B}{59}{subsection.6.3.2}%
-\contentsline {paragraph}{Nhận xét:}{62}{paragraph*.92}%
-\contentsline {subsection}{\numberline {6.3.3}Kiểm chứng chương trình}{62}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {5.1.4}Áp dụng cho sáu khớp của robot}{46}{subsection.5.1.4}%
+\contentsline {subsection}{\numberline {5.1.5}Quỹ đạo bậc 3 đi qua một điểm trung gian}{47}{subsection.5.1.5}%
+\contentsline {section}{\numberline {5.2}Thiết kế quỹ đạo và kiểm tra ràng buộc tốc độ khớp}{47}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Chọn điểm đầu và điểm cuối}{47}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Chọn thời gian chuyển động}{48}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Phương trình quỹ đạo của các khớp}{49}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Kiểm tra ràng buộc}{49}{subsection.5.2.4}%
+\contentsline {paragraph}{Tốc độ:}{49}{paragraph*.67}%
+\contentsline {paragraph}{Tốc độ dài:}{49}{paragraph*.69}%
+\contentsline {paragraph}{Góc khớp:}{49}{paragraph*.70}%
+\contentsline {section}{\numberline {5.3}Mô phỏng và đồ thị kết quả trên MATLAB}{50}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Cấu trúc chương trình}{50}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Mã nguồn phần tính toán}{50}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Kết quả chạy chương trình}{50}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Đồ thị kết quả}{52}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Kiểm chứng chương trình}{52}{subsection.5.3.5}%
+\contentsline {chapter}{\numberline {6}Mô hình động lực học trên Simscape / MATLAB}{54}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Xây dựng tham số vật lý và mô hình của MPX2600}{54}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Khối lượng, trọng tâm và quán tính các khâu}{54}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Phương trình động lực học}{55}{subsection.6.1.2}%
+\contentsline {paragraph}{Bước 1. Động năng và thế năng của khâu $i$:}{55}{paragraph*.78}%
+\contentsline {paragraph}{Bước 2. Hàm Lagrange và momen khớp:}{55}{paragraph*.79}%
+\contentsline {paragraph}{Bước 3. Dạng ma trận:}{55}{paragraph*.80}%
+\contentsline {paragraph}{Ví dụ số:}{56}{paragraph*.81}%
+\contentsline {subsection}{\numberline {6.1.3}Mô hình khối của robot}{56}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Sơ đồ khối Simscape Multibody trên MATLAB/Simulink}{56}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Sơ đồ khối}{56}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Thiết lập khớp và tín hiệu}{58}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Kết quả mô phỏng động lực học và nhận xét}{58}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Chương trình}{58}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Momen khớp trên quỹ đạo từ A đến B}{58}{subsection.6.3.2}%
+\contentsline {paragraph}{Nhận xét:}{61}{paragraph*.89}%
+\contentsline {subsection}{\numberline {6.3.3}Kiểm chứng chương trình}{61}{subsection.6.3.3}%

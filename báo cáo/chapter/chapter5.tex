@@ -4,13 +4,13 @@
 
 \subsection{Các khái niệm cơ bản}
 
-\paragraph{Quỹ đạo:} Quỹ đạo là tập các giá trị vị trí, tốc độ và gia tốc của mỗi bậc tự do theo thời gian \cite[slide~116]{bai_giang_robot}, dùng làm tín hiệu đặt cho bộ điều khiển của từng khớp \cite[slide~117]{bai_giang_robot}.
+\paragraph{Quỹ đạo:} Quỹ đạo là tập các giá trị vị trí, tốc độ và gia tốc của mỗi bậc tự do theo thời gian, dùng làm tín hiệu đặt cho bộ điều khiển của từng khớp.
 
-\paragraph{Chuyển động điểm tới điểm (point-to-point):} Robot đi từ vị trí đầu A tới vị trí cuối B trong thời gian $t_f$, không yêu cầu bám theo một đường định trước giữa hai điểm \cite[slide~118]{bai_giang_robot}. Vị trí, hướng của mặt bích tại A và B được đổi sang góc khớp bằng động học đảo ở Chương~4, sau đó thiết kế quỹ đạo riêng cho từng khớp.
+\paragraph{Chuyển động điểm tới điểm (point-to-point):} Robot đi từ vị trí đầu A tới vị trí cuối B trong thời gian $t_f$, không yêu cầu bám theo một đường định trước giữa hai điểm. Vị trí, hướng của mặt bích tại A và B được đổi sang góc khớp bằng động học đảo ở Chương~4, sau đó thiết kế quỹ đạo riêng cho từng khớp.
 
 \subsection{Quỹ đạo bậc 3 giữa hai điểm}
 
-Xét một khớp quay từ góc đầu $\theta_0$ đến góc cuối $\theta_f$ trong thời gian $t_f$. Trong chương này, $\theta_0$ là góc đầu của khớp, $a_0, a_1, a_2, a_3$ là các hệ số của đa thức. Quỹ đạo có dạng \cite[slide~120]{bai_giang_robot}:
+Xét một khớp quay từ góc đầu $\theta_0$ đến góc cuối $\theta_f$ trong thời gian $t_f$. Trong chương này, $\theta_0$ là góc đầu của khớp, $a_0, a_1, a_2, a_3$ là các hệ số của đa thức. Quỹ đạo có dạng:
 \begin{equation}
 \begin{aligned}
    \theta(t) &= a_0 + a_1 t + a_2 t^2 + a_3 t^3, \\
@@ -93,7 +93,7 @@ Khớp cho giá trị lớn nhất trong~\eqref{eq:qd_tf_min} quyết định th
 
 \subsection{Quỹ đạo bậc 3 đi qua một điểm trung gian}
 
-Khi cần tránh vật cản, cho khớp đi qua góc trung gian $\theta_v$ mà không dừng lại \cite[slide~118]{bai_giang_robot}. Ghép hai đường bậc 3, mỗi đường có thời gian tính lại từ $t = 0$ \cite[slide~127]{bai_giang_robot}:
+Khi cần tránh vật cản, cho khớp đi qua góc trung gian $\theta_v$ mà không dừng lại. Ghép hai đường bậc 3, mỗi đường có thời gian tính lại từ $t = 0$:
 \begin{equation}
 \begin{aligned}
    \text{đoạn 1:}\quad \theta(t) &= a_{10} + a_{11} t + a_{12} t^2 + a_{13} t^3, \qquad 0 \leq t \leq t_{f1}, \\
@@ -101,7 +101,7 @@ Khi cần tránh vật cản, cho khớp đi qua góc trung gian $\theta_v$ mà 
 \end{aligned}
 \label{eq:qd_tg_dang}
 \end{equation}
-Khớp đứng yên ở hai đầu, tốc độ và gia tốc liên tục tại điểm trung gian. Tám hệ số được xác định từ tám điều kiện \cite[slide~128]{bai_giang_robot}:
+Khớp đứng yên ở hai đầu, tốc độ và gia tốc liên tục tại điểm trung gian. Tám hệ số được xác định từ tám điều kiện:
 \begin{equation}
 \begin{aligned}
    \text{vị trí:}\quad & a_{10} = \theta_0, \qquad a_{10} + a_{11} t_{f1} + a_{12} t_{f1}^2 + a_{13} t_{f1}^3 = \theta_v, \\
@@ -112,7 +112,7 @@ Khớp đứng yên ở hai đầu, tốc độ và gia tốc liên tục tại 
 \end{aligned}
 \label{eq:qd_tg_he}
 \end{equation}
-Khi chọn hai đoạn có thời gian bằng nhau, $t_{f1} = t_{f2} = t_f$ (cả chuyển động kéo dài $2 t_f$), nghiệm của hệ là \cite[slide~129]{bai_giang_robot}
+Khi chọn hai đoạn có thời gian bằng nhau, $t_{f1} = t_{f2} = t_f$ (cả chuyển động kéo dài $2 t_f$), nghiệm của hệ là
 \begin{equation}
 \begin{aligned}
    a_{10} &= \theta_0, & a_{20} &= \theta_v, \\

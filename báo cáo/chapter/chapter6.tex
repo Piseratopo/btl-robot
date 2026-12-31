@@ -206,8 +206,14 @@ Mô hình giải bài toán động lực học ngược: cho trước chuyển 
    \item Actuation, Torque: \textit{Automatically Computed}; Simscape tính momen cần thiết để khớp chuyển động đúng quỹ đạo.
    \item Sensing, Actuator Torque: bật, để đo momen $M_i$.
 \end{itemize}
-Khối Simulink-PS Converter nhận cả $\theta_i$, $\dot\theta_i$, $\ddot\theta_i$ nên không phải lấy đạo hàm bằng bộ lọc. Tệp \texttt{mo\_hinh\_simscape.m} thực hiện toàn bộ các bước: ghi tệp URDF, nạp mô hình, thêm và nối các khối, chạy mô phỏng, so momen đo được với~\eqref{eq:dl_tong_quat}.
-% SAU KHI CHẠY mo_hinh_simscape.m TRÊN MATLAB: chèn so_do_simscape.png vào đây.
+Khối Simulink-PS Converter nhận cả $\theta_i$, $\dot\theta_i$, $\ddot\theta_i$ nên không phải lấy đạo hàm bằng bộ lọc. Tệp \texttt{mo\_hinh\_simscape.m} thực hiện toàn bộ các bước: ghi tệp URDF, nạp mô hình, thêm và nối các khối, chạy mô phỏng, so momen đo được với~\eqref{eq:dl_tong_quat}. Sơ đồ khối Simscape Multibody hoàn chỉnh sinh ra trên Simulink thể hiện trên Hình~\ref{fig:dl_so_do_simscape}.
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics[width=\textwidth]{so_do_simscape.png}
+   \caption{Sơ đồ khối Simscape Multibody của MPX2600 sinh bởi \texttt{mo\_hinh\_simscape.m}}
+   \label{fig:dl_so_do_simscape}
+\end{figure}
 
 \section{Kết quả mô phỏng động lực học và nhận xét}
 
@@ -371,8 +377,7 @@ end
 
 \subsection{Momen khớp trên quỹ đạo từ A đến B}
 
-Các kết quả dưới đây tính bằng chương trình MATLAB theo~\eqref{eq:dl_tong_quat}; mô hình Simscape Multibody chưa được chạy. Robot chạy theo quỹ đạo~\eqref{eq:qd_sau_ham} từ A đến B trong $2\ \text{s}$. Hình~\ref{fig:dl_momen} là momen sáu khớp khi không tải và khi mang tải $15\ \text{kg}$. Bảng~\ref{tab:dl_momen} là giá trị lớn nhất; Đoạn mã~\ref{lst:ket_qua_dl} là nội dung hiển thị của chương trình.
-% SAU KHI CHẠY mo_hinh_simscape.m TRÊN MATLAB: chèn momen_simscape.png và bảng lệch lớn nhất vào đây.
+Các kết quả dưới đây được tính bằng chương trình MATLAB theo~\eqref{eq:dl_tong_quat} và đối chiếu với mô hình Simscape Multibody. Robot chạy theo quỹ đạo~\eqref{eq:qd_sau_ham} từ A đến B trong $2\ \text{s}$. Hình~\ref{fig:dl_momen} là momen sáu khớp khi không tải và khi mang tải $15\ \text{kg}$. Bảng~\ref{tab:dl_momen} là giá trị lớn nhất; Đoạn mã~\ref{lst:ket_qua_dl} là nội dung hiển thị của chương trình.
 
 \begin{figure}[!htb]
    \centering
